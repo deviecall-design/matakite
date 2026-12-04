@@ -15,7 +15,7 @@
 </head>
 <body data-page="season">
 <a class="skip" href="#season">Skip to the season</a>
-<header class="site-nav">
+<header class="site-nav" aria-label="MATAKITE">
   <a class="brand" href="#top">MATAKITE</a>
   <nav class="desk" aria-label="Sections">
     <a href="#season" data-spy-link>Season</a>
@@ -34,11 +34,17 @@
     <a href="#replay" data-spy-link>Replay</a>
     <a href="#thirteen" data-spy-link>The Thirteen</a>
     <a href="#players" data-spy-link>Players</a>
+    <a href="#compare" data-spy-link>Compare</a>
+    <a href="#trends" data-spy-link>Trends</a>
+    <a href="#meetings" data-spy-link>Learnings</a>
+    <a href="#fixtures" data-spy-link>Fixtures</a>
+    <a href="#notes" data-spy-link>Notes</a>
     <a href="player-dossier.html" data-page-link="dossier">Dossier</a>
     <a href="sources.html" data-page-link="sources">Sources</a>
   </nav>
 </div>
-<header class="hero" id="top">
+<main id="content">
+<div class="hero" id="top">
   <div class="bg" role="img" aria-label="Night stadium. AI-generated image, no real people. Swap assets/hero-blackout.jpg for licensed photography."></div>
   <div class="hero-mask" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
@@ -61,8 +67,21 @@
   <p class="ai-note">AI-generated image. No real people. Replace assets/hero-blackout.jpg with licensed match photography.</p>
   <div class="scrollhint lab"><i></i>Scroll</div>
   <div class="tick" aria-hidden="true"><div class="tr" id="ticker"></div></div>
-</header>
+</div>
 <p class="scroll-cue"><a href="#season">Scroll: 13 Tests, replay, players</a></p>
+<nav class="section-rail" aria-label="On this page">
+  <a href="#season" data-spy-link>Season</a>
+  <a href="#replay" data-spy-link>Replay</a>
+  <a href="#thirteen" data-spy-link>Thirteen</a>
+  <a href="#players" data-spy-link>Players</a>
+  <a href="#compare" data-spy-link>Compare</a>
+  <a href="#trends" data-spy-link>Trends</a>
+  <a href="#meetings" data-spy-link>Learnings</a>
+  <a href="#fixtures" data-spy-link>Fixtures</a>
+  <a href="#notes" data-spy-link>Notes</a>
+  <a href="player-dossier.html">Dossier</a>
+  <a href="sources.html">Sources</a>
+</nav>
 <nav class="jump" aria-label="Jump to">
   <a href="#season" data-spy-link>Season</a>
   <a href="#replay" data-spy-link>Replay</a>
@@ -136,7 +155,7 @@
     <button class="btn" type="button" id="thirteen-next">Next</button>
     <span class="lab">Swipe the row. Each card snaps.</span>
   </div>
-  <div class="hz" id="thirteen-row">
+  <div class="hz" id="thirteen-row" tabindex="0" aria-label="The thirteen Tests. Swipe, or use the previous and next buttons.">
     <div class="intro"><div><div class="lab">03 — All thirteen</div><h2 class="disp">The<br>Thirteen</h2></div><p class="lab">Swipe sideways through every Test. Scores are New Zealand first.</p></div>
   </div>
   <div class="next-up">
@@ -296,6 +315,7 @@
 
   <p class="foot" id="foot"></p>
 </div>
+</main>
 
 <div id="drawer-back" class="drawer-back" hidden></div>
 <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden tabindex="-1"></aside>
@@ -1623,10 +1643,16 @@
         return '<button type="button" class="chip' + (on ? " on" : "") + '" data-id="' + esc(test.id) + '" aria-pressed="' + on + '">' + esc(CODE[test.opponent] || test.dateLabel) + "</button>";
       }).join("");
       var chosen = chips.querySelector(".on");
-      if (chosen) chosen.scrollIntoView({ inline: "center", block: "nearest", behavior: "auto" });
+      if (chosen && chosen.parentElement) {
+        var row = chosen.parentElement;
+        row.scrollLeft = Math.max(0, chosen.offsetLeft - (row.clientWidth - chosen.offsetWidth) / 2);
+      }
     }
     var node = $("track").querySelector("[aria-checked=true]");
-    if (node) node.scrollIntoView({ inline: "center", block: "nearest", behavior: "auto" });
+    if (node && node.parentElement) {
+      var track = node.parentElement;
+      track.scrollLeft = Math.max(0, node.offsetLeft - (track.clientWidth - node.offsetWidth) / 2);
+    }
   }
 
   function renderStage(current) {

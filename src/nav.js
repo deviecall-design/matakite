@@ -89,6 +89,19 @@
   window.addEventListener("scroll", progress, { passive: true });
   progress();
 
+  function markScrollers() {
+    var regions = document.querySelectorAll(".table-scroll, #thirteen-row");
+    for (var i = 0; i < regions.length; i++) {
+      var el = regions[i];
+      if (!el.hasAttribute("tabindex")) el.tabIndex = 0;
+      if (!el.getAttribute("aria-label")) el.setAttribute("aria-label", "Scrollable table");
+    }
+  }
+  markScrollers();
+  if (window.MutationObserver && document.body) {
+    new MutationObserver(markScrollers).observe(document.body, { childList: true, subtree: true });
+  }
+
   var scroller = document.getElementById("thirteen-row");
   function step(direction) {
     if (!scroller) return;

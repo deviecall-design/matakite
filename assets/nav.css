@@ -1,6 +1,9 @@
 .site-nav{position:sticky;top:0;z-index:70;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:10px 20px;background:#0a0a0a;border-bottom:1px solid rgba(239,235,226,.16);color:#efebe2}
 .site-nav,.jump{transform:none}
-.site-nav .brand{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:900;font-size:26px;letter-spacing:.04em;text-decoration:none;color:#efebe2}
+.site-nav .brand{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:900;font-size:26px;letter-spacing:.04em;text-decoration:none;color:#efebe2;min-height:44px;display:inline-flex;align-items:center}
+.section-rail{position:sticky;top:64px;z-index:40;display:flex;gap:6px;overflow-x:auto;padding:8px 16px;background:#0a0a0a;border-bottom:1px solid rgba(239,235,226,.16)}
+.section-rail a{flex:0 0 auto;min-height:44px;padding:0 12px;display:inline-flex;align-items:center;font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#9ea3a8;border:1px solid transparent}
+.section-rail a[aria-current="true"]{color:#0a0a0a;background:#efebe2}
 .desk{display:flex;gap:8px 22px;align-items:center;flex-wrap:wrap}
 .desk a,.jump a{font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#9ea3a8;min-height:44px;display:inline-flex;align-items:center}
 .desk a[aria-current="true"],.desk a[aria-current="page"],.jump a[aria-current="true"]{color:#efebe2}
