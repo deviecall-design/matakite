@@ -100,12 +100,13 @@ for (const width of [390, 1280]) {
 
   await page.evaluate(() => window.scrollTo(0, 1800));
   await page.waitForTimeout(100);
+  check(tag + " no floating Top button", await page.locator(".to-top-float").count() === 0, "");
   if (width < 1100) {
-    const top = page.locator(".to-top-float");
-    check(tag + " back to top button appears after one screen", await top.isVisible(), "");
-    const box = await top.boundingBox();
-    const jump = await page.locator(".jump").boundingBox();
-    check(tag + " back to top does not cover the bottom bar", box && jump && box.y + box.height <= jump.y + 1, "");
+    const top = page.locator(".jump a[href='#top']");
+    check(tag + " Top sits in the bottom bar", await top.isVisible(), "");
+    const topBox = await top.boundingBox();
+    const jumpBox = await page.locator(".jump").boundingBox();
+    check(tag + " Top is inside the bar, not over the page", topBox && jumpBox && topBox.y >= jumpBox.y - 1 && topBox.y + topBox.height <= jumpBox.y + jumpBox.height + 1, "");
     await top.click();
   } else {
     await page.locator("a.to-top").first().click();
@@ -137,9 +138,10 @@ for (const width of [390, 1280]) {
   }
 
   await page.goto(base + "/sources.html", { waitUntil: "networkidle" });
-  await page.waitForFunction(() => (document.getElementById("src").textContent || "").length > 200);
+  await page.waitForFunction(() => document.querySelectorAll("#src h2").length > 0 && (document.getElementById("src").textContent || "").length > 200);
   const navThere = await page.locator(".site-nav .brand").isVisible();
-  check(tag + " sources page keeps the header and shows the notes", navThere, "");
+  const hasTable = await page.locator("#src table").count();
+  check(tag + " sources page keeps the header and shows the notes", navThere && hasTable > 0, "tables " + hasTable);
   await page.locator(".site-nav .brand").click();
   await page.waitForURL(/matakite-poc\.html/);
   check(tag + " sources returns to the season page", /matakite-poc/.test(page.url()), page.url());

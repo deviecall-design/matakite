@@ -28,8 +28,10 @@ nav.top ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;flex-wrap:wr
 nav.top a{font-family:var(--lab);font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;position:relative;padding:4px 0;white-space:nowrap}
 nav.top a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 nav.top a:hover::after{transform:scaleX(1);transform-origin:left}
-.hero{position:relative;height:calc(100vh - 64px);min-height:560px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
-.hero .bg{position:absolute;inset:-4%;background:url("hero-blackout.jpg") center 55%/cover no-repeat;filter:grayscale(1) contrast(1.08);animation:kb 36s ease-in-out infinite alternate}
+.hero{position:relative;height:calc(100dvh - 64px);min-height:560px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hero picture.bg{position:absolute;inset:0;z-index:0;margin:0;width:100%;height:100%}
+.hero picture.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;filter:grayscale(1) contrast(1.08);display:block}
+.hero.is-live picture.bg img{animation:kb 36s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate3d(-1.5%,-1%,0)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,10,10,.88) 0%,rgba(10,10,10,.2) 22%,transparent 36%),linear-gradient(90deg,rgba(10,10,10,.94) 0%,rgba(10,10,10,.55) 40%,rgba(10,10,10,.1) 75%),linear-gradient(0deg,var(--ink) 0%,rgba(10,10,10,0) 38%)}
 .hero-mask{position:absolute;z-index:2;left:0;top:72px;width:min(680px,58vw);height:340px;pointer-events:none;background:linear-gradient(90deg,#0a0a0a 0%,#0a0a0a 58%,rgba(10,10,10,0) 100%)}
@@ -144,6 +146,7 @@ button[disabled],button[aria-disabled=true]{opacity:.45;cursor:not-allowed}
 table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .table-scroll{overflow-x:auto;max-width:100%;border:1px solid var(--line)}
+.table-scroll table{width:max-content;min-width:720px;max-width:none}
 input,select{background:var(--ink);color:var(--bone);border:1px solid var(--line);min-height:44px;padding:8px 10px;font:inherit;max-width:100%}
 .drawer{position:fixed;z-index:70;top:0;right:0;height:100%;width:min(520px,100%);background:var(--ink);border-left:1px solid var(--line);overflow:auto;padding:20px}
 .drawer-back{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:60}
@@ -158,6 +161,13 @@ ul.plain,ol.plain{padding-left:1.2em}
   .tick{bottom:56px}
   .ai-note{bottom:118px}
 }
+.fold-bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fold-bar h2{margin:0}
+.fold-btn{display:none;font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--bone);background:transparent;color:var(--bone);cursor:pointer}
+@media(max-width:900px){
+  .fold-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:72px;padding:0 14px}
+  .fold-body:not(.is-open){display:none}
+}
 @media(max-width:900px){
   .hero-in,.sc-stage{grid-template-columns:1fr;padding-left:16px;padding-right:16px}
   .rec,.rec .row,.rec .sub{text-align:left;justify-content:flex-start}
@@ -166,14 +176,14 @@ ul.plain,ol.plain{padding-left:1.2em}
   .sec-h,.sheet{padding-left:16px;padding-right:16px}
   .hero h1{font-size:clamp(56px,18vw,96px)}
   .score{font-size:clamp(72px,22vw,120px)}
-  #thirteen .hz{scroll-padding-inline:0}
-  .intro,.pan{width:calc(100vw - 80px);min-height:0;height:auto;padding:16px 16px 20px;box-sizing:border-box;justify-content:flex-start;gap:8px}
+  #thirteen .hz{scroll-padding-inline:0;gap:0}
+  .intro,.pan{width:86%;flex:0 0 86%;min-height:0;height:auto;padding:16px 16px 20px 16vw;box-sizing:border-box;justify-content:flex-start;gap:8px;border-left:3px solid #efebe2;background:#0a0a0a;overflow:hidden}
   .intro h2{font-size:clamp(56px,16vw,88px)}
   .pan .opp{font-size:clamp(40px,11vw,64px);margin:4px 0}
   .pan .sc{margin-top:8px;font-size:clamp(56px,14vw,88px)}
 }
 @media(prefers-reduced-motion:reduce){
-  .hero .bg,.grain,.tick .tr,.scrollhint i::after{animation:none !important}
+  .hero .bg,.hero picture.bg img,.grain,.tick .tr,.scrollhint i::after{animation:none !important}
   #thirteen .hz{scroll-behavior:auto}
   .hero h1 .ch{transform:none}
   .hero h1 .out{color:var(--bone);-webkit-text-stroke:0}

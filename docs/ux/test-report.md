@@ -62,11 +62,36 @@ The full table is `docs/ux/audit.md`. The short version:
 | Next section was a mystery, no back to top | A next card at the end of each section, and a Top button above the bar. |
 | Lower sections were not in the nav. Loading a Test scrolled the hero away. Contrast and landmarks failed axe. Wide tables were not focusable. | Sticky section rail and menu entries for Compare through Notes. Chip scrolling stays inside the row. Contrast, one `<main>`, one header, underlined dossier links, keyboard on the scrollers. |
 
+## Close-out, 4 December 2026
+
+The weak spots from the first report were reworked, then the journeys, axe and Lighthouse were run again. Lighthouse is still a local mobile run of the season page, two runs back to back, not the Vercel preview.
+
+| | Run 1 | Run 2 |
+|---|---|---|
+| Performance | 99 | 99 |
+| Accessibility | 97 | 97 |
+| Best practices | 100 | 100 |
+| Largest Contentful Paint | 2.0s | 2.0s |
+| Cumulative layout shift | 0.026 | 0.012 |
+
+The earlier 80 / 4.2s run was before this pass. What changed: ScrollTrigger is gone. GSAP loads after `window` load, and it no longer hides the headline before it animates. The hero is an `<img>` with AVIF and WebP `srcset` (640 and 1280), `fetchpriority="high"`, and a preload. Critical CSS for the header and the hero is in the page. The full stylesheets load without blocking the first paint. The image is `position: absolute` with a stable box, which is what dropped the layout shift. The first run’s shift of 0.32 was that image changing size.
+
+Journey script, both widths: every check passed, including no serious or critical axe findings on the season page and the dossier. The rendered sources page had no axe violations at 390.
+
+What the close-out changed:
+
+| Spot | What it is now |
+|---|---|
+| Cropped next Test | Each card is 86% of the width, so the peek is 14%. The next card’s words start past the edge of the screen. What you see is the card’s left border. |
+| Top covering text | The floating button is gone. Top is the last item in the bottom bar, inside the bar. At 390 the six labels are 65px wide and none clip. |
+| Sources as a `<pre>` | `src/markdown.js` turns the file into headings, paragraphs, lists, links and tables. Six tables rendered. Wide tables scroll sideways. |
+| Long page | On screens up to 900px, Trends, Fixtures and Notes start closed behind a Show button. The next card under each one stays visible. The rail is labelled “On this page” and numbers the sections 01–11. |
+| Performance | Numbers above. |
+
 ## Still weak
 
-- The page is still one long document. Tabs were rejected on purpose (see `docs/ux/research.md`): they would hide the record. The cost is that Compare and everything after it are a scroll, a menu item, or a rail chip, not a bottom-bar button. The bottom bar cannot hold more than five labels at 375 without clipping.
-- The next Test still peeks as a cropped word (“FRA”, the score). It is no longer a single sliced letter. It is not a clean preview of the card either.
-- The Top button can cover a line of text. It does not cover the bar.
-- Lighthouse performance is exactly 80, with a 4.2s Largest Contentful Paint on this machine. I would not call the page fast.
-- Nobody has used this except the script. The journeys do not include a wrong search, a Test with no replay, or the print view of the dossier.
-- Sources is the markdown file shown in a `<pre>`. It is readable and it has the nav. It is not a designed article.
+- Lighthouse is a local number. A preview on a cold phone can be slower than 2.0s. I would not quote 99 as the production score.
+- Trends, Fixtures and Notes are one extra tap on a phone. The rail and the next card are how you know they are there.
+- The sources renderer covers this file (headings, lists, links, tables, inline code). It is not a full markdown implementation.
+- GSAP still downloads after load for a short headline animation. Someone who leaves immediately never needs it.
+- Nobody has used this except the script. A wrong search, a Test with no replay, and the dossier’s print view were not in the run.

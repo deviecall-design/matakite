@@ -5,13 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MATAKITE | 2026 All Blacks record</title>
 <link rel="icon" href="data:,">
-<script src="src/scoring-replay.js"></script>
+<link rel="preload" as="image" href="assets/hero-640.avif" imagesrcset="assets/hero-640.avif 640w, assets/hero-1280.avif 1280w" imagesizes="100vw" type="image/avif" fetchpriority="high">
+<link rel="preload" href="assets/fonts/big-shoulders-display-900.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Big Shoulders Display";src:url("assets/fonts/big-shoulders-display-900.woff2") format("woff2");font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:Archivo;src:url("assets/fonts/archivo-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Archivo Narrow";src:url("assets/fonts/archivo-narrow-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+:root{--ink:#0a0a0a;--bone:#efebe2;--silver:#9ea3a8;--line:rgba(239,235,226,.16);--disp:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:Archivo,system-ui,sans-serif;--lab:"Archivo Narrow",Archivo,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0a0a0a;color:#efebe2}
+body{font-family:var(--body);font-size:16px;line-height:1.5}
+.site-nav{position:sticky;top:0;z-index:70;display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:10px 20px;background:#0a0a0a}
+.site-nav .brand{font-family:var(--disp);font-weight:900;font-size:26px;letter-spacing:.04em;text-decoration:none;color:#efebe2;min-height:44px;display:inline-flex;align-items:center}
+.hero{position:relative;height:calc(100dvh - 64px);min-height:560px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hero picture.bg{position:absolute;inset:0;z-index:0;margin:0;width:100%;height:100%}
+.hero picture.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;filter:grayscale(1) contrast(1.08);display:block}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,10,10,.88) 0%,rgba(10,10,10,.2) 22%,transparent 36%),linear-gradient(90deg,rgba(10,10,10,.94) 0%,rgba(10,10,10,.55) 40%,rgba(10,10,10,.1) 75%),linear-gradient(0deg,#0a0a0a 0%,rgba(10,10,10,0) 38%)}
+.hero-in{position:relative;z-index:3;padding:0 40px 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:32px;margin-bottom:132px}
+.hero h1{font-family:var(--disp);font-weight:900;text-transform:uppercase;line-height:.86;font-size:clamp(52px,7.4vw,128px);margin:0}
+.hero h1 .ln{display:block}
+.hero h1 .out{color:transparent;-webkit-text-stroke:2px #efebe2}
+.lab{font-family:var(--lab);font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#9ea3a8}
+.rec{text-align:right}
+.rec .big{font-family:var(--disp);font-weight:900;font-size:clamp(72px,11vw,190px);line-height:.82;white-space:nowrap}
+@media(max-width:900px){.hero-in{grid-template-columns:1fr;padding-left:16px;padding-right:16px}.rec{text-align:left}.hero h1{font-size:clamp(56px,18vw,96px)}}
+</style>
+<link rel="preload" href="assets/blackout.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" href="assets/nav.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript>
 <link rel="stylesheet" href="assets/blackout.css">
 <link rel="stylesheet" href="assets/nav.css">
-<script src="assets/vendor/gsap.min.js"></script>
-<script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="src/season-window.js"></script>
-<script src="src/pitch-draw.js"></script>
+</noscript>
 </head>
 <body data-page="season">
 <a class="skip" href="#season">Skip to the season</a>
@@ -45,7 +69,11 @@
 </div>
 <main id="content">
 <div class="hero" id="top">
-  <div class="bg" role="img" aria-label="Night stadium. AI-generated image, no real people. Swap assets/hero-blackout.jpg for licensed photography."></div>
+  <picture class="bg">
+    <source type="image/avif" srcset="assets/hero-640.avif 640w, assets/hero-1280.avif 1280w" sizes="100vw">
+    <source type="image/webp" srcset="assets/hero-640.webp 640w, assets/hero-1280.webp 1280w" sizes="100vw">
+    <img src="assets/hero-1280.webp" width="1280" height="720" alt="Night stadium. AI-generated image, no real people. Swap this file for licensed match photography." fetchpriority="high" decoding="async">
+  </picture>
   <div class="hero-mask" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="hero-in">
@@ -70,17 +98,18 @@
 </div>
 <p class="scroll-cue"><a href="#season">Scroll: 13 Tests, replay, players</a></p>
 <nav class="section-rail" aria-label="On this page">
-  <a href="#season" data-spy-link>Season</a>
-  <a href="#replay" data-spy-link>Replay</a>
-  <a href="#thirteen" data-spy-link>Thirteen</a>
-  <a href="#players" data-spy-link>Players</a>
-  <a href="#compare" data-spy-link>Compare</a>
-  <a href="#trends" data-spy-link>Trends</a>
-  <a href="#meetings" data-spy-link>Learnings</a>
-  <a href="#fixtures" data-spy-link>Fixtures</a>
-  <a href="#notes" data-spy-link>Notes</a>
-  <a href="player-dossier.html">Dossier</a>
-  <a href="sources.html">Sources</a>
+  <span class="rail-kicker">On this page</span>
+  <a href="#season" data-spy-link><i>01</i>Season</a>
+  <a href="#replay" data-spy-link><i>02</i>Replay</a>
+  <a href="#thirteen" data-spy-link><i>03</i>Thirteen</a>
+  <a href="#players" data-spy-link><i>04</i>Players</a>
+  <a href="#compare" data-spy-link><i>05</i>Compare</a>
+  <a href="#trends" data-spy-link><i>06</i>Trends</a>
+  <a href="#meetings" data-spy-link><i>07</i>Learnings</a>
+  <a href="#fixtures" data-spy-link><i>08</i>Fixtures</a>
+  <a href="#notes" data-spy-link><i>09</i>Notes</a>
+  <a href="player-dossier.html"><i>10</i>Dossier</a>
+  <a href="sources.html"><i>11</i>Sources</a>
 </nav>
 <nav class="jump" aria-label="Jump to">
   <a href="#season" data-spy-link>Season</a>
@@ -88,6 +117,7 @@
   <a href="#thirteen" data-spy-link>Thirteen</a>
   <a href="#players" data-spy-link>Players</a>
   <a href="player-dossier.html">Dossier</a>
+  <a href="#top">Top</a>
 </nav>
 <section id="season" data-spy>
   <div class="sec-h"><h2>01 — The season, Test by Test</h2><span class="lab">Arrow keys, drag, or the bars</span></div>
@@ -256,14 +286,19 @@
   </section>
 
   <section id="trends">
+    <div class="fold-bar">
+      <h2>Trends</h2>
+      <button type="button" class="fold-btn" aria-expanded="false" aria-controls="trends-body">Show</button>
+    </div>
+    <div id="trends-body" class="fold-body">
     <p class="phase">3 · Trends</p>
-    <h2>Trends</h2>
     <p class="note" id="trends-note">Running view of the season: results, margins, scorers and the injury notes. Every number is from the files. The selected Test is marked when it has been played.</p>
     <div class="filters">
       <button class="fbtn on" type="button" id="games-tests">Tests only</button>
       <button class="fbtn" type="button" id="games-all">Tests and tour matches</button>
     </div>
     <div class="charts" id="chart-grid"></div>
+    </div>
     <div class="next-up">
       <a class="next-card" href="#meetings"><span class="lab">Next up</span><strong>Match learnings</strong><span>Published notes tied to the Tests, not a model.</span></a>
       <a class="to-top" href="#top">Back to top</a>
@@ -284,10 +319,15 @@
   </section>
 
   <section id="fixtures">
-    <h2>Results and fixtures</h2>
+    <div class="fold-bar">
+      <h2>Results and fixtures</h2>
+      <button type="button" class="fold-btn" aria-expanded="false" aria-controls="fixtures-body">Show</button>
+    </div>
+    <div id="fixtures-body" class="fold-body">
     <p class="note" id="score-convention"></p>
     <div id="rugbyapi"></div>
     <div class="cards" id="fixture-cards"></div>
+    </div>
     <div class="next-up">
       <a class="next-card" href="#notes"><span class="lab">Next up</span><strong>Context and sources</strong><span>Where the reports disagree, and what is not verified.</span></a>
       <a class="to-top" href="#top">Back to top</a>
@@ -295,6 +335,11 @@
   </section>
 
   <section id="notes">
+    <div class="fold-bar">
+      <h2>Notes</h2>
+      <button type="button" class="fold-btn" aria-expanded="false" aria-controls="notes-body">Show</button>
+    </div>
+    <div id="notes-body" class="fold-body">
     <h2>Context</h2>
     <div id="opponents" class="split"></div>
     <h2>Where the sources use different words</h2>
@@ -307,6 +352,7 @@
       <p class="note">The six names and the feed cards describe a setup that has not been built. A card here is not a connected source.</p>
       <div id="sample-block"></div>
     </details>
+    </div>
     <div class="next-up">
       <a class="next-card" href="player-dossier.html"><span class="lab">Next up</span><strong>Player dossier</strong><span>Availability, score sheets and what to take into the meeting.</span></a>
       <a class="to-top" href="#top">Back to top</a>
@@ -320,6 +366,9 @@
 <div id="drawer-back" class="drawer-back" hidden></div>
 <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden tabindex="-1"></aside>
 
+<script src="src/scoring-replay.js"></script>
+<script src="src/season-window.js"></script>
+<script src="src/pitch-draw.js"></script>
 <script src="src/nav.js"></script>
 <script src="src/data/player-provider.js"></script>
 <script>
@@ -1863,19 +1912,28 @@
     }
     var h1 = $("h1");
     if (h1 && !h1.getAttribute("data-ready")) {
-      h1.querySelectorAll(".ln").forEach(function (line) {
-        var chars = line.textContent.split("");
-        line.innerHTML = chars.map(function (ch) { return '<span class="ch">' + (ch === " " ? "&nbsp;" : esc(ch)) + "</span>"; }).join("");
-      });
       h1.setAttribute("data-ready", "1");
-      if (!RM && window.gsap) {
-        gsap.set("#h1 .ch", { yPercent: 110 });
-        gsap.to("#h1 .ch", { yPercent: 0, duration: 1.05, ease: "expo.out", stagger: 0.03 });
-        gsap.to("#h1 .out", { color: "#efebe2", webkitTextStroke: "0px transparent", duration: 1.2, delay: 1.1 });
-      } else {
-        var outlined = h1.querySelector(".out");
-        if (outlined) outlined.style.color = "#efebe2";
+      function playHero() {
+        if (RM || !window.gsap) {
+          var outlined = h1.querySelector(".out");
+          if (outlined) outlined.style.color = "#efebe2";
+          return;
+        }
+        h1.querySelectorAll(".ln").forEach(function (line) {
+          if (line.querySelector(".ch")) return;
+          var chars = line.textContent.split("");
+          line.innerHTML = chars.map(function (ch) { return '<span class="ch">' + (ch === " " ? "&nbsp;" : esc(ch)) + "</span>"; }).join("");
+        });
+        gsap.from("#h1 .ch", { yPercent: 18, opacity: 0.4, duration: 0.7, ease: "expo.out", stagger: 0.02 });
+        gsap.to("#h1 .out", { color: "#efebe2", webkitTextStroke: "0px transparent", duration: 0.8, delay: 0.4 });
       }
+      window.addEventListener("load", function () {
+        if (RM || window.gsap) { playHero(); return; }
+        var script = document.createElement("script");
+        script.src = "assets/vendor/gsap.min.js";
+        script.onload = playHero;
+        document.body.appendChild(script);
+      });
     }
     if (season && season.derived) {
       countText($("hero-w"), season.derived.won);

@@ -1,9 +1,12 @@
 .site-nav{position:sticky;top:0;z-index:70;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:10px 20px;background:#0a0a0a;border-bottom:1px solid rgba(239,235,226,.16);color:#efebe2}
 .site-nav,.jump{transform:none}
 .site-nav .brand{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:900;font-size:26px;letter-spacing:.04em;text-decoration:none;color:#efebe2;min-height:44px;display:inline-flex;align-items:center}
-.section-rail{position:sticky;top:64px;z-index:40;display:flex;gap:6px;overflow-x:auto;padding:8px 16px;background:#0a0a0a;border-bottom:1px solid rgba(239,235,226,.16)}
-.section-rail a{flex:0 0 auto;min-height:44px;padding:0 12px;display:inline-flex;align-items:center;font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#9ea3a8;border:1px solid transparent}
-.section-rail a[aria-current="true"]{color:#0a0a0a;background:#efebe2}
+.section-rail{position:sticky;top:64px;z-index:40;display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px 12px;background:#0a0a0a;border-bottom:1px solid rgba(239,235,226,.16)}
+.rail-kicker{flex:0 0 auto;font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efebe2;padding-right:8px;border-right:1px solid rgba(239,235,226,.16)}
+.section-rail a{flex:0 0 auto;min-height:44px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#9ea3a8;border:1px solid rgba(239,235,226,.16)}
+.section-rail a i{font-style:normal;color:#efebe2;font-size:11px}
+.section-rail a[aria-current="true"]{color:#0a0a0a;background:#efebe2;border-color:#efebe2}
+.section-rail a[aria-current="true"] i{color:#0a0a0a}
 .desk{display:flex;gap:8px 22px;align-items:center;flex-wrap:wrap}
 .desk a,.jump a{font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#9ea3a8;min-height:44px;display:inline-flex;align-items:center}
 .desk a[aria-current="true"],.desk a[aria-current="page"],.jump a[aria-current="true"]{color:#efebe2}
@@ -23,7 +26,7 @@ body.menu-open{overflow:hidden}
   .desk{display:none}
   .menu-btn{display:inline-flex;align-items:center;justify-content:center}
   .jump{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;background:#0a0a0a;border-top:1px solid rgba(239,235,226,.16);overflow:hidden}
-  .jump a{flex:1 1 0;min-width:0;min-height:48px;justify-content:center;padding:4px 2px;font-size:11px;letter-spacing:.02em;white-space:nowrap}
+  .jump a{flex:1 1 0;min-width:0;min-height:48px;justify-content:center;padding:4px 1px;font-size:10px;letter-spacing:.01em;white-space:nowrap}
   body{padding-bottom:64px}
 }
 .next-up{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin:28px 40px 12px}
@@ -32,7 +35,7 @@ body.menu-open{overflow:hidden}
 .next-card strong{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:800;font-size:clamp(26px,4vw,36px);letter-spacing:.03em;text-transform:uppercase;line-height:.95}
 .next-card span:last-child{color:#9ea3a8;font-size:14px;letter-spacing:0;text-transform:none;font-family:Archivo,system-ui,sans-serif;font-weight:400}
 .to-top{align-self:center;min-height:44px;min-width:44px;display:inline-flex;align-items:center;padding:0 8px;font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#9ea3a8;text-decoration:none}
-.to-top-float{position:fixed;right:12px;bottom:76px;z-index:46;min-width:44px;min-height:44px;padding:0 12px;border:1px solid #efebe2;background:#0a0a0a;color:#efebe2;font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px;cursor:pointer}
+.to-top-float{display:none !important}
 .scroll-cue{display:flex;justify-content:center;margin:0;padding:14px 16px 0}
 .scroll-cue a{min-height:44px;display:inline-flex;align-items:center;font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.06em;color:#9ea3a8;text-decoration:none}
 @media(max-width:900px){.next-up{margin-left:16px;margin-right:16px}}

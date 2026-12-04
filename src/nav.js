@@ -41,6 +41,7 @@
     var target = document.getElementById(hash);
     if (!target) return;
     event.preventDefault();
+    openFold(target);
     target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     if (history.replaceState) history.replaceState(null, "", "#" + hash);
   });
@@ -69,6 +70,20 @@
       if (on) link.setAttribute("aria-current", "true");
       else if (link.getAttribute("aria-current") === "true") link.removeAttribute("aria-current");
     });
+    var rail = document.querySelector(".section-rail");
+    if (rail && bestId) {
+      var active = null;
+      var links = rail.querySelectorAll("a");
+      for (var i = 0; i < links.length; i++) {
+        if ((links[i].getAttribute("href") || "").replace(/^.*#/, "") === bestId) active = links[i];
+      }
+      if (active) {
+        var left = active.offsetLeft - 48;
+        if (left < rail.scrollLeft || left + active.offsetWidth > rail.scrollLeft + rail.clientWidth) {
+          rail.scrollLeft = Math.max(0, left);
+        }
+      }
+    }
   }
   function progress() {
     if (!bar) return;
@@ -106,7 +121,7 @@
   function step(direction) {
     if (!scroller) return;
     var card = scroller.querySelector(".intro, .pan");
-    var width = card ? card.getBoundingClientRect().width + 8 : Math.round(scroller.clientWidth * 0.8);
+    var width = card ? card.getBoundingClientRect().width : Math.round(scroller.clientWidth * 0.86);
     scroller.scrollBy({ left: direction * width, behavior: reduce ? "auto" : "smooth" });
   }
   var prev = document.getElementById("thirteen-prev");
@@ -114,21 +129,33 @@
   if (prev) prev.addEventListener("click", function () { step(-1); });
   if (next) next.addEventListener("click", function () { step(1); });
 
-  var topBtn = document.createElement("button");
-  topBtn.type = "button";
-  topBtn.className = "to-top-float";
-  topBtn.textContent = "Top";
-  topBtn.setAttribute("aria-label", "Back to top");
-  topBtn.hidden = true;
-  document.body.appendChild(topBtn);
-  topBtn.addEventListener("click", function () {
-    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-  });
-  function onScroll() {
-    progress();
-    var mobile = window.matchMedia("(max-width: 1099px)").matches;
-    topBtn.hidden = !(mobile && window.scrollY > window.innerHeight);
+  function openFold(target) {
+    if (!target) return;
+    var body = target.classList && target.classList.contains("fold-body") ? target : null;
+    if (!body && target.querySelector) body = target.querySelector(".fold-body");
+    if (!body && target.closest) body = target.closest(".fold-body");
+    if (!body) return;
+    body.classList.add("is-open");
+    var btn = document.querySelector('[aria-controls="' + body.id + '"]');
+    if (btn) {
+      btn.setAttribute("aria-expanded", "true");
+      btn.textContent = "Hide";
+    }
   }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  var foldButtons = document.querySelectorAll(".fold-btn");
+  for (var f = 0; f < foldButtons.length; f++) {
+    foldButtons[f].addEventListener("click", function (event) {
+      var btn = event.currentTarget;
+      var body = document.getElementById(btn.getAttribute("aria-controls"));
+      var open = btn.getAttribute("aria-expanded") !== "true";
+      if (body) body.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "Hide" : "Show";
+    });
+  }
+  if (location.hash) openFold(document.getElementById(location.hash.slice(1)));
+  window.addEventListener("load", function () {
+    var hero = document.querySelector(".hero");
+    if (hero && !reduce) hero.classList.add("is-live");
+  });
 })();
