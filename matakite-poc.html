@@ -62,6 +62,7 @@
   <div class="scrollhint lab"><i></i>Scroll</div>
   <div class="tick" aria-hidden="true"><div class="tr" id="ticker"></div></div>
 </header>
+<p class="scroll-cue"><a href="#season">Scroll: 13 Tests, replay, players</a></p>
 <nav class="jump" aria-label="Jump to">
   <a href="#season" data-spy-link>Season</a>
   <a href="#replay" data-spy-link>Replay</a>
@@ -98,6 +99,10 @@
     <button class="btn solid" type="button" id="play-season">Play the season</button>
     <span class="lab" id="sl">Loading</span>
   </div>
+  <div class="next-up">
+    <a class="next-card" href="#replay"><span class="lab">Next up</span><strong>Match replay</strong><span>One sourced clock for the four end-of-year Tests.</span></a>
+    <a class="to-top" href="#top">Back to top</a>
+  </div>
 </section>
 <section id="replay" data-spy>
   <div class="sec-h"><h2>02 — Match replay</h2><span class="lab">Scoring plays from one published timeline</span></div>
@@ -105,6 +110,11 @@
   <div class="rp-stage">
     <svg class="pitch" id="replay-pitch"></svg>
     <div class="clock" id="replay-clock">-</div>
+    <div class="replay-status" id="replay-status" hidden>
+      <p class="scoreline" id="replay-scoreline">0–0</p>
+      <p class="lab">Press play</p>
+      <p class="meta" id="replay-first"></p>
+    </div>
   </div>
   <div class="replay-bar">
     <button class="btn solid" type="button" id="replay-play" aria-disabled="true">Play replay</button>
@@ -115,6 +125,10 @@
   <div class="panel" id="replay-board" aria-live="polite" style="margin:16px 40px"></div>
   <div id="replay-line" style="margin:0 40px"></div>
   <div id="replay-events" style="margin:0 40px 24px"></div>
+  <div class="next-up">
+    <a class="next-card" href="#thirteen"><span class="lab">Next up</span><strong>The Thirteen</strong><span>Swipe every Test. Scores are New Zealand first.</span></a>
+    <a class="to-top" href="#top">Back to top</a>
+  </div>
 </section>
 <section id="thirteen" data-spy>
   <div class="hz-ctl">
@@ -124,6 +138,10 @@
   </div>
   <div class="hz" id="thirteen-row">
     <div class="intro"><div><div class="lab">03 — All thirteen</div><h2 class="disp">The<br>Thirteen</h2></div><p class="lab">Swipe sideways through every Test. Scores are New Zealand first.</p></div>
+  </div>
+  <div class="next-up">
+    <a class="next-card" href="#players"><span class="lab">Next up</span><strong>Players</strong><span>Starts, bench and points from the Test score sheets.</span></a>
+    <a class="to-top" href="#top">Back to top</a>
   </div>
 </section>
 <div class="sheet">
@@ -149,6 +167,10 @@
     <div class="form" id="form" style="margin-top:12px"></div>
     <p class="note" id="all-games"></p>
     <div class="panel" id="coach"></div>
+    <div class="next-up">
+      <a class="next-card" href="#cycle"><span class="lab">Next up</span><strong>This Test</strong><span>Pre-match notes, then the score sheet after the whistle.</span></a>
+      <a class="to-top" href="#top">Back to top</a>
+    </div>
   </section>
 
   <section id="cycle">
@@ -161,6 +183,10 @@
     <p class="phase">2 · Post-match</p>
     <h2 id="post-title">Post-match</h2>
     <div id="post-match"></div>
+    <div class="next-up">
+      <a class="next-card" href="#players"><span class="lab">Next up</span><strong>Players</strong><span>Starts, bench and points from the Test score sheets.</span></a>
+      <a class="to-top" href="#top">Back to top</a>
+    </div>
   </section>
 
   <section id="players" data-spy>
@@ -193,6 +219,10 @@
         <tbody id="player-body"></tbody>
       </table>
     </div>
+    <div class="next-up">
+      <a class="next-card" href="#compare"><span class="lab">Next up</span><strong>Compare players</strong><span>The same score sheets, side by side. Not a rating.</span></a>
+      <a class="to-top" href="#top">Back to top</a>
+    </div>
   </section>
 
   <section id="compare">
@@ -200,6 +230,10 @@
     <p class="note">The same score sheets, side by side. Nothing here is a rating.</p>
     <div class="compare-picks" id="compare-picks"></div>
     <div id="compare-out"></div>
+    <div class="next-up">
+      <a class="next-card" href="#trends"><span class="lab">Next up</span><strong>Trends</strong><span>Results, margins and scorers across the season.</span></a>
+      <a class="to-top" href="#top">Back to top</a>
+    </div>
   </section>
 
   <section id="trends">
@@ -211,6 +245,10 @@
       <button class="fbtn" type="button" id="games-all">Tests and tour matches</button>
     </div>
     <div class="charts" id="chart-grid"></div>
+    <div class="next-up">
+      <a class="next-card" href="#meetings"><span class="lab">Next up</span><strong>Match learnings</strong><span>Published notes tied to the Tests, not a model.</span></a>
+      <a class="to-top" href="#top">Back to top</a>
+    </div>
   </section>
 
   <section id="meetings">
@@ -220,6 +258,10 @@
     <div id="learn-list"></div>
     <h2>Game plan, from public reporting</h2>
     <div id="game-plan"></div>
+    <div class="next-up">
+      <a class="next-card" href="#fixtures"><span class="lab">Next up</span><strong>Results and fixtures</strong><span>Every Test in this file, New Zealand first.</span></a>
+      <a class="to-top" href="#top">Back to top</a>
+    </div>
   </section>
 
   <section id="fixtures">
@@ -227,6 +269,10 @@
     <p class="note" id="score-convention"></p>
     <div id="rugbyapi"></div>
     <div class="cards" id="fixture-cards"></div>
+    <div class="next-up">
+      <a class="next-card" href="#notes"><span class="lab">Next up</span><strong>Context and sources</strong><span>Where the reports disagree, and what is not verified.</span></a>
+      <a class="to-top" href="#top">Back to top</a>
+    </div>
   </section>
 
   <section id="notes">
@@ -242,6 +288,10 @@
       <p class="note">The six names and the feed cards describe a setup that has not been built. A card here is not a connected source.</p>
       <div id="sample-block"></div>
     </details>
+    <div class="next-up">
+      <a class="next-card" href="player-dossier.html"><span class="lab">Next up</span><strong>Player dossier</strong><span>Availability, score sheets and what to take into the meeting.</span></a>
+      <a class="to-top" href="#top">Back to top</a>
+    </div>
   </section>
 
   <p class="foot" id="foot"></p>
@@ -1713,6 +1763,18 @@
     var engine = window.MatakiteReplay;
     var state = engine.stateAt(match.events, replayMinute);
     $("replay-clock").textContent = Math.floor(replayMinute) + "'";
+    var idle = $("replay-status");
+    if (idle) {
+      var first = (match.events || [])[0];
+      var atKickoff = !replayPlaying && state.shown.length === 0;
+      idle.hidden = !atKickoff;
+      if (atKickoff) {
+        $("replay-scoreline").textContent = state.nz + "–" + state.opp;
+        $("replay-first").textContent = first
+          ? "First score " + first.minute + "' · " + String(first.type || "").replace(/_/g, " ") + " · " + (first.player || "Player not named")
+          : "No scoring event is stored for this clock.";
+      }
+    }
     $("replay-range").value = String(Math.round(replayMinute));
     $("replay-range").setAttribute("aria-valuetext", Math.floor(replayMinute) + " minutes, New Zealand " + state.nz + ", opponent " + state.opp);
     var runNz = 0, runOpp = 0;

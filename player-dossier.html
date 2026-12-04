@@ -160,7 +160,7 @@
 </head>
 <body data-page="dossier">
 <a class="skip" href="#honesty">Skip to the dossier</a>
-<header class="site-nav">
+<header class="site-nav" id="top">
   <a class="brand" href="matakite-poc.html">MATAKITE</a>
   <nav class="desk" aria-label="Sections">
     <a href="matakite-poc.html#season">Season</a>
@@ -210,12 +210,20 @@
     <div class="form" id="form"></div>
     <p class="note" id="record" style="margin-bottom:0"></p>
   </div>
+  <div class="next-up">
+    <a class="next-card" href="#injuries"><span class="lab">Next up</span><strong>Who is available</strong><span>Who is out, and who is back with the group.</span></a>
+    <a class="to-top" href="#top">Back to top</a>
+  </div>
 
   <h2 id="injuries">Who is available</h2>
   <div class="panel">
     <div class="strip" id="injury-strip"></div>
     <div class="timeline" id="timeline"></div>
     <p class="note" id="returned" style="margin-bottom:0"></p>
+  </div>
+  <div class="next-up">
+    <a class="next-card" href="#charts"><span class="lab">Next up</span><strong>Score sheets</strong><span>Tries and points from the Tests on this page.</span></a>
+    <a class="to-top" href="#top">Back to top</a>
   </div>
 
   <h2 id="charts">From the Test score sheets</h2>
@@ -230,21 +238,40 @@
     <div id="chart-units" style="margin-top:12px"></div>
   </div>
 
-  <h2 class="screen-only">Squad</h2>
+  <div class="next-up">
+    <a class="next-card" href="#squad"><span class="lab">Next up</span><strong>Squad</strong><span>Starts and bench. A bench spot is not minutes.</span></a>
+    <a class="to-top" href="#top">Back to top</a>
+  </div>
+
+  <h2 class="screen-only" id="squad">Squad</h2>
   <p class="note screen-only" style="margin-top:0">S is times named to start. B is times named on the bench. The count is the Tests on this page. A bench spot is not minutes.</p>
   <div class="filters screen-only" id="filters"></div>
   <div id="detail"><div class="empty">Choose a player. The card uses team sheets and the score sheet only.</div></div>
   <div id="squad" class="screen-only"></div>
 
+  <div class="next-up">
+    <a class="next-card" href="#learnings"><span class="lab">Next up</span><strong>The meeting</strong><span>What the published notes support taking into the room.</span></a>
+    <a class="to-top" href="#top">Back to top</a>
+  </div>
+
   <h2 id="learnings">What to take into the meeting</h2>
   <div class="panel" id="learn-list"></div>
 
-  <h2>Not verified</h2>
+  <div class="next-up">
+    <a class="next-card" href="#unverified"><span class="lab">Next up</span><strong>Not verified</strong><span>Claims this dossier does not treat as fact.</span></a>
+    <a class="to-top" href="#top">Back to top</a>
+  </div>
+
+  <h2 id="unverified">Not verified</h2>
   <div class="panel"><ul class="plain" id="unverified"></ul></div>
 
   <h2 class="print-only">Squad list for the pack</h2>
   <div class="panel print-only" id="pack-table"></div>
 
+  <div class="next-up">
+    <a class="next-card" href="sources.html"><span class="lab">Next up</span><strong>Sources</strong><span>The notes behind the season file and this dossier.</span></a>
+    <a class="to-top" href="#top">Back to top</a>
+  </div>
   <p class="foot" id="foot"></p>
 </div>
 <script src="src/data/player-provider.js"></script>
