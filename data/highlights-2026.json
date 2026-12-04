@@ -1,0 +1,137 @@
+{
+  "checked": "2026-12-04",
+  "rights": "Video rights belong to the channel owners. These are public official uploads only. A fan re-upload is not listed.",
+  "method": "Each URL was checked with the YouTube oEmbed endpoint on 2026-12-04. The title and channel below are what that endpoint returned.",
+  "tests": [
+    {
+      "testId": "2026-07-04-france",
+      "highlight": {
+        "title": "HIGHLIGHTS | All Blacks v France | Christchurch, 2026 (Nations Championship)",
+        "channel": "All Blacks",
+        "channelUrl": "https://www.youtube.com/@AllBlacks",
+        "url": "https://www.youtube.com/watch?v=kmk-tsARZII",
+        "videoId": "kmk-tsARZII"
+      }
+    },
+    {
+      "testId": "2026-07-11-italy",
+      "highlight": {
+        "title": "HIGHLIGHTS | All Blacks vs Italy | Nations Championship | Round 2 | Sky Sport NZ",
+        "channel": "Sky Sport NZ",
+        "channelUrl": "https://www.youtube.com/@skysportnz",
+        "url": "https://www.youtube.com/watch?v=LrmZfgrFkFY",
+        "videoId": "LrmZfgrFkFY"
+      }
+    },
+    {
+      "testId": "2026-07-18-ireland",
+      "highlight": {
+        "title": "HIGHLIGHTS | All Blacks v Ireland | Auckland, 2026 (Nations Championship)",
+        "channel": "All Blacks",
+        "channelUrl": "https://www.youtube.com/@AllBlacks",
+        "url": "https://www.youtube.com/watch?v=iZtu8uwP-JM",
+        "videoId": "iZtu8uwP-JM"
+      }
+    },
+    {
+      "testId": "2026-08-22-south-africa-ellis-park",
+      "highlight": {
+        "title": "Springboks v All Blacks | First Test Match RGR | Extended Highlights | 22 August 2026",
+        "channel": "Official Springbok YouTube",
+        "channelUrl": "https://www.youtube.com/@OfficialBokTube",
+        "url": "https://www.youtube.com/watch?v=KX04aijuG4E",
+        "videoId": "KX04aijuG4E"
+      }
+    },
+    {
+      "testId": "2026-08-29-south-africa-cape-town",
+      "highlight": {
+        "title": "Springboks v All Blacks | 2nd Test Match RGR | Extended Highlights | 29 August 2026",
+        "channel": "Official Springbok YouTube",
+        "channelUrl": "https://www.youtube.com/@OfficialBokTube",
+        "url": "https://www.youtube.com/watch?v=-A-Le1xER7E",
+        "videoId": "-A-Le1xER7E"
+      }
+    },
+    {
+      "testId": "2026-09-05-south-africa-fnb",
+      "highlight": {
+        "title": "Springboks v All Blacks | 3rd Test Match RGR | Extended Highlights | 5 September 2026",
+        "channel": "Official Springbok YouTube",
+        "channelUrl": "https://www.youtube.com/@OfficialBokTube",
+        "url": "https://www.youtube.com/watch?v=cHSrao8fG44",
+        "videoId": "cHSrao8fG44"
+      }
+    },
+    {
+      "testId": "2026-09-12-south-africa-baltimore",
+      "highlight": {
+        "title": "Springboks v All Blacks | 4th Test Match RGR | Extended Highlights | 12 September 2026",
+        "channel": "Official Springbok YouTube",
+        "channelUrl": "https://www.youtube.com/@OfficialBokTube",
+        "url": "https://www.youtube.com/watch?v=V6IRIN0g6gU",
+        "videoId": "V6IRIN0g6gU"
+      }
+    },
+    {
+      "testId": "2026-10-10-australia-eden-park",
+      "highlight": {
+        "title": "Dominant All Blacks hit FIFTY! 🤯 | New Zealand v Australia | Bledisloe Cup 2026 Highlights",
+        "channel": "World Rugby",
+        "channelUrl": "https://www.youtube.com/@WorldRugby",
+        "url": "https://www.youtube.com/watch?v=_zvstL1dx68",
+        "videoId": "_zvstL1dx68"
+      }
+    },
+    {
+      "testId": "2026-10-17-australia-sydney",
+      "highlight": {
+        "title": "AUSTRALIA v NEW ZEALAND | 2nd Test Highlights | Bledisloe Cup 2026",
+        "channel": "SANZAAR TV",
+        "channelUrl": "https://www.youtube.com/@SANZAARTV",
+        "url": "https://www.youtube.com/watch?v=W7jQX_VpP1o",
+        "videoId": "W7jQX_VpP1o"
+      }
+    },
+    {
+      "testId": "2026-11-07-scotland",
+      "highlight": {
+        "title": "HIGHLIGHTS | Scotland v New Zealand | A thrilling encounter in the Scottish capital",
+        "channel": "Nations Championship",
+        "channelUrl": "https://www.youtube.com/@NationsChampionship",
+        "url": "https://www.youtube.com/watch?v=CfhEt3Vx9n0",
+        "videoId": "CfhEt3Vx9n0"
+      }
+    },
+    {
+      "testId": "2026-11-14-wales",
+      "highlight": {
+        "title": "HISTORY IN CARDIFF 🤯 | Wales v New Zealand | Nations Championship 2026 | Extended Highlights",
+        "channel": "World Rugby",
+        "channelUrl": "https://www.youtube.com/@WorldRugby",
+        "url": "https://www.youtube.com/watch?v=FV663z710p0",
+        "videoId": "FV663z710p0"
+      }
+    },
+    {
+      "testId": "2026-11-21-england",
+      "highlight": {
+        "title": "A Final Spot on the line 😅 | England v New Zealand | Nations Championship 2026 | Extended Highlights",
+        "channel": "World Rugby",
+        "channelUrl": "https://www.youtube.com/@WorldRugby",
+        "url": "https://www.youtube.com/watch?v=s1pwEf-_2_0",
+        "videoId": "s1pwEf-_2_0"
+      }
+    },
+    {
+      "testId": "2026-11-28-england-playoff",
+      "highlight": {
+        "title": "HIGHLIGHTS | England v New Zealand | Revenge has been had in the 2nd place final!",
+        "channel": "Nations Championship",
+        "channelUrl": "https://www.youtube.com/@NationsChampionship",
+        "url": "https://www.youtube.com/watch?v=GhBaFvCzbBY",
+        "videoId": "GhBaFvCzbBY"
+      }
+    }
+  ]
+}

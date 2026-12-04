@@ -125,6 +125,30 @@ for (const width of [390, 1280]) {
   const rail = await page.evaluate(() => [...document.querySelectorAll(".section-rail a")].map((a) => a.textContent.trim()).join(","));
   check(tag + " section rail lists the lower sections", /Compare/.test(rail) && /Trends/.test(rail) && /Fixtures/.test(rail), rail);
 
+  const links = await page.evaluate(async () => {
+    const response = await fetch("data/highlights-2026.json");
+    const file = await response.json();
+    const problems = [];
+    const pattern = /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/;
+    const watches = [...document.querySelectorAll("#thirteen-row a.hl-watch")];
+    if (watches.length !== file.tests.filter(function (row) { return row.highlight; }).length) {
+      problems.push("button count " + watches.length);
+    }
+    watches.forEach(function (link) {
+      const href = link.getAttribute("href") || "";
+      if (!pattern.test(href)) problems.push("bad href " + href);
+      if (link.getAttribute("target") !== "_blank") problems.push("target " + href);
+      const rel = link.getAttribute("rel") || "";
+      if (rel.indexOf("noopener") < 0) problems.push("rel " + href);
+      if (!/Watch highlights/.test(link.textContent || "")) problems.push("label " + href);
+    });
+    const replay = document.querySelector("#replay-highlights a.hl-watch");
+    if (replay && !pattern.test(replay.getAttribute("href") || "")) problems.push("replay href");
+    if (document.querySelector("#replay-embed iframe")) problems.push("iframe loaded before a click");
+    return problems;
+  });
+  check(tag + " highlight links are well-formed YouTube URLs", links.length === 0, links.join("; "));
+
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   check(tag + " the page itself does not scroll sideways", overflow <= 1, "overflow " + overflow);
 

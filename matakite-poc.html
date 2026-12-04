@@ -166,6 +166,8 @@ body{font-family:var(--body);font-size:16px;line-height:1.5}
       <p class="meta" id="replay-first"></p>
     </div>
   </div>
+  <div id="replay-highlights" class="hl-slot"></div>
+  <div id="replay-embed" class="hl-embed" hidden></div>
   <div class="replay-bar">
     <button class="btn solid" type="button" id="replay-play" aria-disabled="true">Play replay</button>
     <button class="btn" type="button" id="replay-pause" aria-disabled="true">Pause</button>
@@ -1614,6 +1616,7 @@ body{font-family:var(--body);font-size:16px;line-height:1.5}
 
   var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var scoringMinutes = null;
+  var highlightsFile = null;
   var cardUnit = "All";
   var replayMinute = 0;
   var replayRate = 8;
@@ -1804,6 +1807,36 @@ body{font-family:var(--body);font-size:16px;line-height:1.5}
     replayFrame = 0;
   }
 
+  function highlightOf(testId) {
+    var rows = highlightsFile && highlightsFile.tests ? highlightsFile.tests : [];
+    for (var i = 0; i < rows.length; i++) if (rows[i].testId === testId) return rows[i].highlight || null;
+    return null;
+  }
+
+  function highlightControl(testId, withEmbed) {
+    var clip = highlightOf(testId);
+    if (!clip || !clip.url || !clip.videoId) return '<p class="hl-none">No official highlights found</p>';
+    var watch = '<a class="btn hl-watch" href="' + esc(clip.url) + '" target="_blank" rel="noopener noreferrer">Watch highlights · ' + esc(clip.channel) + '</a>';
+    if (!withEmbed) return '<div class="hl-row">' + watch + '</div>';
+    return '<div class="hl-row">' + watch + '<button type="button" class="btn" id="hl-load" data-video="' + esc(clip.videoId) + '">Play here</button></div><p class="hl-rights">Video rights belong to ' + esc(clip.channel) + '.</p>';
+  }
+
+  function paintHighlight(current) {
+    var slot = $("replay-highlights");
+    var embed = $("replay-embed");
+    if (!slot) return;
+    if (embed) { embed.hidden = true; embed.innerHTML = ""; }
+    slot.innerHTML = current ? highlightControl(current.id, true) : "";
+    var load = $("hl-load");
+    if (!load || !embed) return;
+    load.addEventListener("click", function () {
+      var id = load.getAttribute("data-video");
+      if (!id) return;
+      embed.hidden = false;
+      embed.innerHTML = '<iframe title="Official match highlights" src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+    });
+  }
+
   function renderReplay(current) {
     stopReplay();
     var board = $("replay-board");
@@ -1811,6 +1844,7 @@ body{font-family:var(--body);font-size:16px;line-height:1.5}
     var pause = $("replay-pause");
     var range = $("replay-range");
     if (!board) return;
+    paintHighlight(current);
     var match = current ? scoringMatch(current.id) : null;
     var engine = window.MatakiteReplay;
     var live = match && engine && engine.ready(match);
@@ -1912,7 +1946,7 @@ body{font-family:var(--body);font-size:16px;line-height:1.5}
         var letter = letterOf(test) || "U";
         var panel = document.createElement("article");
         panel.className = "pan " + letter;
-        panel.innerHTML = '<div class="lab">' + String(index + 1).padStart(2, "0") + " / " + tests.length + " · " + esc(test.dateLabel) + '</div><div class="disp opp">' + esc(test.opponent) + '</div><div class="lab">' + esc(test.venue || "") + '</div><div class="sc"><span class="n">' + test.nzScore + '</span><span class="o">' + test.oppScore + "</span></div>";
+        panel.innerHTML = '<div class="lab">' + String(index + 1).padStart(2, "0") + " / " + tests.length + " · " + esc(test.dateLabel) + '</div><div class="disp opp">' + esc(test.opponent) + '</div><div class="lab">' + esc(test.venue || "") + '</div><div class="sc"><span class="n">' + test.nzScore + '</span><span class="o">' + test.oppScore + "</span></div>" + highlightControl(test.id, false);
         row.appendChild(panel);
       });
       row.setAttribute("data-ready", "1");
@@ -2257,13 +2291,15 @@ body{font-family:var(--body);font-size:16px;line-height:1.5}
       fetch("data/wikidata-rugby-coverage.json").then(function (response) { if (!response.ok) return null; return response.json(); }).catch(function () { return null; }),
       fetch("data/rugbyapi-snapshot.json").then(function (response) { if (!response.ok) return null; return response.json(); }).catch(function () { return null; }),
       fetch("data/world-rugby-rankings.json").then(function (response) { if (!response.ok) return null; return response.json(); }).catch(function () { return null; }),
-      fetch("data/scoring-minutes-2026.json").then(function (response) { if (!response.ok) return null; return response.json(); }).catch(function () { return null; })
+      fetch("data/scoring-minutes-2026.json").then(function (response) { if (!response.ok) return null; return response.json(); }).catch(function () { return null; }),
+      fetch("data/highlights-2026.json").then(function (response) { if (!response.ok) return null; return response.json(); }).catch(function () { return null; })
     ]).then(function (parts) {
       forecast = parts[1];
       coverage = parts[2];
       rugbySnapshot = parts[3];
       rankings = parts[4];
       scoringMinutes = parts[5];
+      highlightsFile = parts[6];
       boot(parts[0]);
     }).catch(function (error) {
       $("load-error").hidden = false;
