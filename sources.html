@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATAKITE · Sources</title>
+<link rel="stylesheet" href="assets/blackout.css">
+<link rel="stylesheet" href="assets/nav.css">
+<style>
+  main{max-width:80ch;margin:0 auto;padding:28px 20px 96px}
+  pre{white-space:pre-wrap;font-family:Archivo,system-ui,sans-serif;font-size:15px;line-height:1.5;color:#efebe2}
+</style>
+</head>
+<body data-page="sources">
+<a class="skip" href="#sources-body">Skip to sources</a>
+<header class="site-nav">
+  <a class="brand" href="matakite-poc.html">MATAKITE</a>
+  <nav class="desk" aria-label="Sections">
+    <a href="matakite-poc.html#season">Season</a>
+    <a href="matakite-poc.html#replay">Replay</a>
+    <a href="matakite-poc.html#thirteen">The Thirteen</a>
+    <a href="matakite-poc.html#players">Players</a>
+    <a href="player-dossier.html" data-page-link="dossier">Dossier</a>
+    <a href="sources.html" data-page-link="sources">Sources</a>
+  </nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div class="nav-progress" aria-hidden="true"><i></i></div>
+</header>
+<div id="site-menu" class="site-menu" hidden>
+  <nav aria-label="Sections">
+    <a href="matakite-poc.html#season">Season</a>
+    <a href="matakite-poc.html#replay">Replay</a>
+    <a href="matakite-poc.html#thirteen">The Thirteen</a>
+    <a href="matakite-poc.html#players">Players</a>
+    <a href="player-dossier.html" data-page-link="dossier">Dossier</a>
+    <a href="sources.html" data-page-link="sources">Sources</a>
+  </nav>
+</div>
+<main id="sources-body">
+  <h1 class="disp" style="font-size:64px;margin:0 0 16px">Sources</h1>
+  <p class="meta">The same notes as data/SOURCES.md, shown here so the nav stays on the page.</p>
+  <pre id="src">Loading sources…</pre>
+</main>
+<nav class="jump" aria-label="Jump to">
+  <a href="matakite-poc.html#season">Season</a>
+  <a href="matakite-poc.html#replay">Replay</a>
+  <a href="player-dossier.html">Dossier</a>
+  <a href="sources.html" data-page-link="sources">Sources</a>
+</nav>
+<script src="src/nav.js"></script>
+<script>
+fetch("data/SOURCES.md").then(function (response) {
+  if (!response.ok) throw new Error(response.status);
+  return response.text();
+}).then(function (text) {
+  document.getElementById("src").textContent = text;
+}).catch(function () {
+  document.getElementById("src").textContent = "The sources file did not load. Open data/SOURCES.md directly.";
+});
+</script>
+</body>
+</html>

@@ -7,24 +7,37 @@
 <link rel="icon" href="data:,">
 <script src="src/scoring-replay.js"></script>
 <link rel="stylesheet" href="assets/blackout.css">
+<link rel="stylesheet" href="assets/nav.css">
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="src/season-window.js"></script>
 <script src="src/pitch-draw.js"></script>
 </head>
-<body>
-<a class="skip" href="#record">Skip to the record</a>
-<nav class="top" aria-label="Page sections">
-  <a class="brand" href="#record">MATAKITE</a>
-  <ul>
-    <li><a href="#season">Season</a></li>
-    <li><a href="#replay">Replay</a></li>
-    <li><a href="#thirteen">The Thirteen</a></li>
-    <li><a href="#players">Players</a></li>
-    <li><a href="player-dossier.html">Dossier</a></li>
-    <li><a href="data/SOURCES.md">Sources</a></li>
-  </ul>
-</nav>
+<body data-page="season">
+<a class="skip" href="#season">Skip to the season</a>
+<header class="site-nav">
+  <a class="brand" href="#top">MATAKITE</a>
+  <nav class="desk" aria-label="Sections">
+    <a href="#season" data-spy-link>Season</a>
+    <a href="#replay" data-spy-link>Replay</a>
+    <a href="#thirteen" data-spy-link>The Thirteen</a>
+    <a href="#players" data-spy-link>Players</a>
+    <a href="player-dossier.html" data-page-link="dossier">Dossier</a>
+    <a href="sources.html" data-page-link="sources">Sources</a>
+  </nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div class="nav-progress" aria-hidden="true"><i></i></div>
+</header>
+<div id="site-menu" class="site-menu" hidden>
+  <nav aria-label="Sections">
+    <a href="#season" data-spy-link>Season</a>
+    <a href="#replay" data-spy-link>Replay</a>
+    <a href="#thirteen" data-spy-link>The Thirteen</a>
+    <a href="#players" data-spy-link>Players</a>
+    <a href="player-dossier.html" data-page-link="dossier">Dossier</a>
+    <a href="sources.html" data-page-link="sources">Sources</a>
+  </nav>
+</div>
 <header class="hero" id="top">
   <div class="bg" role="img" aria-label="Night stadium. AI-generated image, no real people. Swap assets/hero-blackout.jpg for licensed photography."></div>
   <div class="hero-mask" aria-hidden="true"></div>
@@ -49,7 +62,14 @@
   <div class="scrollhint lab"><i></i>Scroll</div>
   <div class="tick" aria-hidden="true"><div class="tr" id="ticker"></div></div>
 </header>
-<section id="season">
+<nav class="jump" aria-label="Jump to">
+  <a href="#season" data-spy-link>Season</a>
+  <a href="#replay" data-spy-link>Replay</a>
+  <a href="#thirteen" data-spy-link>Thirteen</a>
+  <a href="#players" data-spy-link>Players</a>
+  <a href="player-dossier.html">Dossier</a>
+</nav>
+<section id="season" data-spy>
   <div class="sec-h"><h2>01 — The season, Test by Test</h2><span class="lab">Arrow keys, drag, or the bars</span></div>
   <p class="lede" id="honesty" style="padding:0 40px"></p>
   <div id="stats-mismatch" class="banner bad" hidden></div>
@@ -72,13 +92,14 @@
       </div>
     </aside>
   </div>
-  <div class="track" id="track" role="radiogroup" aria-label="Choose a Test"></div>
+  <div class="test-chips" id="test-chips" aria-label="Choose a Test"></div>
+  <div class="track" id="track" role="radiogroup" aria-label="Margin of each Test"></div>
   <div class="ctl">
     <button class="btn solid" type="button" id="play-season">Play the season</button>
     <span class="lab" id="sl">Loading</span>
   </div>
 </section>
-<section id="replay">
+<section id="replay" data-spy>
   <div class="sec-h"><h2>02 — Match replay</h2><span class="lab">Scoring plays from one published timeline</span></div>
   <p class="meta" style="padding:0 40px">Play, pause and the range move through one sourced clock. Ball marks are an illustrative redraw. The file has minutes, not field coordinates. Possession and territory are not shown.</p>
   <div class="rp-stage">
@@ -95,9 +116,14 @@
   <div id="replay-line" style="margin:0 40px"></div>
   <div id="replay-events" style="margin:0 40px 24px"></div>
 </section>
-<section id="thirteen">
+<section id="thirteen" data-spy>
+  <div class="hz-ctl">
+    <button class="btn" type="button" id="thirteen-prev">Previous</button>
+    <button class="btn" type="button" id="thirteen-next">Next</button>
+    <span class="lab">Swipe the row. Each card snaps.</span>
+  </div>
   <div class="hz" id="thirteen-row">
-    <div class="intro"><div><div class="lab">03 — All thirteen</div><h2 class="disp">The<br>Thirteen</h2></div><p class="lab">Scroll sideways through every Test. Scores are New Zealand first.</p></div>
+    <div class="intro"><div><div class="lab">03 — All thirteen</div><h2 class="disp">The<br>Thirteen</h2></div><p class="lab">Swipe sideways through every Test. Scores are New Zealand first.</p></div>
   </div>
 </section>
 <div class="sheet">
@@ -137,7 +163,7 @@
     <div id="post-match"></div>
   </section>
 
-  <section id="players">
+  <section id="players" data-spy>
     <h2>Players</h2>
     <p class="note">Starts and bench are match-day 23s, not minutes. Points are tries, conversions and penalties on the Test score sheets. A try is 5, a conversion is 2, a penalty goal is 3. A penalty try is not given to a player. NZ Rugby Stats opens the official profile. Those pages are links only. Their figures are not copied into this table.</p>
     <div class="filters">
@@ -224,6 +250,7 @@
 <div id="drawer-back" class="drawer-back" hidden></div>
 <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden tabindex="-1"></aside>
 
+<script src="src/nav.js"></script>
 <script src="src/data/player-provider.js"></script>
 <script>
 (function () {
@@ -1539,6 +1566,17 @@
     }).join("");
     var current = tests[currentIndex];
     $("sl").textContent = "Test " + (currentIndex + 1) + " of " + tests.length + " · " + current.dateLabel + " v " + current.opponent;
+    var chips = $("test-chips");
+    if (chips) {
+      chips.innerHTML = tests.map(function (test, index) {
+        var on = index === currentIndex;
+        return '<button type="button" class="chip' + (on ? " on" : "") + '" data-id="' + esc(test.id) + '" aria-pressed="' + on + '">' + esc(CODE[test.opponent] || test.dateLabel) + "</button>";
+      }).join("");
+      var chosen = chips.querySelector(".on");
+      if (chosen) chosen.scrollIntoView({ inline: "center", block: "nearest", behavior: "auto" });
+    }
+    var node = $("track").querySelector("[aria-checked=true]");
+    if (node) node.scrollIntoView({ inline: "center", block: "nearest", behavior: "auto" });
   }
 
   function renderStage(current) {
@@ -1734,10 +1772,6 @@
         row.appendChild(panel);
       });
       row.setAttribute("data-ready", "1");
-      if (!RM && window.gsap && window.ScrollTrigger && window.matchMedia("(min-width: 901px)").matches) {
-        gsap.registerPlugin(ScrollTrigger);
-        gsap.to(row, { x: function () { return -(row.scrollWidth - window.innerWidth); }, ease: "none", scrollTrigger: { trigger: "#thirteen", pin: true, scrub: 0.6, start: "top top", end: function () { return "+=" + Math.max(0, row.scrollWidth - window.innerWidth); }, invalidateOnRefresh: true } });
-      }
     }
     var h1 = $("h1");
     if (h1 && !h1.getAttribute("data-ready")) {
@@ -1885,11 +1919,13 @@
     function pick(event) {
       var rect = track.getBoundingClientRect();
       var tests = scrubList();
-      var index = Math.round(((event.clientX - rect.left) / rect.width) * (tests.length - 1));
+      var x = event.clientX - rect.left + track.scrollLeft;
+      var index = Math.round((x / track.scrollWidth) * (tests.length - 1));
       index = Math.max(0, Math.min(tests.length - 1, index));
       selectTest(tests[index].id);
     }
     track.addEventListener("pointerdown", function (event) {
+      if (event.pointerType === "touch") return;
       drag = true;
       if (track.setPointerCapture) track.setPointerCapture(event.pointerId);
       pick(event);
@@ -1897,6 +1933,11 @@
     track.addEventListener("pointermove", function (event) { if (drag) pick(event); });
     track.addEventListener("pointerup", function () { drag = false; });
     track.addEventListener("pointercancel", function () { drag = false; });
+    var chips = $("test-chips");
+    if (chips) chips.addEventListener("click", function (event) {
+      var chip = event.target.closest("[data-id]");
+      if (chip) selectTest(chip.getAttribute("data-id"));
+    });
     track.addEventListener("keydown", function (event) {
       var tests = scrubList();
       var index = 0;

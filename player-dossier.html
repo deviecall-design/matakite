@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MATAKITE · Player dossier</title>
 <link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/nav.css">
 <style>
   @font-face{font-family:"Big Shoulders Display";src:url("assets/fonts/big-shoulders-display-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
   @font-face{font-family:Archivo;src:url("assets/fonts/archivo-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -24,7 +25,7 @@
   .wrap{max-width:1080px;margin:0 auto}
   a{color:var(--them);text-decoration:none}
   a:hover{text-decoration:underline}
-  h2{font-family:"Big Shoulders Display","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.04em;line-height:.95;font-size:36px;font-weight:800;margin:28px 0 10px}
+  h2{font-family:"Big Shoulders Display","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.04em;line-height:.95;font-size:36px;font-weight:800;margin:28px 0 10px;scroll-margin-top:84px}
   .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;font-weight:400}
   .topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
   .brand{display:flex;align-items:center;gap:10px}
@@ -157,14 +158,45 @@
   body.pack-preview .track{background:#e6ebef}
 </style>
 </head>
-<body>
+<body data-page="dossier">
+<a class="skip" href="#honesty">Skip to the dossier</a>
+<header class="site-nav">
+  <a class="brand" href="matakite-poc.html">MATAKITE</a>
+  <nav class="desk" aria-label="Sections">
+    <a href="matakite-poc.html#season">Season</a>
+    <a href="matakite-poc.html#replay">Replay</a>
+    <a href="matakite-poc.html#thirteen">The Thirteen</a>
+    <a href="matakite-poc.html#players">Players</a>
+    <a href="player-dossier.html" data-page-link="dossier">Dossier</a>
+    <a href="sources.html" data-page-link="sources">Sources</a>
+  </nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div class="nav-progress" aria-hidden="true"><i></i></div>
+</header>
+<div id="site-menu" class="site-menu" hidden>
+  <nav aria-label="Sections">
+    <a href="matakite-poc.html#season">Season</a>
+    <a href="matakite-poc.html#replay">Replay</a>
+    <a href="matakite-poc.html#players">Players</a>
+    <a href="#injuries">Availability</a>
+    <a href="#learnings">Meetings</a>
+    <a href="player-dossier.html" data-page-link="dossier">Dossier</a>
+    <a href="sources.html" data-page-link="sources">Sources</a>
+  </nav>
+</div>
+<nav class="jump" aria-label="Jump to">
+  <a href="matakite-poc.html#season">Season</a>
+  <a href="#injuries">Available</a>
+  <a href="#charts">Sheets</a>
+  <a href="#learnings">Meetings</a>
+  <a href="sources.html">Sources</a>
+</nav>
 <div class="wrap">
   <div class="topbar">
     <div class="brand">
-      <div><div class="name">MATAKITE</div><div class="sub">Player dossier</div></div>
+      <div><div class="name">Dossier</div><div class="sub">Players · no photographs</div></div>
     </div>
     <div class="actions">
-      <a class="home" href="matakite-poc.html">Main page</a>
       <button class="act ghost" id="preview-btn" type="button">Preview coaching pack</button>
       <button class="act" id="print-btn" type="button">Download coaching pack</button>
     </div>
@@ -571,5 +603,6 @@
   }
 })();
 </script>
+<script src="src/nav.js"></script>
 </body>
 </html>

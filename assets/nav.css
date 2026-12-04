@@ -1,0 +1,26 @@
+.site-nav{position:sticky;top:0;z-index:70;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:10px 20px;background:#0a0a0a;border-bottom:1px solid rgba(239,235,226,.16);color:#efebe2}
+.site-nav .brand{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:900;font-size:26px;letter-spacing:.04em;text-decoration:none;color:#efebe2}
+.desk{display:flex;gap:8px 22px;align-items:center;flex-wrap:wrap}
+.desk a,.jump a{font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#9ea3a8;min-height:44px;display:inline-flex;align-items:center}
+.desk a[aria-current="true"],.desk a[aria-current="page"],.jump a[aria-current="true"]{color:#efebe2}
+.desk a[aria-current="true"]{box-shadow:inset 0 -2px 0 #efebe2}
+.nav-progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(239,235,226,.12)}
+.nav-progress i{display:block;height:100%;width:0;background:#efebe2}
+.menu-btn{display:none;min-width:44px;min-height:44px;padding:0 14px;border:1px solid #efebe2;background:transparent;color:#efebe2;font-family:"Big Shoulders Display","Arial Narrow",sans-serif;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:18px;cursor:pointer}
+.site-menu{position:fixed;inset:0;z-index:60;background:#0a0a0a;color:#efebe2;padding:88px 24px 108px;overflow:auto}
+.site-menu nav{display:flex;flex-direction:column}
+.site-menu a{display:flex;align-items:center;min-height:64px;border-bottom:1px solid rgba(239,235,226,.16);font-family:"Big Shoulders Display","Arial Narrow",sans-serif;font-weight:800;font-size:clamp(32px,8vw,52px);letter-spacing:.02em;text-transform:uppercase;text-decoration:none;color:#efebe2}
+.site-menu a[aria-current="true"],.site-menu a[aria-current="page"]{color:#0a0a0a;background:#efebe2;padding-left:12px}
+.jump{display:none}
+body.menu-open{overflow:hidden}
+:focus-visible{outline:2px solid #efebe2;outline-offset:3px}
+@media(max-width:1099px){
+  .desk{display:none}
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center}
+  .jump{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;background:#0a0a0a;border-top:1px solid rgba(239,235,226,.16);overflow-x:auto}
+  .jump a{flex:1 0 auto;min-width:76px;min-height:56px;justify-content:center;padding:0 10px}
+  body{padding-bottom:64px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
