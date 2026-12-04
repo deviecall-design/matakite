@@ -39,32 +39,63 @@
     if (event.type === "try" || event.type === "penalty_try") {
       var x = goal + dir * (18 + R(1) * 70);
       var y = 110 + R(2) * 480;
-      return { kind: "try", x: x, y: y };
+      var sx = goal - dir * (200 + R(3) * 260);
+      var sy = Math.max(80, Math.min(620, y + (R(4) - 0.5) * 360));
+      return {
+        kind: "try", x: x, y: y, sx: sx, sy: sy,
+        c1: [sx + dir * (70 + R(5) * 60), sy + (R(6) - 0.5) * 220],
+        c2: [x - dir * (60 + R(7) * 70), y + (R(8) - 0.5) * 180]
+      };
     }
     var y2 = event.type === "conversion" && lastTryY != null ? lastTryY : 120 + R(2) * 460;
     var distance = event.type === "drop_goal" ? 170 + R(3) * 120 : 140 + R(3) * 180;
-    return { kind: "kick", x: goal - dir * distance, y: y2 };
+    return { kind: "kick", x: goal - dir * distance, y: y2, gx: goal, gy: 350 };
   }
-  function drawEvents(layer, events) {
-    while (layer.firstChild) layer.removeChild(layer.firstChild);
-    var lastY = null;
-    (events || []).forEach(function (event, index) {
-      var place = geom(event, lastY);
-      if (event.type === "try" || event.type === "penalty_try") lastY = place.y;
-      var col = event.side === "nz" ? "#efebe2" : "#8d9298";
-      var latest = index === events.length - 1;
-      var radius = place.kind === "try" ? 14 : 8;
-      el("circle", {
-        cx: place.x.toFixed(1),
-        cy: place.y.toFixed(1),
-        r: radius,
-        fill: event.success === false ? "none" : col,
-        stroke: col,
-        "stroke-width": 2,
-        opacity: latest ? "1" : "0.55",
-        class: latest ? "hit" : ""
-      }, layer);
-    });
+  function pathOf(place) {
+    if (place.kind === "try") {
+      return "M" + place.sx + "," + place.sy + " C" + place.c1[0] + "," + place.c1[1] + " " + place.c2[0] + "," + place.c2[1] + " " + place.x + "," + place.y;
+    }
+    var mx = (place.x + place.gx) / 2;
+    var my = Math.min(place.y, place.gy) - 90 - Math.abs(place.y - place.gy) * 0.2;
+    return "M" + place.x + "," + place.y + " Q" + mx + "," + my + " " + place.gx + "," + place.gy;
+  }
+  function paintOne(layer, event, place, animate) {
+    var col = event.side === "nz" ? "#efebe2" : "#8d9298";
+    var failed = event.success === false;
+    var grp = el("g", {}, layer);
+    var d = pathOf(place);
+    var path = el("path", { d: d, fill: "none", stroke: col, "stroke-width": "2.4", "stroke-linecap": "round", "vector-effect": "non-scaling-stroke", "stroke-opacity": failed ? "0.4" : "0.9" }, grp);
+    var mark = place.kind === "try" ? 14 : 8;
+    if (place.kind === "try") {
+      el("circle", { cx: place.x, cy: place.y, r: mark, fill: col, opacity: "0.85" }, grp);
+    } else {
+      el("circle", { cx: place.x, cy: place.y, r: mark * 0.6, fill: failed ? "none" : col, stroke: col, "stroke-width": 2 }, grp);
+    }
+    if (animate && window.gsap && path.getTotalLength) {
+      var length = path.getTotalLength();
+      path.style.strokeDasharray = String(length);
+      path.style.strokeDashoffset = String(length);
+      window.gsap.to(path.style, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" });
+    }
+    return place.kind === "try" ? place.y : null;
+  }
+  function drawEvents(layer, events, animateNewest) {
+    var list = events || [];
+    var have = Number(layer.getAttribute("data-n") || "0");
+    if (list.length < have) {
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      have = 0;
+    }
+    var lastY = layer.getAttribute("data-y");
+    lastY = lastY === "" || lastY == null ? null : Number(lastY);
+    if (have === 0) lastY = null;
+    for (var i = have; i < list.length; i++) {
+      var place = geom(list[i], lastY);
+      var y = paintOne(layer, list[i], place, animateNewest && i === list.length - 1);
+      if (y != null) lastY = y;
+    }
+    layer.setAttribute("data-n", String(list.length));
+    layer.setAttribute("data-y", lastY == null ? "" : String(lastY));
   }
   window.MatakitePitchDraw = { drawPitch: drawPitch, drawEvents: drawEvents };
 })();
