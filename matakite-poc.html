@@ -27,6 +27,7 @@
 </nav>
 <header class="hero" id="top">
   <div class="bg" role="img" aria-label="Night stadium. AI-generated image, no real people. Swap assets/hero-blackout.jpg for licensed photography."></div>
+  <div class="hero-mask" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="hero-in">
     <div>
@@ -1702,9 +1703,14 @@
     $("replay-line").innerHTML = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Score progression. New Zealand ' + state.nz + ", opponent " + state.opp + ' at ' + Math.floor(replayMinute) + ' minutes. The list under the chart names each score."><polyline fill="none" stroke="var(--series)" stroke-width="2" points="' + nzLine + '"/><polyline fill="none" stroke="var(--loss)" stroke-width="2" points="' + oppLine + '"/><line x1="' + cursor.toFixed(1) + '" x2="' + cursor.toFixed(1) + '" y1="' + pad + '" y2="' + (H - pad) + '" stroke="var(--bone)" stroke-width="3"/></svg>';
     var pitch = $("replay-pitch");
     if (pitch && window.MatakitePitchDraw) {
-      if (!pitch.querySelector("g")) MatakitePitchDraw.drawPitch(pitch);
-      var layer = pitch.querySelectorAll("g")[1] || pitch.querySelector("g");
-      if (layer) MatakitePitchDraw.drawEvents(layer, state.shown);
+      if (pitch.getAttribute("data-match") !== match.id) {
+        pitch.innerHTML = "";
+        pitch.setAttribute("data-match", match.id);
+        MatakitePitchDraw.drawPitch(pitch);
+      }
+      var groups = pitch.querySelectorAll("g");
+      var layer = groups[groups.length - 1];
+      if (layer) MatakitePitchDraw.drawEvents(layer, state.shown, replayPlaying && !RM);
     }
   }
 
