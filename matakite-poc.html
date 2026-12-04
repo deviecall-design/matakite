@@ -5,28 +5,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MATAKITE | 2026 All Blacks record</title>
 <link rel="icon" href="data:,">
-<script src="src/scoring-replay.js"></script>
+<link rel="preload" as="image" href="assets/hero-640.avif" imagesrcset="assets/hero-640.avif 640w, assets/hero-1280.avif 1280w" imagesizes="100vw" type="image/avif" fetchpriority="high">
+<link rel="preload" href="assets/fonts/big-shoulders-display-900.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Big Shoulders Display";src:url("assets/fonts/big-shoulders-display-900.woff2") format("woff2");font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:Archivo;src:url("assets/fonts/archivo-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Archivo Narrow";src:url("assets/fonts/archivo-narrow-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+:root{--ink:#0a0a0a;--bone:#efebe2;--silver:#9ea3a8;--line:rgba(239,235,226,.16);--disp:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:Archivo,system-ui,sans-serif;--lab:"Archivo Narrow",Archivo,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0a0a0a;color:#efebe2}
+body{font-family:var(--body);font-size:16px;line-height:1.5}
+.site-nav{position:sticky;top:0;z-index:70;display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:10px 20px;background:#0a0a0a}
+.site-nav .brand{font-family:var(--disp);font-weight:900;font-size:26px;letter-spacing:.04em;text-decoration:none;color:#efebe2;min-height:44px;display:inline-flex;align-items:center}
+.hero{position:relative;height:calc(100dvh - 64px);min-height:560px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hero picture.bg{position:absolute;inset:0;z-index:0;margin:0;width:100%;height:100%}
+.hero picture.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;filter:grayscale(1) contrast(1.08);display:block}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,10,10,.88) 0%,rgba(10,10,10,.2) 22%,transparent 36%),linear-gradient(90deg,rgba(10,10,10,.94) 0%,rgba(10,10,10,.55) 40%,rgba(10,10,10,.1) 75%),linear-gradient(0deg,#0a0a0a 0%,rgba(10,10,10,0) 38%)}
+.hero-in{position:relative;z-index:3;padding:0 40px 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:32px;margin-bottom:132px}
+.hero h1{font-family:var(--disp);font-weight:900;text-transform:uppercase;line-height:.86;font-size:clamp(52px,7.4vw,128px);margin:0}
+.hero h1 .ln{display:block}
+.hero h1 .out{color:transparent;-webkit-text-stroke:2px #efebe2}
+.lab{font-family:var(--lab);font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#9ea3a8}
+.rec{text-align:right}
+.rec .big{font-family:var(--disp);font-weight:900;font-size:clamp(72px,11vw,190px);line-height:.82;white-space:nowrap}
+@media(max-width:900px){.hero-in{grid-template-columns:1fr;padding-left:16px;padding-right:16px}.rec{text-align:left}.hero h1{font-size:clamp(56px,18vw,96px)}}
+</style>
+<link rel="preload" href="assets/blackout.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" href="assets/nav.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript>
 <link rel="stylesheet" href="assets/blackout.css">
-<script src="assets/vendor/gsap.min.js"></script>
-<script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="src/season-window.js"></script>
-<script src="src/pitch-draw.js"></script>
+<link rel="stylesheet" href="assets/nav.css">
+</noscript>
 </head>
-<body>
-<a class="skip" href="#record">Skip to the record</a>
-<nav class="top" aria-label="Page sections">
-  <a class="brand" href="#record">MATAKITE</a>
-  <ul>
-    <li><a href="#season">Season</a></li>
-    <li><a href="#replay">Replay</a></li>
-    <li><a href="#thirteen">The Thirteen</a></li>
-    <li><a href="#players">Players</a></li>
-    <li><a href="player-dossier.html">Dossier</a></li>
-    <li><a href="data/SOURCES.md">Sources</a></li>
-  </ul>
-</nav>
-<header class="hero" id="top">
-  <div class="bg" role="img" aria-label="Night stadium. AI-generated image, no real people. Swap assets/hero-blackout.jpg for licensed photography."></div>
+<body data-page="season">
+<a class="skip" href="#season">Skip to the season</a>
+<header class="site-nav" aria-label="MATAKITE">
+  <a class="brand" href="#top">MATAKITE</a>
+  <nav class="desk" aria-label="Sections">
+    <a href="#season" data-spy-link>Season</a>
+    <a href="#replay" data-spy-link>Replay</a>
+    <a href="#thirteen" data-spy-link>The Thirteen</a>
+    <a href="#players" data-spy-link>Players</a>
+    <a href="player-dossier.html" data-page-link="dossier">Dossier</a>
+    <a href="sources.html" data-page-link="sources">Sources</a>
+  </nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div class="nav-progress" aria-hidden="true"><i></i></div>
+</header>
+<div id="site-menu" class="site-menu" hidden>
+  <nav aria-label="Sections">
+    <a href="#season" data-spy-link>Season</a>
+    <a href="#replay" data-spy-link>Replay</a>
+    <a href="#thirteen" data-spy-link>The Thirteen</a>
+    <a href="#players" data-spy-link>Players</a>
+    <a href="#compare" data-spy-link>Compare</a>
+    <a href="#trends" data-spy-link>Trends</a>
+    <a href="#meetings" data-spy-link>Learnings</a>
+    <a href="#fixtures" data-spy-link>Fixtures</a>
+    <a href="#notes" data-spy-link>Notes</a>
+    <a href="player-dossier.html" data-page-link="dossier">Dossier</a>
+    <a href="sources.html" data-page-link="sources">Sources</a>
+  </nav>
+</div>
+<main id="content">
+<div class="hero" id="top">
+  <picture class="bg">
+    <source type="image/avif" srcset="assets/hero-640.avif 640w, assets/hero-1280.avif 1280w" sizes="100vw">
+    <source type="image/webp" srcset="assets/hero-640.webp 640w, assets/hero-1280.webp 1280w" sizes="100vw">
+    <img src="assets/hero-1280.webp" width="1280" height="720" alt="Night stadium. AI-generated image, no real people. Swap this file for licensed match photography." fetchpriority="high" decoding="async">
+  </picture>
   <div class="hero-mask" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="hero-in">
@@ -45,11 +92,35 @@
       </div>
     </div>
   </div>
-  <p class="ai-note">AI-generated image. No real people. Replace assets/hero-blackout.jpg with licensed match photography.</p>
+  <div class="board-mask" aria-hidden="true"></div>
+  <p class="ai-note"><span class="ai-short">AI-generated image. No real people.</span><span class="ai-long"> Replace assets/hero-blackout.jpg with licensed match photography.</span></p>
   <div class="scrollhint lab"><i></i>Scroll</div>
   <div class="tick" aria-hidden="true"><div class="tr" id="ticker"></div></div>
-</header>
-<section id="season">
+</div>
+<p class="scroll-cue"><a href="#season">Scroll: 13 Tests, replay, players</a></p>
+<nav class="section-rail" aria-label="On this page">
+  <span class="rail-kicker">On this page</span>
+  <a href="#season" data-spy-link><i>01</i>Season</a>
+  <a href="#replay" data-spy-link><i>02</i>Replay</a>
+  <a href="#thirteen" data-spy-link><i>03</i>Thirteen</a>
+  <a href="#players" data-spy-link><i>04</i>Players</a>
+  <a href="#compare" data-spy-link><i>05</i>Compare</a>
+  <a href="#trends" data-spy-link><i>06</i>Trends</a>
+  <a href="#meetings" data-spy-link><i>07</i>Learnings</a>
+  <a href="#fixtures" data-spy-link><i>08</i>Fixtures</a>
+  <a href="#notes" data-spy-link><i>09</i>Notes</a>
+  <a href="player-dossier.html"><i>10</i>Dossier</a>
+  <a href="sources.html"><i>11</i>Sources</a>
+</nav>
+<nav class="jump" aria-label="Jump to">
+  <a href="#season" data-spy-link>Season</a>
+  <a href="#replay" data-spy-link>Replay</a>
+  <a href="#thirteen" data-spy-link>Thirteen</a>
+  <a href="#players" data-spy-link>Players</a>
+  <a href="player-dossier.html">Dossier</a>
+  <a href="#top">Top</a>
+</nav>
+<section id="season" data-spy>
   <div class="sec-h"><h2>01 — The season, Test by Test</h2><span class="lab">Arrow keys, drag, or the bars</span></div>
   <p class="lede" id="honesty" style="padding:0 40px"></p>
   <div id="stats-mismatch" class="banner bad" hidden></div>
@@ -72,18 +143,28 @@
       </div>
     </aside>
   </div>
-  <div class="track" id="track" role="radiogroup" aria-label="Choose a Test"></div>
+  <div class="test-chips" id="test-chips" aria-label="Choose a Test"></div>
+  <div class="track" id="track" role="radiogroup" aria-label="Margin of each Test"></div>
   <div class="ctl">
     <button class="btn solid" type="button" id="play-season">Play the season</button>
     <span class="lab" id="sl">Loading</span>
   </div>
+  <div class="next-up">
+    <a class="next-card" href="#replay"><span class="lab">Next up</span><strong>Match replay</strong><span>One sourced clock for the four end-of-year Tests.</span></a>
+    <a class="to-top" href="#top">Back to top</a>
+  </div>
 </section>
-<section id="replay">
+<section id="replay" data-spy>
   <div class="sec-h"><h2>02 — Match replay</h2><span class="lab">Scoring plays from one published timeline</span></div>
   <p class="meta" style="padding:0 40px">Play, pause and the range move through one sourced clock. Ball marks are an illustrative redraw. The file has minutes, not field coordinates. Possession and territory are not shown.</p>
   <div class="rp-stage">
     <svg class="pitch" id="replay-pitch"></svg>
     <div class="clock" id="replay-clock">-</div>
+    <div class="replay-status" id="replay-status" hidden>
+      <p class="scoreline" id="replay-scoreline">0–0</p>
+      <p class="lab">Press play</p>
+      <p class="meta" id="replay-first"></p>
+    </div>
   </div>
   <div class="replay-bar">
     <button class="btn solid" type="button" id="replay-play" aria-disabled="true">Play replay</button>
@@ -94,10 +175,26 @@
   <div class="panel" id="replay-board" aria-live="polite" style="margin:16px 40px"></div>
   <div id="replay-line" style="margin:0 40px"></div>
   <div id="replay-events" style="margin:0 40px 24px"></div>
+  <div class="next-up">
+    <a class="next-card" href="#thirteen"><span class="lab">Next up</span><strong>The Thirteen</strong><span>Swipe every Test. Scores are New Zealand first.</span></a>
+    <a class="to-top" href="#top">Back to top</a>
+  </div>
 </section>
-<section id="thirteen">
-  <div class="hz" id="thirteen-row">
-    <div class="intro"><div><div class="lab">03 — All thirteen</div><h2 class="disp">The<br>Thirteen</h2></div><p class="lab">Scroll sideways through every Test. Scores are New Zealand first.</p></div>
+<section id="thirteen" data-spy>
+  <div class="thirteen-lead">
+    <div class="lab">03 — All thirteen</div>
+    <h2 class="disp">The Thirteen</h2>
+    <p class="lab">Scores are New Zealand first.</p>
+  </div>
+  <div class="hz-ctl">
+    <button class="btn" type="button" id="thirteen-prev">Previous</button>
+    <button class="btn" type="button" id="thirteen-next">Next</button>
+    <span class="lab">Swipe the row. Each card snaps.</span>
+  </div>
+  <div class="hz" id="thirteen-row" tabindex="0" aria-label="The thirteen Tests. Swipe, or use the previous and next buttons."></div>
+  <div class="next-up">
+    <a class="next-card" href="#players"><span class="lab">Next up</span><strong>Players</strong><span>Starts, bench and points from the Test score sheets.</span></a>
+    <a class="to-top" href="#top">Back to top</a>
   </div>
 </section>
 <div class="sheet">
@@ -123,6 +220,10 @@
     <div class="form" id="form" style="margin-top:12px"></div>
     <p class="note" id="all-games"></p>
     <div class="panel" id="coach"></div>
+    <div class="next-up">
+      <a class="next-card" href="#cycle"><span class="lab">Next up</span><strong>This Test</strong><span>Pre-match notes, then the score sheet after the whistle.</span></a>
+      <a class="to-top" href="#top">Back to top</a>
+    </div>
   </section>
 
   <section id="cycle">
@@ -135,9 +236,13 @@
     <p class="phase">2 · Post-match</p>
     <h2 id="post-title">Post-match</h2>
     <div id="post-match"></div>
+    <div class="next-up">
+      <a class="next-card" href="#players"><span class="lab">Next up</span><strong>Players</strong><span>Starts, bench and points from the Test score sheets.</span></a>
+      <a class="to-top" href="#top">Back to top</a>
+    </div>
   </section>
 
-  <section id="players">
+  <section id="players" data-spy>
     <h2>Players</h2>
     <p class="note">Starts and bench are match-day 23s, not minutes. Points are tries, conversions and penalties on the Test score sheets. A try is 5, a conversion is 2, a penalty goal is 3. A penalty try is not given to a player. NZ Rugby Stats opens the official profile. Those pages are links only. Their figures are not copied into this table.</p>
     <div class="filters">
@@ -167,6 +272,10 @@
         <tbody id="player-body"></tbody>
       </table>
     </div>
+    <div class="next-up">
+      <a class="next-card" href="#compare"><span class="lab">Next up</span><strong>Compare players</strong><span>The same score sheets, side by side. Not a rating.</span></a>
+      <a class="to-top" href="#top">Back to top</a>
+    </div>
   </section>
 
   <section id="compare">
@@ -174,17 +283,30 @@
     <p class="note">The same score sheets, side by side. Nothing here is a rating.</p>
     <div class="compare-picks" id="compare-picks"></div>
     <div id="compare-out"></div>
+    <div class="next-up">
+      <a class="next-card" href="#trends"><span class="lab">Next up</span><strong>Trends</strong><span>Results, margins and scorers across the season.</span></a>
+      <a class="to-top" href="#top">Back to top</a>
+    </div>
   </section>
 
   <section id="trends">
+    <div class="fold-bar">
+      <h2>Trends</h2>
+      <button type="button" class="fold-btn" aria-expanded="false" aria-controls="trends-body">Show</button>
+    </div>
+    <div id="trends-body" class="fold-body">
     <p class="phase">3 · Trends</p>
-    <h2>Trends</h2>
     <p class="note" id="trends-note">Running view of the season: results, margins, scorers and the injury notes. Every number is from the files. The selected Test is marked when it has been played.</p>
     <div class="filters">
       <button class="fbtn on" type="button" id="games-tests">Tests only</button>
       <button class="fbtn" type="button" id="games-all">Tests and tour matches</button>
     </div>
     <div class="charts" id="chart-grid"></div>
+    </div>
+    <div class="next-up">
+      <a class="next-card" href="#meetings"><span class="lab">Next up</span><strong>Match learnings</strong><span>Published notes tied to the Tests, not a model.</span></a>
+      <a class="to-top" href="#top">Back to top</a>
+    </div>
   </section>
 
   <section id="meetings">
@@ -194,16 +316,34 @@
     <div id="learn-list"></div>
     <h2>Game plan, from public reporting</h2>
     <div id="game-plan"></div>
+    <div class="next-up">
+      <a class="next-card" href="#fixtures"><span class="lab">Next up</span><strong>Results and fixtures</strong><span>Every Test in this file, New Zealand first.</span></a>
+      <a class="to-top" href="#top">Back to top</a>
+    </div>
   </section>
 
   <section id="fixtures">
-    <h2>Results and fixtures</h2>
+    <div class="fold-bar">
+      <h2>Results and fixtures</h2>
+      <button type="button" class="fold-btn" aria-expanded="false" aria-controls="fixtures-body">Show</button>
+    </div>
+    <div id="fixtures-body" class="fold-body">
     <p class="note" id="score-convention"></p>
     <div id="rugbyapi"></div>
     <div class="cards" id="fixture-cards"></div>
+    </div>
+    <div class="next-up">
+      <a class="next-card" href="#notes"><span class="lab">Next up</span><strong>Context and sources</strong><span>Where the reports disagree, and what is not verified.</span></a>
+      <a class="to-top" href="#top">Back to top</a>
+    </div>
   </section>
 
   <section id="notes">
+    <div class="fold-bar">
+      <h2>Notes</h2>
+      <button type="button" class="fold-btn" aria-expanded="false" aria-controls="notes-body">Show</button>
+    </div>
+    <div id="notes-body" class="fold-body">
     <h2>Context</h2>
     <div id="opponents" class="split"></div>
     <h2>Where the sources use different words</h2>
@@ -216,14 +356,24 @@
       <p class="note">The six names and the feed cards describe a setup that has not been built. A card here is not a connected source.</p>
       <div id="sample-block"></div>
     </details>
+    </div>
+    <div class="next-up">
+      <a class="next-card" href="player-dossier.html"><span class="lab">Next up</span><strong>Player dossier</strong><span>Availability, score sheets and what to take into the meeting.</span></a>
+      <a class="to-top" href="#top">Back to top</a>
+    </div>
   </section>
 
   <p class="foot" id="foot"></p>
 </div>
+</main>
 
 <div id="drawer-back" class="drawer-back" hidden></div>
 <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden tabindex="-1"></aside>
 
+<script src="src/scoring-replay.js"></script>
+<script src="src/season-window.js"></script>
+<script src="src/pitch-draw.js"></script>
+<script src="src/nav.js"></script>
 <script src="src/data/player-provider.js"></script>
 <script>
 (function () {
@@ -1539,6 +1689,23 @@
     }).join("");
     var current = tests[currentIndex];
     $("sl").textContent = "Test " + (currentIndex + 1) + " of " + tests.length + " · " + current.dateLabel + " v " + current.opponent;
+    var chips = $("test-chips");
+    if (chips) {
+      chips.innerHTML = tests.map(function (test, index) {
+        var on = index === currentIndex;
+        return '<button type="button" class="chip' + (on ? " on" : "") + '" data-id="' + esc(test.id) + '" aria-pressed="' + on + '">' + esc(CODE[test.opponent] || test.dateLabel) + "</button>";
+      }).join("");
+      var chosen = chips.querySelector(".on");
+      if (chosen && chosen.parentElement) {
+        var row = chosen.parentElement;
+        row.scrollLeft = Math.max(0, chosen.offsetLeft - (row.clientWidth - chosen.offsetWidth) / 2);
+      }
+    }
+    var node = $("track").querySelector("[aria-checked=true]");
+    if (node && node.parentElement) {
+      var track = node.parentElement;
+      track.scrollLeft = Math.max(0, node.offsetLeft - (track.clientWidth - node.offsetWidth) / 2);
+    }
   }
 
   function renderStage(current) {
@@ -1675,6 +1842,18 @@
     var engine = window.MatakiteReplay;
     var state = engine.stateAt(match.events, replayMinute);
     $("replay-clock").textContent = Math.floor(replayMinute) + "'";
+    var idle = $("replay-status");
+    if (idle) {
+      var first = (match.events || [])[0];
+      var atKickoff = !replayPlaying && state.shown.length === 0;
+      idle.hidden = !atKickoff;
+      if (atKickoff) {
+        $("replay-scoreline").textContent = state.nz + "–" + state.opp;
+        $("replay-first").textContent = first
+          ? "First score " + first.minute + "' · " + String(first.type || "").replace(/_/g, " ") + " · " + (first.player || "Player not named")
+          : "No scoring event is stored for this clock.";
+      }
+    }
     $("replay-range").value = String(Math.round(replayMinute));
     $("replay-range").setAttribute("aria-valuetext", Math.floor(replayMinute) + " minutes, New Zealand " + state.nz + ", opponent " + state.opp);
     var runNz = 0, runOpp = 0;
@@ -1685,7 +1864,10 @@
     }).join("");
     var diffs = (match.disagreements || []).map(function (line) { return "<li>" + esc(line) + "</li>"; }).join("");
     $("replay-board").innerHTML = "<p class='eyebrow'>Sourced clock · " + esc(match.sources && match.sources[0] ? match.sources[0].name : "source in the file") + "</p><p class='clock'>" + state.nz + " - " + state.opp + "</p><p class='meta'>" + esc(match.minuteNote || "") + "</p>" + (diffs ? "<ul class='plain'>" + diffs + "</ul>" : "") + "<p class='srcs'>Final on this file " + match.final.nz + "-" + match.final.opp + ". Half-time " + (match.halfTime ? match.halfTime.nz + "-" + match.halfTime.opp : "not stored") + ". Possession and territory are not shown.</p>";
-    $("replay-events").innerHTML = rows ? "<ol class='plain'>" + rows + "</ol>" : "<p>No scoring event at or before this minute.</p>";
+    var idleLine = !replayPlaying && state.shown.length === 0
+      ? "<p>Press play to start the replay.</p>"
+      : "<p>No scoring event at or before this minute.</p>";
+    $("replay-events").innerHTML = rows ? "<ol class='plain'>" + rows + "</ol>" : idleLine;
     var max = Number($("replay-range").max) || 80;
     var coords = [];
     for (var minute = 0; minute <= max; minute += 1) {
@@ -1734,26 +1916,31 @@
         row.appendChild(panel);
       });
       row.setAttribute("data-ready", "1");
-      if (!RM && window.gsap && window.ScrollTrigger && window.matchMedia("(min-width: 901px)").matches) {
-        gsap.registerPlugin(ScrollTrigger);
-        gsap.to(row, { x: function () { return -(row.scrollWidth - window.innerWidth); }, ease: "none", scrollTrigger: { trigger: "#thirteen", pin: true, scrub: 0.6, start: "top top", end: function () { return "+=" + Math.max(0, row.scrollWidth - window.innerWidth); }, invalidateOnRefresh: true } });
-      }
     }
     var h1 = $("h1");
     if (h1 && !h1.getAttribute("data-ready")) {
-      h1.querySelectorAll(".ln").forEach(function (line) {
-        var chars = line.textContent.split("");
-        line.innerHTML = chars.map(function (ch) { return '<span class="ch">' + (ch === " " ? "&nbsp;" : esc(ch)) + "</span>"; }).join("");
-      });
       h1.setAttribute("data-ready", "1");
-      if (!RM && window.gsap) {
-        gsap.set("#h1 .ch", { yPercent: 110 });
-        gsap.to("#h1 .ch", { yPercent: 0, duration: 1.05, ease: "expo.out", stagger: 0.03 });
-        gsap.to("#h1 .out", { color: "#efebe2", webkitTextStroke: "0px transparent", duration: 1.2, delay: 1.1 });
-      } else {
-        var outlined = h1.querySelector(".out");
-        if (outlined) outlined.style.color = "#efebe2";
+      function playHero() {
+        if (RM || !window.gsap) {
+          var outlined = h1.querySelector(".out");
+          if (outlined) outlined.style.color = "#efebe2";
+          return;
+        }
+        h1.querySelectorAll(".ln").forEach(function (line) {
+          if (line.querySelector(".ch")) return;
+          var chars = line.textContent.split("");
+          line.innerHTML = chars.map(function (ch) { return '<span class="ch">' + (ch === " " ? "&nbsp;" : esc(ch)) + "</span>"; }).join("");
+        });
+        gsap.from("#h1 .ch", { yPercent: 18, opacity: 0.4, duration: 0.7, ease: "expo.out", stagger: 0.02 });
+        gsap.to("#h1 .out", { color: "#efebe2", webkitTextStroke: "0px transparent", duration: 0.8, delay: 0.4 });
       }
+      window.addEventListener("load", function () {
+        if (RM || window.gsap) { playHero(); return; }
+        var script = document.createElement("script");
+        script.src = "assets/vendor/gsap.min.js";
+        script.onload = playHero;
+        document.body.appendChild(script);
+      });
     }
     if (season && season.derived) {
       countText($("hero-w"), season.derived.won);
@@ -1885,11 +2072,13 @@
     function pick(event) {
       var rect = track.getBoundingClientRect();
       var tests = scrubList();
-      var index = Math.round(((event.clientX - rect.left) / rect.width) * (tests.length - 1));
+      var x = event.clientX - rect.left + track.scrollLeft;
+      var index = Math.round((x / track.scrollWidth) * (tests.length - 1));
       index = Math.max(0, Math.min(tests.length - 1, index));
       selectTest(tests[index].id);
     }
     track.addEventListener("pointerdown", function (event) {
+      if (event.pointerType === "touch") return;
       drag = true;
       if (track.setPointerCapture) track.setPointerCapture(event.pointerId);
       pick(event);
@@ -1897,6 +2086,11 @@
     track.addEventListener("pointermove", function (event) { if (drag) pick(event); });
     track.addEventListener("pointerup", function () { drag = false; });
     track.addEventListener("pointercancel", function () { drag = false; });
+    var chips = $("test-chips");
+    if (chips) chips.addEventListener("click", function (event) {
+      var chip = event.target.closest("[data-id]");
+      if (chip) selectTest(chip.getAttribute("data-id"));
+    });
     track.addEventListener("keydown", function (event) {
       var tests = scrubList();
       var index = 0;

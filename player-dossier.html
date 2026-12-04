@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MATAKITE · Player dossier</title>
 <link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/nav.css">
 <style>
   @font-face{font-family:"Big Shoulders Display";src:url("assets/fonts/big-shoulders-display-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
   @font-face{font-family:Archivo;src:url("assets/fonts/archivo-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -24,7 +25,7 @@
   .wrap{max-width:1080px;margin:0 auto}
   a{color:var(--them);text-decoration:none}
   a:hover{text-decoration:underline}
-  h2{font-family:"Big Shoulders Display","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.04em;line-height:.95;font-size:36px;font-weight:800;margin:28px 0 10px}
+  h2{font-family:"Big Shoulders Display","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.04em;line-height:.95;font-size:36px;font-weight:800;margin:28px 0 10px;scroll-margin-top:84px}
   .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;font-weight:400}
   .topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
   .brand{display:flex;align-items:center;gap:10px}
@@ -50,7 +51,7 @@
   .res .sc{font-size:11px;color:var(--ink)}
   .strip{display:flex;flex-wrap:wrap;gap:6px}
   .badge{display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:4px 9px;font-size:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-  .badge.out{border-color:var(--threat);color:var(--threat)}
+  .badge.out{border-color:#ffb4a8;color:#ffb4a8}
   .badge.back{border-color:var(--open);color:var(--open)}
   .badge .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
   .timeline{display:flex;flex-direction:column;gap:0;margin-top:8px}
@@ -102,6 +103,8 @@
   .learn h3{font-size:22px;font-family:"Instrument Serif",Georgia,serif;font-weight:400;margin:2px 0 6px}
   .learn p{font-size:13.5px;color:var(--ink)}
   .srcs{font-size:11.5px;color:var(--dim);margin-top:6px}
+  .srcs a,.foot a,p a{text-decoration:underline;text-underline-offset:2px}
+  .site-nav a,.jump a,.next-card{text-decoration:none}
   .unit{margin:14px 0 8px}
   .unit-h{font-family:"Instrument Serif",Georgia,serif;text-transform:none;letter-spacing:-0.02em;font-size:22px;font-weight:400;color:var(--fwd);margin-bottom:8px;display:flex;align-items:center;gap:8px}
   .unit-h.back{color:var(--them)}
@@ -116,9 +119,9 @@
   .pchip.out{border-color:var(--threat)}
   .pchip.omitted{border-color:var(--watch)}
   .flag{display:inline-block;font-family:Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;font-size:12px;padding:1px 5px;border-radius:4px;margin-left:4px}
-  .flag.out{background:color-mix(in srgb,var(--threat) 18%,transparent);color:var(--threat)}
-  .flag.c{background:color-mix(in srgb,var(--call) 18%,transparent);color:var(--call)}
-  .flag.omit{background:color-mix(in srgb,var(--watch) 18%,transparent);color:var(--watch)}
+  .flag.out{background:#3a2422;color:#ffb4a8}
+  .flag.c{background:#2a2a2a;color:#efebe2}
+  .flag.omit{background:#2c2d30;color:#d7dbdf}
   ul.plain{margin:6px 0 0 18px;color:var(--ink);font-size:13px}
   ul.plain li{margin:4px 0}
   .foot{margin-top:16px;text-align:center;font-size:11px;color:var(--dim);line-height:1.6}
@@ -157,14 +160,47 @@
   body.pack-preview .track{background:#e6ebef}
 </style>
 </head>
-<body>
+<body data-page="dossier">
+<a class="skip" href="#honesty">Skip to the dossier</a>
+<header class="site-nav" id="top" aria-label="MATAKITE">
+  <a class="brand" href="matakite-poc.html">MATAKITE</a>
+  <nav class="desk" aria-label="Sections">
+    <a href="matakite-poc.html#season">Season</a>
+    <a href="matakite-poc.html#replay">Replay</a>
+    <a href="matakite-poc.html#thirteen">The Thirteen</a>
+    <a href="matakite-poc.html#players">Players</a>
+    <a href="player-dossier.html" data-page-link="dossier">Dossier</a>
+    <a href="sources.html" data-page-link="sources">Sources</a>
+  </nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div class="nav-progress" aria-hidden="true"><i></i></div>
+</header>
+<div id="site-menu" class="site-menu" hidden>
+  <nav aria-label="Sections">
+    <a href="matakite-poc.html#season">Season</a>
+    <a href="matakite-poc.html#replay">Replay</a>
+    <a href="matakite-poc.html#players">Players</a>
+    <a href="#injuries">Availability</a>
+    <a href="#learnings">Meetings</a>
+    <a href="player-dossier.html" data-page-link="dossier">Dossier</a>
+    <a href="sources.html" data-page-link="sources">Sources</a>
+  </nav>
+</div>
+<nav class="jump" aria-label="Jump to">
+  <a href="matakite-poc.html#season">Season</a>
+  <a href="#injuries">Available</a>
+  <a href="#charts">Sheets</a>
+  <a href="#learnings">Meetings</a>
+  <a href="sources.html">Sources</a>
+  <a href="#top">Top</a>
+</nav>
+<main id="content">
 <div class="wrap">
   <div class="topbar">
     <div class="brand">
-      <div><div class="name">MATAKITE</div><div class="sub">Player dossier</div></div>
+      <div><h1 class="name">Dossier</h1><div class="sub">Players · no photographs</div></div>
     </div>
     <div class="actions">
-      <a class="home" href="matakite-poc.html">Main page</a>
       <button class="act ghost" id="preview-btn" type="button">Preview coaching pack</button>
       <button class="act" id="print-btn" type="button">Download coaching pack</button>
     </div>
@@ -178,12 +214,20 @@
     <div class="form" id="form"></div>
     <p class="note" id="record" style="margin-bottom:0"></p>
   </div>
+  <div class="next-up">
+    <a class="next-card" href="#injuries"><span class="lab">Next up</span><strong>Who is available</strong><span>Who is out, and who is back with the group.</span></a>
+    <a class="to-top" href="#top">Back to top</a>
+  </div>
 
   <h2 id="injuries">Who is available</h2>
   <div class="panel">
     <div class="strip" id="injury-strip"></div>
     <div class="timeline" id="timeline"></div>
     <p class="note" id="returned" style="margin-bottom:0"></p>
+  </div>
+  <div class="next-up">
+    <a class="next-card" href="#charts"><span class="lab">Next up</span><strong>Score sheets</strong><span>Tries and points from the Tests on this page.</span></a>
+    <a class="to-top" href="#top">Back to top</a>
   </div>
 
   <h2 id="charts">From the Test score sheets</h2>
@@ -198,23 +242,43 @@
     <div id="chart-units" style="margin-top:12px"></div>
   </div>
 
-  <h2 class="screen-only">Squad</h2>
+  <div class="next-up">
+    <a class="next-card" href="#squad"><span class="lab">Next up</span><strong>Squad</strong><span>Starts and bench. A bench spot is not minutes.</span></a>
+    <a class="to-top" href="#top">Back to top</a>
+  </div>
+
+  <h2 class="screen-only" id="squad">Squad</h2>
   <p class="note screen-only" style="margin-top:0">S is times named to start. B is times named on the bench. The count is the Tests on this page. A bench spot is not minutes.</p>
   <div class="filters screen-only" id="filters"></div>
   <div id="detail"><div class="empty">Choose a player. The card uses team sheets and the score sheet only.</div></div>
   <div id="squad" class="screen-only"></div>
 
+  <div class="next-up">
+    <a class="next-card" href="#learnings"><span class="lab">Next up</span><strong>The meeting</strong><span>What the published notes support taking into the room.</span></a>
+    <a class="to-top" href="#top">Back to top</a>
+  </div>
+
   <h2 id="learnings">What to take into the meeting</h2>
   <div class="panel" id="learn-list"></div>
 
-  <h2>Not verified</h2>
+  <div class="next-up">
+    <a class="next-card" href="#not-verified"><span class="lab">Next up</span><strong>Not verified</strong><span>Claims this dossier does not treat as fact.</span></a>
+    <a class="to-top" href="#top">Back to top</a>
+  </div>
+
+  <h2 id="not-verified">Not verified</h2>
   <div class="panel"><ul class="plain" id="unverified"></ul></div>
 
   <h2 class="print-only">Squad list for the pack</h2>
   <div class="panel print-only" id="pack-table"></div>
 
+  <div class="next-up">
+    <a class="next-card" href="sources.html"><span class="lab">Next up</span><strong>Sources</strong><span>The notes behind the season file and this dossier.</span></a>
+    <a class="to-top" href="#top">Back to top</a>
+  </div>
   <p class="foot" id="foot"></p>
 </div>
+</main>
 <script src="src/data/player-provider.js"></script>
 <script>
 (function () {
@@ -571,5 +635,6 @@
   }
 })();
 </script>
+<script src="src/nav.js"></script>
 </body>
 </html>

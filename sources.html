@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATAKITE · Sources</title>
+<link rel="stylesheet" href="assets/blackout.css">
+<link rel="stylesheet" href="assets/nav.css">
+<style>
+  main{max-width:88ch;margin:0 auto;padding:28px 20px 96px}
+  .src h1,.src h2,.src h3{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;line-height:.95;margin:1.4em 0 .4em}
+  .src h1{font-size:clamp(40px,8vw,64px);margin-top:0}
+  .src h2{font-size:clamp(28px,5vw,40px)}
+  .src h3{font-size:22px}
+  .src p,.src li{color:#efebe2;font-size:16px;line-height:1.55}
+  .src a{color:#efebe2;text-underline-offset:3px}
+  .src code{font-family:ui-monospace,monos-serif;font-size:.9em;color:#efebe2}
+  .src table{min-width:640px;font-size:14px}
+  .src th{font-family:"Archivo Narrow",Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;font-size:12px;color:#9ea3a8}
+  .src .table-scroll{margin:12px 0 20px}
+</style>
+</head>
+<body data-page="sources">
+<a class="skip" href="#sources-body">Skip to sources</a>
+<header class="site-nav" id="top" aria-label="MATAKITE">
+  <a class="brand" href="matakite-poc.html">MATAKITE</a>
+  <nav class="desk" aria-label="Sections">
+    <a href="matakite-poc.html#season">Season</a>
+    <a href="matakite-poc.html#replay">Replay</a>
+    <a href="matakite-poc.html#thirteen">The Thirteen</a>
+    <a href="matakite-poc.html#players">Players</a>
+    <a href="player-dossier.html" data-page-link="dossier">Dossier</a>
+    <a href="sources.html" data-page-link="sources">Sources</a>
+  </nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div class="nav-progress" aria-hidden="true"><i></i></div>
+</header>
+<div id="site-menu" class="site-menu" hidden>
+  <nav aria-label="Sections">
+    <a href="matakite-poc.html#season">Season</a>
+    <a href="matakite-poc.html#replay">Replay</a>
+    <a href="matakite-poc.html#thirteen">The Thirteen</a>
+    <a href="matakite-poc.html#players">Players</a>
+    <a href="player-dossier.html" data-page-link="dossier">Dossier</a>
+    <a href="sources.html" data-page-link="sources">Sources</a>
+  </nav>
+</div>
+<main id="sources-body">
+  <p class="meta">The same notes as data/SOURCES.md.</p>
+  <article id="src" class="src"><p>Loading sources…</p></article>
+  <div class="next-up">
+    <a class="next-card" href="matakite-poc.html#season"><span class="lab">Next up</span><strong>The season</strong><span>Thirteen Tests, the replay, and the player table.</span></a>
+    <a class="to-top" href="#top">Back to top</a>
+  </div>
+</main>
+<nav class="jump" aria-label="Jump to">
+  <a href="matakite-poc.html#season">Season</a>
+  <a href="matakite-poc.html#replay">Replay</a>
+  <a href="player-dossier.html">Dossier</a>
+  <a href="sources.html" data-page-link="sources">Sources</a>
+  <a href="#top">Top</a>
+</nav>
+<script src="src/nav.js"></script>
+<script src="src/markdown.js"></script>
+<script>
+fetch("data/SOURCES.md").then(function (response) {
+  if (!response.ok) throw new Error(response.status);
+  return response.text();
+}).then(function (text) {
+  var host = document.getElementById("src");
+  host.innerHTML = window.MatakiteMarkdown ? window.MatakiteMarkdown.render(text) : "<p>The sources renderer did not load.</p>";
+}).catch(function () {
+  document.getElementById("src").innerHTML = "<p>The sources file did not load. Open data/SOURCES.md directly.</p>";
+});
+</script>
+</body>
+</html>
