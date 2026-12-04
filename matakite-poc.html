@@ -5,259 +5,117 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MATAKITE | 2026 All Blacks record</title>
 <link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
-<style>
-  :root {
-    --bg: #0A0D11;
-    --panel: #141B22;
-    --card: #10161C;
-    --line: #31404C;
-    --line-soft: #24303A;
-    --txt: #F4F7F8;
-    --muted: #C5D0D8;
-    --ink: #E2E9EE;
-    --them: #8FDBE4;
-    --call: #FFB067;
-    --open: #8EE8C0;
-    --threat: #FF9B9B;
-    --watch: #F3D56E;
-    --fwd: #E8B888;
-    --radius: 14px;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: #0A0D11;
-    color: var(--txt);
-    font-family: Inter, system-ui, sans-serif;
-    font-size: 17px;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--them); }
-  a:hover { text-decoration-thickness: 2px; }
-  :focus-visible { outline: 3px solid var(--call); outline-offset: 2px; }
-  .skip {
-    position: absolute;
-    left: 12px;
-    top: -40px;
-    background: var(--txt);
-    color: var(--bg);
-    padding: 8px 12px;
-    z-index: 20;
-  }
-  .skip:focus { top: 12px; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 16px 16px 48px; }
-  .kpis > *, .split > *, .charts > *, .panel, .chart-box { min-width: 0; }
-  header.top {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    background: rgba(10, 13, 17, 0.94);
-    border-bottom: 1px solid var(--line);
-    padding: 12px 0 10px;
-    margin: 0 -16px 18px;
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-  .brand-row, .nav-row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
-  .brand-row > a {
-    font-family: "Saira Condensed", sans-serif;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--txt);
-    background: #1C2630;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    min-height: 44px;
-    padding: 8px 12px;
-    display: inline-flex;
-    align-items: center;
-  }
-  .brand { display: flex; gap: 10px; align-items: center; margin-right: auto; }
-  .fern { width: 26px; height: 26px; }
-  .brand .name { font-family: "Saira Condensed", sans-serif; letter-spacing: 0.14em; font-weight: 700; font-size: 20px; }
-  .brand .sub { color: var(--muted); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; font-family: "Saira Condensed", sans-serif; }
-  .nav-row { margin-top: 8px; }
-  .nav-row a, .text-btn, .fbtn, button.act {
-    font-family: "Saira Condensed", sans-serif;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--txt);
-    background: #1C2630;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    min-height: 44px;
-    padding: 8px 12px;
-    display: inline-flex;
-    align-items: center;
-    font-size: 15px;
-    cursor: pointer;
-  }
-  .nav-row a:hover, .text-btn:hover, .fbtn:hover, button.act:hover { border-color: var(--them); }
-  .fbtn.on, button.act.on { background: var(--txt); color: #101418; border-color: var(--txt); }
-  h1, h2, h3 { font-family: "Saira Condensed", sans-serif; letter-spacing: 0.04em; line-height: 1.15; margin: 0; }
-  h1 { font-size: 34px; font-weight: 700; }
-  h2 { font-size: 28px; margin: 28px 0 8px; }
-  h3 { font-size: 22px; }
-  .lede, .note { color: var(--ink); font-size: 16px; max-width: 78ch; }
-  .note { margin: 8px 0 14px; }
-  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
-  .panel {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 16px;
-    margin: 12px 0;
-  }
-  .kpis { display: grid; grid-template-columns: 1fr; gap: 12px; }
-  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 12px; }
-  .kpi .label { color: var(--muted); font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; font-family: "Saira Condensed", sans-serif; }
-  .kpi .value { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 34px; font-weight: 700; margin: 4px 0; line-height: 1.1; }
-  .kpi .meta { color: var(--muted); font-size: 14px; }
-  .form { display: flex; flex-wrap: wrap; gap: 8px; }
-  .res { min-width: 84px; border: 1px solid var(--line); border-radius: 10px; padding: 8px; background: var(--card); text-align: center; color: inherit; text-decoration: none; }
-  .res.W { border-color: #2f8f68; }
-  .res.L { border-color: #a85a5a; }
-  .res .mark { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
-  .res.W .mark { color: var(--open); }
-  .res.L .mark { color: var(--threat); }
-  .res .opp { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-family: "Saira Condensed", sans-serif; }
-  .banner { border: 1px solid var(--call); background: #2A2116; color: #FFE7CC; border-radius: 12px; padding: 12px 14px; margin: 12px 0; }
-  .banner.bad { border-color: var(--threat); background: #2C1717; color: #FFD4D4; }
-  .banner.ok { border-color: #2f8f68; background: #13241C; color: #D9F8EA; }
-  .split { display: grid; grid-template-columns: 1fr; gap: 12px; }
-  .rank-card .value { font-size: 32px; }
-  .gap-box { border: 1px dashed var(--line); border-radius: 12px; padding: 12px; background: #0E141A; }
-  .filters, .compare-picks { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 8px 0 12px; }
-  label.field { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 14px; }
-  input[type="search"], select {
-    background: #0E141A;
-    color: var(--txt);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    min-height: 44px;
-    padding: 8px 10px;
-    font: inherit;
-    font-size: 16px;
-  }
-  .table-scroll { display: block; width: 100%; max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
-  table { width: 100%; border-collapse: collapse; font-size: 16px; min-width: 760px; }
-  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
-  th { color: var(--muted); font-family: "Saira Condensed", sans-serif; letter-spacing: 0.05em; text-transform: uppercase; font-size: 14px; font-weight: 600; }
-  tbody tr:hover { background: rgba(143, 219, 228, 0.06); }
-  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-  .sticky { position: sticky; left: 0; background: #141B22; }
-  button.linkish {
-    background: none;
-    border: 0;
-    color: var(--them);
-    font: inherit;
-    font-weight: 600;
-    padding: 0;
-    cursor: pointer;
-    text-align: left;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-  .tag { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: 13px; border: 1px solid var(--line); color: var(--ink); }
-  .tag.out { border-color: #a85a5a; color: #FFD0D0; }
-  .tag.back { border-color: #2f8f68; color: #D7F6E8; }
-  .tag.worked { color: var(--open); }
-  .tag.missed { color: var(--watch); }
-  .tag.cue { color: var(--call); }
-  .charts { display: grid; grid-template-columns: 1fr; gap: 12px; }
-  .chart-box { height: 280px; position: relative; max-width: 100%; overflow: hidden; }
-  canvas { max-width: 100%; }
-  .cards { display: grid; gap: 10px; }
-  .game { display: grid; gap: 4px; }
-  .game .score { font-size: 28px; font-weight: 700; }
-  .win { color: var(--open); }
-  .loss { color: var(--threat); }
-  .learn h3 { margin: 4px 0; }
-  .srcs { color: var(--muted); font-size: 14px; }
-  ul.plain, ol.plain { margin: 8px 0 0; padding-left: 1.2em; }
-  ul.plain li, ol.plain li { margin: 8px 0; }
-  details { margin: 10px 0; }
-  summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
-  .drawer-back { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 30; }
-  .drawer {
-    position: fixed;
-    z-index: 31;
-    top: 0;
-    right: 0;
-    height: 100%;
-    width: min(520px, 100%);
-    background: #121920;
-    border-left: 1px solid var(--line);
-    overflow: auto;
-    padding: 16px 16px 32px;
-  }
-  .drawer h2 { margin-top: 8px; font-size: 34px; }
-  .mini { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
-  .cell { width: 58px; text-align: center; border: 1px solid var(--line); border-radius: 8px; padding: 4px 0; background: var(--card); }
-  .cell .k { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; }
-  .cell .o, .cell .p { font-size: 12px; color: var(--muted); }
-  td.sticky .profile { display: block; font-size: 13px; font-weight: 600; }
-  .foot { color: var(--muted); font-size: 14px; margin-top: 28px; }
-  .test-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; max-width: 100%; position: relative; }
-  .test-scroll .fbtn { flex: 0 0 auto; white-space: nowrap; }
-  button.res { font: inherit; cursor: pointer; color: inherit; }
-  tr.picked td { background: #1C2832; }
-  .phase { font-family: "Saira Condensed", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--call); font-size: 14px; margin: 0 0 6px; }
-  [hidden] { display: none !important; }
-  @media (min-width: 720px) {
-    .kpis { grid-template-columns: 1fr 1fr; }
-    .split { grid-template-columns: 1fr 1fr; }
-    .charts { grid-template-columns: 1fr 1fr; }
-    h1 { font-size: 42px; }
-  }
-  @media (min-width: 1100px) {
-    .kpis { grid-template-columns: repeat(5, 1fr); }
-    .wrap { padding-left: 24px; padding-right: 24px; }
-    header.top { margin-left: -24px; margin-right: -24px; padding-left: 24px; padding-right: 24px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-  }
-</style>
+<script src="src/scoring-replay.js"></script>
+<link rel="stylesheet" href="assets/blackout.css">
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="src/season-window.js"></script>
+<script src="src/pitch-draw.js"></script>
 </head>
 <body>
 <a class="skip" href="#record">Skip to the record</a>
-<div class="wrap">
-  <header class="top">
-    <div class="brand-row">
-      <div class="brand">
-        <svg class="fern" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C12 2 12 22 12 22M12 22C9 18 5 16 5 16M12 18C9.5 15 6.5 14 6.5 14M12 14C10 12 8 11.5 8 11.5M12 10C10.5 8.7 9.5 8.5 9.5 8.5M12 22C15 18 19 16 19 16M12 18C14.5 15 17.5 14 17.5 14M12 14C14 12 16 11.5 16 11.5M12 10C13.5 8.7 14.5 8.5 14.5 8.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-        <div>
-          <div class="name">MATAKITE</div>
-          <div class="sub">All Blacks dashboard</div>
-        </div>
-      </div>
-      <a href="player-dossier.html">Player dossier</a>
-      <a href="data/SOURCES.md">Sources</a>
+<nav class="top" aria-label="Page sections">
+  <a class="brand" href="#record">MATAKITE</a>
+  <ul>
+    <li><a href="#season">Season</a></li>
+    <li><a href="#replay">Replay</a></li>
+    <li><a href="#thirteen">The Thirteen</a></li>
+    <li><a href="#players">Players</a></li>
+    <li><a href="player-dossier.html">Dossier</a></li>
+    <li><a href="data/SOURCES.md">Sources</a></li>
+  </ul>
+</nav>
+<header class="hero" id="top">
+  <div class="bg" role="img" aria-label="Night stadium. AI-generated image, no real people. Swap assets/hero-blackout.jpg for licensed photography."></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div>
+      <div class="eyebrow lab"><i></i><span id="hero-asof">Season file</span></div>
+      <h1 class="disp" id="h1"><span class="ln">Thirteen</span><span class="ln">Tests.</span><span class="ln out">One season.</span></h1>
     </div>
-    <nav class="nav-row" aria-label="Page sections">
-      <a href="#record">Record</a>
-      <a href="#cycle">This Test</a>
-      <a href="#pre-match">Pre-match</a>
-      <a href="#post-match">Post-match</a>
-      <a href="#trends">Trends</a>
-      <a href="#players">Players</a>
-    </nav>
-  </header>
-
-  <p class="lede" id="honesty"></p>
+    <div class="rec">
+      <div class="lab">Season record</div>
+      <div class="big" id="hero-record"><span id="hero-w">0</span><span class="sep">–</span><span id="hero-l">0</span><span class="sep">–</span><span id="hero-d">0</span></div>
+      <div class="row lab"><span>Won</span><span>Lost</span><span>Drawn</span></div>
+      <div class="sub">
+        <div><span class="lab">Points</span><b id="hero-pts">0–0</b></div>
+        <div><span class="lab">Tries</span><b id="hero-tries">0–0</b></div>
+        <div><span class="lab">Ranked</span><b id="hero-rank">–</b></div>
+      </div>
+    </div>
+  </div>
+  <p class="ai-note">AI-generated image. No real people. Replace assets/hero-blackout.jpg with licensed match photography.</p>
+  <div class="scrollhint lab"><i></i>Scroll</div>
+  <div class="tick" aria-hidden="true"><div class="tr" id="ticker"></div></div>
+</header>
+<section id="season">
+  <div class="sec-h"><h2>01 — The season, Test by Test</h2><span class="lab">Arrow keys, drag, or the bars</span></div>
+  <p class="lede" id="honesty" style="padding:0 40px"></p>
   <div id="stats-mismatch" class="banner bad" hidden></div>
   <div id="load-error" class="banner bad" hidden></div>
-
+  <div class="sc-stage">
+    <div id="stage-score" aria-live="polite">
+      <div class="lab" id="ey"></div>
+      <div class="disp sc-opp" id="opp"></div>
+      <div class="score"><span id="score-a">-</span><span class="dash">–</span><span class="op" id="score-b">-</span><span class="wl" id="resl"></span></div>
+      <div class="meta" id="mt"></div>
+      <div id="ht"></div>
+    </div>
+    <aside id="running" aria-live="polite">
+      <div class="running-row">
+        <div class="stat"><span>Record through this Test<small id="r1s"></small></span><b id="r1">0–0–0</b></div>
+        <div class="stat"><span>Points for – against<small id="r2s"></small></span><b id="r2">0–0</b></div>
+        <div class="stat"><span>Points difference</span><b id="r3">0</b></div>
+        <div class="stat"><span>Tries for – against</span><b id="r4">0–0</b></div>
+        <div class="stat"><span>Leading scorer so far<small id="r5s"></small></span><b id="r5">0</b></div>
+      </div>
+    </aside>
+  </div>
+  <div class="track" id="track" role="radiogroup" aria-label="Choose a Test"></div>
+  <div class="ctl">
+    <button class="btn solid" type="button" id="play-season">Play the season</button>
+    <span class="lab" id="sl">Loading</span>
+  </div>
+</section>
+<section id="replay">
+  <div class="sec-h"><h2>02 — Match replay</h2><span class="lab">Scoring plays from one published timeline</span></div>
+  <p class="meta" style="padding:0 40px">Play, pause and the range move through one sourced clock. Ball marks are an illustrative redraw. The file has minutes, not field coordinates. Possession and territory are not shown.</p>
+  <div class="rp-stage">
+    <svg class="pitch" id="replay-pitch"></svg>
+    <div class="clock" id="replay-clock">-</div>
+  </div>
+  <div class="replay-bar">
+    <button class="btn solid" type="button" id="replay-play" aria-disabled="true">Play replay</button>
+    <button class="btn" type="button" id="replay-pause" aria-disabled="true">Pause</button>
+    <button class="btn" type="button" id="replay-speed">2×</button>
+    <label class="lab">Clock <input id="replay-range" type="range" min="0" max="80" value="0" disabled aria-label="Match clock"></label>
+  </div>
+  <div class="panel" id="replay-board" aria-live="polite" style="margin:16px 40px"></div>
+  <div id="replay-line" style="margin:0 40px"></div>
+  <div id="replay-events" style="margin:0 40px 24px"></div>
+</section>
+<section id="thirteen">
+  <div class="hz" id="thirteen-row">
+    <div class="intro"><div><div class="lab">03 — All thirteen</div><h2 class="disp">The<br>Thirteen</h2></div><p class="lab">Scroll sideways through every Test. Scores are New Zealand first.</p></div>
+  </div>
+</section>
+<div class="sheet">
+<h2>Who scored</h2>
+<p class="meta">Tap a name to open that player's card. Tries and kicks are the score sheet for the selected Test.</p>
+<div class="chips" id="scorers"></div>
+<h2>Form line</h2>
+<div class="panel" id="form-chart"></div>
+<div id="form-table"></div>
+<h2 id="intro">Intro cards</h2>
+  <p class="meta">Initials only. No photographs. Tap a card to read the dossier summary. The full table is further down.</p>
+  <div class="chips" id="f-unit"></div>
+  <div class="pcs" id="pcs"></div>
+  <div class="two">
+    <div><h2>Out <em>now</em></h2><div class="inj" id="inj"></div></div>
+    <div><h2>World <em>ranks</em></h2><div id="rk"></div><p class="meta" id="rank-note"></p><div class="note-box" id="forecast-note"></div></div>
+  </div>
   <section id="record">
+
     <h1>2026 record</h1>
     <p class="note" id="as-of"></p>
     <div class="kpis" id="kpis"></div>
@@ -579,6 +437,7 @@
   function renderRecord() {
     var diff = live.pointsFor - live.pointsAgainst;
     $("as-of").textContent = "Tests through " + season.meta.asOfLabel + ". " + season.meta.scoreConvention;
+    if ($("hero-asof")) $("hero-asof").textContent = "File dated " + season.meta.asOfLabel + ". All Blacks 2026.";
     $("kpis").innerHTML = [
       kpi("Record", live.won + "\u2013" + live.lost + "\u2013" + live.drawn, live.won + " wins, " + live.lost + " losses, " + live.drawn + " draws from " + live.played + " Tests", "record"),
       kpi("Points", live.pointsFor + "\u2013" + live.pointsAgainst, "For\u2013against. Difference " + (diff > 0 ? "+" : "") + diff, "points"),
@@ -601,7 +460,8 @@
       });
     });
     var games = live.allGames;
-    $("all-games").textContent = "Played games in this file: " + games.played + " played, " + games.won + " wins, " + games.lost + " losses, " + games.drawn + " draws, " + games.pointsFor + " points for, " + games.pointsAgainst + " against. Try totals above are the " + live.played + " Tests. " + (games.note || "");
+    var gamesNote = (season.derived && season.derived.allGames && season.derived.allGames.note) || games.note || "";
+    $("all-games").textContent = "Played games in this file: " + games.played + " played, " + games.won + " wins, " + games.lost + " losses, " + games.drawn + " draws, " + games.pointsFor + " points for, " + games.pointsAgainst + " against. Try totals above are the " + live.played + " Tests. " + gamesNote;
     var coach = season.meta.headCoach, captain = season.meta.captain;
     $("coach").innerHTML = "<p><strong>Head coach.</strong> " + esc(coach.name) + ". " + esc(coach.detail) + "</p><p class='srcs'>Sources: " + links(coach.sources) + "</p><p><strong>Captain.</strong> " + esc(captain.summary) + "</p><p class='srcs'>Sources: " + links(captain.sources) + "</p>";
     $("honesty").innerHTML = "<strong>Checked " + esc(dossier.meta.asOfLabel) + ".</strong> " + esc(dossier.meta.honesty);
@@ -626,7 +486,8 @@
     "ten": BLED_IDS,
     "counter": JULY_IDS,
     "july": JULY_IDS,
-    "scotland-review": ["2026-11-07-scotland"]
+    "scotland-review": ["2026-11-07-scotland"],
+    "november-results": ["2026-11-14-wales", "2026-11-21-england", "2026-11-28-england-playoff"]
   };
   var PLAN_TESTS = {
     "Eden Park, 10 October": BLED_IDS,
@@ -665,8 +526,12 @@
     return byId[selectedTestId] || null;
   }
   function inRunningWindow(item, test) {
+    if (window.MatakiteWindow) return MatakiteWindow.inRunningWindow(season.tests, item, test);
     if (!item || item.status !== "played") return false;
     if (!test) return true;
+    var end = season.tests.indexOf(test);
+    var at = season.tests.indexOf(item);
+    if (test.status === "played" && end >= 0 && at >= 0) return at <= end;
     if (test.status === "played") return item.date <= test.date;
     return item.date < test.date;
   }
@@ -770,19 +635,32 @@
   }
 
   function selectTest(id) {
+    if (!season) return;
     if (!byId[id] || (byId[id].kind || "test") !== "test") return;
+    var restore = document.activeElement && document.activeElement.closest && document.activeElement.closest("#track");
     selectedTestId = id;
     renderCycle();
     if (history.replaceState) history.replaceState(null, "", "#test-" + id);
+    if (restore) {
+      var chosen = document.querySelector("#track [aria-checked=true]");
+      if (chosen) chosen.focus();
+    }
   }
 
   function renderCycle() {
-    var tests = testsOnly();
+    var tests = scrubList();
     var current = selectedTest();
+    renderScrubber();
+    renderStage(current);
+    renderFormLine(current);
+    renderReplay(current);
+    renderRanks();
+    renderForecastNote(current);
     $("test-select").innerHTML = tests.map(function (test) {
       var letter = letterOf(test);
       var on = test.id === selectedTestId;
-      return '<button class="fbtn' + (on ? " on" : "") + '" type="button" role="tab" aria-selected="' + (on ? "true" : "false") + '" data-test="' + esc(test.id) + '">' + esc(test.dateLabel + " · " + test.opponent + " · " + (letter || "Upcoming")) + "</button>";
+      var tag = letter || "Upcoming";
+      return '<button class="fbtn' + (on ? " on" : "") + '" type="button" role="tab" aria-selected="' + (on ? "true" : "false") + '" data-test="' + esc(test.id) + '">' + esc(test.dateLabel + " · " + test.opponent + " · " + tag) + "</button>";
     }).join("");
     Array.prototype.forEach.call($("test-select").querySelectorAll("button"), function (button) {
       button.addEventListener("click", function () { selectTest(button.getAttribute("data-test")); });
@@ -1271,7 +1149,7 @@
       line("Penalties", function (player) { return String(player.pens); }) +
       line("Points", function (player) { return String(player.points); }) +
       testRows + "</tbody></table></div>" +
-      '<div class="panel"><h3>Points on each Test sheet</h3><p class="srcs">A zero is no points on that sheet. The table says whether the player was in the 23.</p><div class="chart-box"><canvas id="compare-chart" aria-label="Points by player on each Test"></canvas></div></div>' +
+      '<div class="panel"><h3>Points on each Test sheet</h3><p class="srcs">A zero is no points on that sheet. The table says whether the player was in the 23.</p><div class="chart-box" id="compare-chart"></div></div>' +
       "<p>" + chosen.map(function (player) {
         return '<a href="player-dossier.html#' + slug(player.name) + '">' + esc(player.name) + " dossier</a>" + profileLink(player);
       }).join(" · ") + "</p>";
@@ -1279,39 +1157,80 @@
   }
 
   function drawCompareChart(chosen, tests) {
-    if (!window.Chart) return;
-    if (charts.compare) charts.compare.destroy();
-    var colors = ["#8FDBE4", "#E8B888", "#F3D56E"];
-    charts.compare = new Chart($("compare-chart"), {
-      type: "bar",
-      data: {
-        labels: tests.map(function (meta) { return meta.short; }),
-        datasets: chosen.map(function (player, index) {
-          return {
-            label: player.name,
-            data: tests.map(function (meta) { return sheetPoints(byId[meta.id], player.name).points; }),
-            backgroundColor: colors[index]
-          };
-        })
-      },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: "#E2E9EE" } } }, scales: scaleOptions() }
+    var host = $("compare-chart");
+    if (!host) return;
+    var labels = tests.map(function (meta) { return meta.short || meta.dateLabel; });
+    var colors = ["var(--series)", "var(--win)", "var(--loss)"];
+    var series = chosen.map(function (player, index) {
+      return {
+        name: player.name,
+        color: colors[index % colors.length],
+        values: tests.map(function (meta) { return sheetPoints(byId[meta.id], player.name).points; })
+      };
     });
+    host.innerHTML = svgBars(labels, series, "Points by player on each Test");
   }
 
-  function scaleOptions() {
-    var grid = { color: "#31404C" };
-    var ticks = { color: "#C5D0D8" };
-    return { x: { ticks: ticks, grid: grid }, y: { ticks: ticks, grid: grid, beginAtZero: true } };
+  function svgBars(labels, series, aria) {
+    var W = 640, H = 228, top = 22, bottom = 52, left = 8, right = 8;
+    var max = 1;
+    series.forEach(function (seriesItem) {
+      seriesItem.values.forEach(function (value) { if (value > max) max = value; });
+    });
+    var count = Math.max(labels.length, 1);
+    var group = (W - left - right) / count;
+    var barW = Math.max(2, (group - 6) / Math.max(series.length, 1));
+    var inner = H - top - bottom;
+    var rects = "";
+    series.forEach(function (seriesItem, seriesIndex) {
+      seriesItem.values.forEach(function (value, index) {
+        var height = (value / max) * inner;
+        var x = left + index * group + 3 + seriesIndex * barW;
+        var y = top + inner - height;
+        rects += '<rect class="grow-bar" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(1, barW - 1).toFixed(1) + '" height="' + Math.max(0, height).toFixed(1) + '" fill="' + seriesItem.color + '"><title>' + esc(seriesItem.name + " " + labels[index] + " " + value) + "</title></rect>";
+      });
+    });
+    var texts = labels.map(function (label, index) {
+      var x = left + index * group + group / 2;
+      return '<text x="' + x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="end" transform="rotate(-55 ' + x.toFixed(1) + " " + (H - 8) + ')">' + esc(String(label).slice(0, 12)) + "</text>";
+    }).join("");
+    var legend = series.map(function (seriesItem, index) {
+      return '<rect x="' + (8 + index * 150) + '" y="4" width="10" height="10" fill="' + seriesItem.color + '"/><text x="' + (22 + index * 150) + '" y="13">' + esc(seriesItem.name.split(" ").slice(-1)[0]) + "</text>";
+    }).join("");
+    return '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(aria) + '">' + legend + rects + texts + "</svg>";
   }
 
-  function chartCard(id, title, caption) {
-    return '<article class="panel"><h3>' + esc(title) + '</h3><p class="srcs">' + esc(caption) + '</p><div class="chart-box"><canvas id="' + id + '" aria-label="' + esc(title) + '"></canvas></div></article>';
+  function svgMargin(labels, values, aria) {
+    var W = 640, H = 220, top = 16, bottom = 36, left = 28, right = 8;
+    var min = 0, max = 1;
+    values.forEach(function (value) {
+      if (value < min) min = value;
+      if (value > max) max = value;
+    });
+    var span = max - min || 1;
+    var count = Math.max(labels.length, 1);
+    var group = (W - left - right) / count;
+    var inner = H - top - bottom;
+    function yOf(value) { return top + ((max - value) / span) * inner; }
+    var zero = yOf(0);
+    var rects = values.map(function (value, index) {
+      var y = value >= 0 ? yOf(value) : zero;
+      var height = Math.abs(yOf(value) - zero);
+      var x = left + index * group + 4;
+      return '<rect class="grow-bar" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(2, group - 8).toFixed(1) + '" height="' + Math.max(0, height).toFixed(1) + '" fill="' + (value >= 0 ? "var(--win)" : "var(--loss)") + '"><title>' + esc(labels[index] + " " + value) + "</title></rect>";
+    }).join("");
+    var texts = labels.map(function (label, index) {
+      var x = left + index * group + group / 2;
+      return '<text x="' + x.toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(String(label).slice(0, 8)) + "</text>";
+    }).join("");
+    return '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(aria) + '"><line x1="' + left + '" x2="' + (W - right) + '" y1="' + zero.toFixed(1) + '" y2="' + zero.toFixed(1) + '" stroke="var(--grid)"/>' + rects + texts + "</svg>";
+  }
+
+  function chartCard(title, caption, picture) {
+    return '<article class="panel"><h3>' + esc(title) + "</h3><p class=\"srcs\">" + esc(caption) + "</p>" + picture + "</article>";
   }
 
   function renderCharts() {
-    ["points", "tries", "margin", "injuries"].forEach(function (key) {
-      if (charts[key]) { charts[key].destroy(); charts[key] = null; }
-    });
     var current = selectedTest();
     var tests = season.tests.filter(function (test) {
       if (!inRunningWindow(test, current)) return false;
@@ -1320,55 +1239,33 @@
     });
     var tryTests = tests.filter(function (test) { return (test.kind || "test") === "test"; });
     var windowNote = current && current.status !== "played"
-      ? "The running view stops at the last played result. " + current.opponent + " on " + current.dateLabel + " has not been played."
-      : "Played results up to and including the selected Test.";
+        ? "The running view stops at the last played result. " + current.opponent + " on " + current.dateLabel + " has not been played in this file."
+        : "Played results up to and including the selected Test.";
     if ($("trends-note")) $("trends-note").textContent = "Running view of the season: results, margins, scorers and the injury notes. Every number is from the files. " + windowNote;
-    var labels = tests.map(function (test) { return test.dateLabel + " " + test.opponent; });
+    var labels = tests.map(function (test) { return test.dateLabel; });
     var pointsCaption = (gameMode === "tests" ? "Tests only. " : "Tests and tour matches. Tour try scorers are not in this file. ") + windowNote;
+    var pointsSvg = tests.length ? svgBars(labels, [
+      { name: "New Zealand", color: "var(--series)", values: tests.map(function (test) { return Number(test.nzScore); }) },
+      { name: "Opponent", color: "var(--series-opp)", values: tests.map(function (test) { return Number(test.oppScore); }) }
+    ], "Points for and against, " + windowNote) : "<p>No played result is in this window.</p>";
+    var triesSvg = tryTests.length ? svgBars(tryTests.map(function (test) { return test.dateLabel; }), [
+      { name: "Tries for", color: "var(--win)", values: tryTests.map(function (test) { var row = resultRow(test.id); return row ? row.triesFor : 0; }) },
+      { name: "Tries against", color: "var(--loss)", values: tryTests.map(function (test) { var row = resultRow(test.id); return row ? row.triesAgainst : 0; }) }
+    ], "Tries for and against. " + windowNote) : "<p>No Test score sheet is in this window.</p>";
+    var marginSvg = tests.length ? svgMargin(labels, tests.map(function (test) { return Number(test.nzScore) - Number(test.oppScore); }), "Margin, New Zealand score minus the opponent. " + windowNote) : "";
+    var injuryCounts = {};
+    (dossier.injuries || []).forEach(function (item) {
+      var key = item.availability || "Not verified";
+      injuryCounts[key] = (injuryCounts[key] || 0) + 1;
+    });
+    var injuryLabels = Object.keys(injuryCounts).map(function (key) { return key === "out" ? "Out" : key === "back" ? "Back" : key; });
+    var injurySvg = svgBars(injuryLabels, [{ name: "Players", color: "var(--accent)", values: Object.keys(injuryCounts).map(function (key) { return injuryCounts[key]; }) }], "Injury list counts on the dossier check date. Not a diagnosis.");
     $("chart-grid").innerHTML =
-      chartCard("chart-points", "Points", pointsCaption) +
-      chartCard("chart-tries", "Tries", "Tries from the Test score sheets in this window. Tour matches stay off this chart.") +
-      chartCard("chart-margin", "Margin", "New Zealand score minus the opponent. From the same games as the points chart.") +
-      chartCard("chart-injuries", "Injury list, as checked", "Count of records in the dossier injury list on " + ((dossier.meta && dossier.meta.asOfLabel) || "the check date") + ". This is not the state on the selected Test date, and it is not a diagnosis.");
-    if (!window.Chart) {
-      $("chart-grid").insertAdjacentHTML("beforeend", '<p class="banner">The chart library did not load. The tables below still have the numbers.</p>');
-    } else if (tests.length) {
-      charts.points = new Chart($("chart-points"), {
-        type: "bar",
-        data: { labels: labels, datasets: [
-          { label: "New Zealand", data: tests.map(function (test) { return test.nzScore; }), backgroundColor: "#8FDBE4" },
-          { label: "Opponent", data: tests.map(function (test) { return test.oppScore; }), backgroundColor: "#E8B888" }
-        ] },
-        options: { responsive: true, maintainAspectRatio: false, scales: scaleOptions() }
-      });
-      charts.tries = new Chart($("chart-tries"), {
-        type: "bar",
-        data: {
-          labels: tryTests.map(function (test) { return test.dateLabel; }),
-          datasets: [
-            { label: "Tries for", data: tryTests.map(function (test) { var row = resultRow(test.id); return row ? row.triesFor : 0; }), backgroundColor: "#8FDBE4" },
-            { label: "Tries against", data: tryTests.map(function (test) { var row = resultRow(test.id); return row ? row.triesAgainst : 0; }), backgroundColor: "#FF9B9B" }
-          ]
-        },
-        options: { responsive: true, maintainAspectRatio: false, scales: scaleOptions() }
-      });
-      charts.margin = new Chart($("chart-margin"), {
-        type: "bar",
-        data: { labels: labels, datasets: [{ label: "Margin", data: tests.map(function (test) { return Number(test.nzScore) - Number(test.oppScore); }), backgroundColor: "#FFB067" }] },
-        options: { responsive: true, maintainAspectRatio: false, scales: scaleOptions() }
-      });
-      var injuryCounts = {};
-      (dossier.injuries || []).forEach(function (item) {
-        var key = item.availability || "Not verified";
-        injuryCounts[key] = (injuryCounts[key] || 0) + 1;
-      });
-      charts.injuries = new Chart($("chart-injuries"), {
-        type: "bar",
-        data: { labels: Object.keys(injuryCounts).map(function (key) { return key === "out" ? "Out" : key === "back" ? "Back with the group" : key; }), datasets: [{ label: "Players on the list", data: Object.values(injuryCounts), backgroundColor: "#FFB067" }] },
-        options: { responsive: true, maintainAspectRatio: false, scales: scaleOptions() }
-      });
-    }
-    var table = '<div class="table-scroll" style="margin-top:12px"><table><caption class="note" style="caption-side:bottom;text-align:left">Running record. The selected Test is marked when it has been played.</caption><thead><tr><th>Date</th><th>Opponent</th><th class="num">NZ</th><th class="num">Opp</th><th class="num">Margin</th><th>Result</th><th>Running record</th><th>Kind</th></tr></thead><tbody>';
+      chartCard("Points", pointsCaption, pointsSvg) +
+      chartCard("Tries", "Tries from the Test score sheets in this window. Tour matches stay off this chart.", triesSvg) +
+      chartCard("Margin", "New Zealand score minus the opponent. From the same games as the points chart.", marginSvg) +
+      chartCard("Injury list, as checked", "Count of records in the dossier injury list on " + ((dossier.meta && dossier.meta.asOfLabel) || "the check date") + ". This is not the state on the selected Test date, and it is not a diagnosis.", injurySvg);
+    var table = '<div class="table-scroll" style="margin-top:12px"><table><caption class="note" style="caption-side:bottom;text-align:left">Running record. The selected Test is marked when it has been played. This table is the text alternative for the charts above.</caption><thead><tr><th>Date</th><th>Opponent</th><th class="num">NZ</th><th class="num">Opp</th><th class="num">Margin</th><th>Result</th><th>Running record</th><th>Kind</th></tr></thead><tbody>';
     var won = 0, lost = 0, drawn = 0;
     tests.forEach(function (test) {
       var letter = letterOf(test);
@@ -1527,7 +1424,7 @@
       return "<li><strong>" + esc(feed.name) + ".</strong> " + esc(feed.status) + ". Sample label, not a live source.</li>";
     }).join("");
     $("sample-block").innerHTML = "<ul class='plain'><li><strong>Direction, Collection, Analysis, Fusion, Counter-Intel, Dissemination.</strong> Sample names for a cell that has not been built.</li>" + feeds + "</ul>";
-    $("foot").innerHTML = "Matakite · " + esc(season.meta.asOfLabel) + " · <a href='player-dossier.html'>Player dossier</a> · <a href='data/SOURCES.md'>Sources and licences</a> · <a href='data/forecast.json'>Forecast file</a> · <a href='data/rugbydatabase-tests.json'>Test history</a> · <a href='data/rugbyapi-snapshot.json'>rugbyAPI snapshot</a>";
+    $("foot").innerHTML = "Matakite · " + esc(season.meta.asOfLabel) + " · <a href='player-dossier.html'>Player dossier</a> · <a href='data/SOURCES.md'>Sources and licences</a> · <a href='data/forecast.json'>Forecast file</a> · <a href='data/rugbydatabase-tests.json'>Test history</a> · <a href='data/rugbyapi-snapshot.json'>rugbyAPI snapshot</a> · <a href='data/scoring-minutes-2026.json'>Scoring minutes</a>";
   }
 
   function boot(pack) {
@@ -1545,6 +1442,7 @@
     renderRecord();
     fillFilters();
     renderPlayers();
+    renderCards();
     renderCompare();
     renderLearnings();
     renderFixtures();
@@ -1555,12 +1453,583 @@
     if (fromTest && byId[fromTest] && (byId[fromTest].kind || "test") === "test") selectedTestId = fromTest;
     else selectedTestId = defaultTestId();
     renderCycle();
+    paintBlackout();
     if ((!hash || hash.indexOf("test-") === 0) && history.replaceState) history.replaceState(null, "", "#test-" + selectedTestId);
     if (hash.indexOf("player-") === 0 || rows.some(function (player) { return slug(player.name) === hash; })) {
       var found = rows.filter(function (player) { return slug(player.name) === hash || "player-" + slug(player.name) === hash; })[0];
       if (found) openDrawer(found.name);
     }
   }
+
+  var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var scoringMinutes = null;
+  var cardUnit = "All";
+  var replayMinute = 0;
+  var replayRate = 8;
+  var replayPlaying = false;
+  var replayFrame = 0;
+  var CODE = { France: "FRA", Italy: "ITA", Ireland: "IRE", "South Africa": "RSA", Australia: "AUS", Scotland: "SCO", Wales: "WAL", England: "ENG" };
+
+  if (RM) document.documentElement.classList.add("rm");
+  var heroVideo = $("hero-video");
+  if (heroVideo && window.matchMedia("(max-width: 700px)").matches) heroVideo.setAttribute("preload", "none");
+
+  function scrubList() {
+    if (!season || !season.tests) return [];
+    return testsOnly();
+  }
+
+  function countText(el, to) {
+    if (!el) return;
+    var next = String(to);
+    if (RM) { el.textContent = next; return; }
+    var from = el.textContent || "";
+    var fromNums = from.match(/-?\d+/g) || [];
+    var toNums = next.match(/-?\d+/g) || [];
+    if (!toNums.length || fromNums.length !== toNums.length) { el.textContent = next; return; }
+    var start = performance.now();
+    function frame(now) {
+      var k = Math.min(1, (now - start) / 480);
+      var eased = 1 - Math.pow(1 - k, 3);
+      var index = 0;
+      el.textContent = next.replace(/-?\d+/g, function () {
+        var a = Number(fromNums[index] || 0);
+        var b = Number(toNums[index]);
+        index += 1;
+        return String(Math.round(a + (b - a) * eased));
+      });
+      if (k < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function windowTests(current) {
+    return season.tests.filter(function (test) {
+      return (test.kind || "test") === "test" && inRunningWindow(test, current);
+    });
+  }
+
+  function runningTotals(current) {
+    var won = 0, lost = 0, drawn = 0, pointsFor = 0, pointsAgainst = 0, triesFor = 0, triesAgainst = 0;
+    windowTests(current).forEach(function (test) {
+      var letter = letterOf(test);
+      if (letter === "W") won += 1; else if (letter === "L") lost += 1; else drawn += 1;
+      pointsFor += Number(test.nzScore);
+      pointsAgainst += Number(test.oppScore);
+      var row = resultRow(test.id);
+      if (row) { triesFor += row.triesFor; triesAgainst += row.triesAgainst; }
+    });
+    return { played: won + lost + drawn, won: won, lost: lost, drawn: drawn, pointsFor: pointsFor, pointsAgainst: pointsAgainst, triesFor: triesFor, triesAgainst: triesAgainst };
+  }
+
+  function renderScrubber() {
+    var tests = scrubList();
+    var currentIndex = 0;
+    tests.forEach(function (test, index) { if (test.id === selectedTestId) currentIndex = index; });
+    var maxMargin = 1;
+    tests.forEach(function (test) { maxMargin = Math.max(maxMargin, Math.abs(Number(test.nzScore) - Number(test.oppScore)) || 0); });
+    $("track").innerHTML = tests.map(function (test, index) {
+      var letter = letterOf(test) || "U";
+      var word = letter === "W" ? "won" : letter === "L" ? "lost" : letter === "D" ? "drew" : "not played in this file";
+      var margin = letterOf(test) ? Number(test.nzScore) - Number(test.oppScore) : 0;
+      var height = Math.max(8, Math.round(Math.abs(margin) / maxMargin * 90));
+      var score = letterOf(test) ? test.nzScore + " to " + test.oppScore : "";
+      return '<button type="button" class="node ' + letter + '" role="radio" tabindex="' + (index === currentIndex ? "0" : "-1") + '" aria-checked="' + (index === currentIndex ? "true" : "false") + '" data-id="' + esc(test.id) + '" aria-label="' + esc(test.dateLabel + " " + test.opponent + ", " + word + (score ? " " + score : "")) + '"><span class="col" style="height:' + height + 'px"></span><span class="when">' + esc(CODE[test.opponent] || "") + "<br>" + esc(test.dateLabel) + "</span></button>";
+    }).join("");
+    var current = tests[currentIndex];
+    $("sl").textContent = "Test " + (currentIndex + 1) + " of " + tests.length + " · " + current.dateLabel + " v " + current.opponent;
+  }
+
+  function renderStage(current) {
+    if (!current) return;
+    var played = current.status === "played";
+    $("ey").textContent = (current.competition || "Test") + " · " + current.dateLabel + " 2026";
+    if (played) {
+      countText($("score-a"), current.nzScore);
+      countText($("score-b"), current.oppScore);
+      $("resl").textContent = letterOf(current);
+      $("resl").className = "wl " + letterOf(current);
+    } else {
+      $("score-a").textContent = "-";
+      $("score-b").textContent = "-";
+      $("resl").textContent = "–";
+      $("resl").className = "wl";
+    }
+    $("opp").textContent = "New Zealand v " + current.opponent;
+    $("mt").textContent = (current.venue || "Venue not in this file") + (current.kickOffLabel ? " · " + current.kickOffLabel : "");
+    if (played && typeof current.halfTimeNz === "number" && typeof current.halfTimeOpp === "number") {
+      var total = Number(current.nzScore) + Number(current.oppScore) || 1;
+      var secondNz = Number(current.nzScore) - current.halfTimeNz;
+      var secondOpp = Number(current.oppScore) - current.halfTimeOpp;
+      $("ht").innerHTML = '<div class="eyebrow">Half-time ' + current.halfTimeNz + "–" + current.halfTimeOpp + " · second half " + secondNz + "–" + secondOpp + '</div><div class="htb"><div class="ht-a" style="width:' + (100 * current.halfTimeNz / total) + '%">' + current.halfTimeNz + '</div><div class="ht-b" style="width:' + (100 * secondNz / total) + '%">' + secondNz + '</div><div class="ht-c" style="width:' + (100 * secondOpp / total) + '%">' + secondOpp + '</div><div class="ht-d" style="width:' + (100 * current.halfTimeOpp / total) + '%">' + current.halfTimeOpp + "</div></div>";
+    } else if (played) {
+      $("ht").innerHTML = '<div class="eyebrow">No half-time score stored for this Test</div>';
+    } else {
+      $("ht").innerHTML = '<div class="eyebrow">No score is stored. This Test is not played in the season file.</div>';
+    }
+    var totals = runningTotals(current);
+    var diff = totals.pointsFor - totals.pointsAgainst;
+    countText($("r1"), totals.won + "–" + totals.lost + "–" + totals.drawn);
+    $("r1s").textContent = totals.played + " Tests played in this window";
+    countText($("r2"), totals.pointsFor + "–" + totals.pointsAgainst);
+    $("r2s").textContent = totals.played ? "Avg " + (totals.pointsFor / totals.played).toFixed(1) + " scored" : "No played Test in this window";
+    countText($("r3"), (diff > 0 ? "+" : "") + diff);
+    countText($("r4"), totals.triesFor + "–" + totals.triesAgainst);
+    var leaders = runningScorers(current);
+    var top = leaders[0];
+    countText($("r5"), top ? top.points : 0);
+    $("r5s").textContent = top ? top.player + " · points on the Test sheets" : "No score sheet in this window";
+    var names = [];
+    if (played) {
+      (current.nzTries || []).forEach(function (item) {
+        names.push([item.player, (item.penaltyTry ? "penalty try" : item.count + (item.count > 1 ? " tries" : " try"))]);
+      });
+      (current.nzKickers || []).forEach(function (kicker) {
+        names.push([kicker.player, (kicker.conversions || 0) + " con, " + (kicker.penalties || 0) + " pen"]);
+      });
+    }
+    var oppTries = played && current.oppTries && current.oppTries.length
+      ? current.opponent + " tries: " + current.oppTries.map(function (item) { return item.player + (item.count > 1 ? " ×" + item.count : ""); }).join(", ")
+      : (played ? "" : "No score sheet for this selection.");
+    $("scorers").innerHTML = names.map(function (pair) {
+      return '<button type="button" class="chip" data-player="' + esc(pair[0]) + '">' + esc(pair[0]) + "<small>" + esc(pair[1]) + "</small></button>";
+    }).join("") + '<span class="meta">' + esc(oppTries) + "</span>";
+  }
+
+  function renderFormLine(current) {
+    var tests = windowTests(current);
+    var host = $("form-chart");
+    if (!host) return;
+    if (tests.length < 2) {
+      host.innerHTML = "<p>Not enough played Tests in this window to draw a line.</p>";
+      $("form-table").innerHTML = "";
+      return;
+    }
+    var running = 0;
+    var points = tests.map(function (test) { running += Number(test.nzScore) - Number(test.oppScore); return running; });
+    var max = Math.max.apply(null, points.concat([0]));
+    var min = Math.min.apply(null, points.concat([0]));
+    var W = 800, H = 220, pad = 28;
+    function xOf(index) { return pad + index * (W - pad * 2) / (tests.length - 1); }
+    function yOf(value) { return 16 + (max - value) / ((max - min) || 1) * (H - 48); }
+    var poly = points.map(function (value, index) { return xOf(index).toFixed(1) + "," + yOf(value).toFixed(1); }).join(" ");
+    var dots = points.map(function (value, index) {
+      var on = current && tests[index].id === current.id;
+      return '<g><circle cx="' + xOf(index).toFixed(1) + '" cy="' + yOf(value).toFixed(1) + '" r="' + (on ? 7 : 4) + '" fill="' + (on ? "var(--accent)" : (letterOf(tests[index]) === "W" ? "var(--win)" : "var(--loss)")) + '" stroke="var(--paper)" stroke-width="' + (on ? 2 : 0) + '"/><text x="' + xOf(index).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(CODE[tests[index].opponent] || "") + "</text></g>";
+    }).join("");
+    host.innerHTML = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Running points difference after each played Test in this window. The table under the chart lists the same numbers."><line x1="' + pad + '" x2="' + (W - pad) + '" y1="' + yOf(0).toFixed(1) + '" y2="' + yOf(0).toFixed(1) + '" stroke="var(--grid)" stroke-dasharray="4 4"/><polyline class="draw-line" fill="none" stroke="var(--series)" stroke-width="2" points="' + poly + '"/>' + dots + "</svg>";
+    var rows = tests.map(function (test, index) {
+      return "<tr" + (current && test.id === current.id ? " class='picked'" : "") + "><td>" + esc(test.dateLabel) + "</td><td>" + esc(test.opponent) + "</td><td class='num'>" + (points[index] > 0 ? "+" : "") + points[index] + "</td></tr>";
+    }).join("");
+    $("form-table").innerHTML = '<div class="table-scroll"><table><caption class="note" style="caption-side:bottom;text-align:left">Running points difference. Text alternative for the form line.</caption><thead><tr><th>Date</th><th>Opponent</th><th class="num">Running difference</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+  }
+
+  function scoringMatch(id) {
+    var matches = (scoringMinutes && scoringMinutes.matches) || [];
+    for (var i = 0; i < matches.length; i++) if (matches[i].id === id) return matches[i];
+    return null;
+  }
+
+  function stopReplay() {
+    replayPlaying = false;
+    if (replayFrame) cancelAnimationFrame(replayFrame);
+    replayFrame = 0;
+  }
+
+  function renderReplay(current) {
+    stopReplay();
+    var board = $("replay-board");
+    var play = $("replay-play");
+    var pause = $("replay-pause");
+    var range = $("replay-range");
+    if (!board) return;
+    var match = current ? scoringMatch(current.id) : null;
+    var engine = window.MatakiteReplay;
+    var live = match && engine && engine.ready(match);
+    play.setAttribute("aria-disabled", live && !RM ? "false" : "true");
+    pause.setAttribute("aria-disabled", "true");
+    range.disabled = !live;
+    range.max = live ? String(Math.max(80, match.events.reduce(function (max, event) { return Math.max(max, event.minute || 0); }, 80))) : "80";
+    if (!current || !match) {
+      $("replay-clock").textContent = "-";
+      board.innerHTML = "<h3>No replay for this Test</h3><p>Match replay is only offered for the four end-of-year Tests named on this page. This selection is not one of them.</p>";
+      $("replay-events").innerHTML = "";
+      return;
+    }
+    if (!live) {
+      replayMinute = 0;
+      range.value = "0";
+      $("replay-clock").textContent = "-";
+      var label = (match && match.label) || "replay unavailable: scoring times not sourced";
+      board.innerHTML = "<h3>" + esc(label) + "</h3><p>" + esc((match && match.detail) || "Scoring times were not stored.") + "</p><p class='srcs'>Sources: " + links(match && match.sources) + "</p><p class='srcs'>Possession and territory are not shown.</p>";
+      $("replay-events").innerHTML = "";
+      return;
+    }
+    replayMinute = RM ? Number(range.max) : 0;
+    range.value = String(replayMinute);
+    paintReplay(match);
+  }
+
+  function paintReplay(match) {
+    var engine = window.MatakiteReplay;
+    var state = engine.stateAt(match.events, replayMinute);
+    $("replay-clock").textContent = Math.floor(replayMinute) + "'";
+    $("replay-range").value = String(Math.round(replayMinute));
+    $("replay-range").setAttribute("aria-valuetext", Math.floor(replayMinute) + " minutes, New Zealand " + state.nz + ", opponent " + state.opp);
+    var runNz = 0, runOpp = 0;
+    var rows = state.shown.map(function (event) {
+      var pts = engine.pointsOf(event);
+      if (event.side === "nz") runNz += pts; else runOpp += pts;
+      return "<li>" + event.minute + "' · " + esc(String(event.type || "").replace(/_/g, " ")) + " · " + esc(event.player || "Player not named") + " · " + (event.side === "nz" ? "New Zealand" : "Opponent") + " · " + pts + " · " + runNz + "–" + runOpp + "</li>";
+    }).join("");
+    var diffs = (match.disagreements || []).map(function (line) { return "<li>" + esc(line) + "</li>"; }).join("");
+    $("replay-board").innerHTML = "<p class='eyebrow'>Sourced clock · " + esc(match.sources && match.sources[0] ? match.sources[0].name : "source in the file") + "</p><p class='clock'>" + state.nz + " - " + state.opp + "</p><p class='meta'>" + esc(match.minuteNote || "") + "</p>" + (diffs ? "<ul class='plain'>" + diffs + "</ul>" : "") + "<p class='srcs'>Final on this file " + match.final.nz + "-" + match.final.opp + ". Half-time " + (match.halfTime ? match.halfTime.nz + "-" + match.halfTime.opp : "not stored") + ". Possession and territory are not shown.</p>";
+    $("replay-events").innerHTML = rows ? "<ol class='plain'>" + rows + "</ol>" : "<p>No scoring event at or before this minute.</p>";
+    var max = Number($("replay-range").max) || 80;
+    var coords = [];
+    for (var minute = 0; minute <= max; minute += 1) {
+      var step = engine.stateAt(match.events, minute);
+      coords.push(step);
+    }
+    var W = 640, H = 160, pad = 16;
+    var peak = 1;
+    coords.forEach(function (step) { peak = Math.max(peak, step.nz, step.opp); });
+    function xOf(minute) { return pad + (minute / max) * (W - pad * 2); }
+    function yOf(value) { return H - pad - (value / peak) * (H - pad * 2); }
+    var nzLine = coords.map(function (step, minute) { return xOf(minute).toFixed(1) + "," + yOf(step.nz).toFixed(1); }).join(" ");
+    var oppLine = coords.map(function (step, minute) { return xOf(minute).toFixed(1) + "," + yOf(step.opp).toFixed(1); }).join(" ");
+    var cursor = xOf(Math.min(replayMinute, max));
+    $("replay-line").innerHTML = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Score progression. New Zealand ' + state.nz + ", opponent " + state.opp + ' at ' + Math.floor(replayMinute) + ' minutes. The list under the chart names each score."><polyline fill="none" stroke="var(--series)" stroke-width="2" points="' + nzLine + '"/><polyline fill="none" stroke="var(--loss)" stroke-width="2" points="' + oppLine + '"/><line x1="' + cursor.toFixed(1) + '" x2="' + cursor.toFixed(1) + '" y1="' + pad + '" y2="' + (H - pad) + '" stroke="var(--bone)" stroke-width="3"/></svg>';
+    var pitch = $("replay-pitch");
+    if (pitch && window.MatakitePitchDraw) {
+      if (!pitch.querySelector("g")) MatakitePitchDraw.drawPitch(pitch);
+      var layer = pitch.querySelectorAll("g")[1] || pitch.querySelector("g");
+      if (layer) MatakitePitchDraw.drawEvents(layer, state.shown);
+    }
+  }
+
+  function paintBlackout() {
+    var tests = scrubList();
+    var ticker = $("ticker");
+    if (ticker) {
+      var bits = tests.map(function (test) {
+        var letter = letterOf(test) || "";
+        return '<span class="' + letter + '"><em>' + esc(CODE[test.opponent] || "") + " · " + esc(test.dateLabel) + "</em> " + letter + " <b>" + test.nzScore + "–" + test.oppScore + "</b></span>";
+      }).join("");
+      ticker.innerHTML = bits + bits;
+    }
+    var row = $("thirteen-row");
+    if (row && !row.getAttribute("data-ready")) {
+      tests.forEach(function (test, index) {
+        var letter = letterOf(test) || "U";
+        var panel = document.createElement("article");
+        panel.className = "pan " + letter;
+        panel.innerHTML = '<div class="lab">' + String(index + 1).padStart(2, "0") + " / " + tests.length + " · " + esc(test.dateLabel) + '</div><div class="disp opp">' + esc(test.opponent) + '</div><div class="lab">' + esc(test.venue || "") + '</div><div class="sc"><span class="n">' + test.nzScore + '</span><span class="o">' + test.oppScore + "</span></div>";
+        row.appendChild(panel);
+      });
+      row.setAttribute("data-ready", "1");
+      if (!RM && window.gsap && window.ScrollTrigger && window.matchMedia("(min-width: 901px)").matches) {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.to(row, { x: function () { return -(row.scrollWidth - window.innerWidth); }, ease: "none", scrollTrigger: { trigger: "#thirteen", pin: true, scrub: 0.6, start: "top top", end: function () { return "+=" + Math.max(0, row.scrollWidth - window.innerWidth); }, invalidateOnRefresh: true } });
+      }
+    }
+    var h1 = $("h1");
+    if (h1 && !h1.getAttribute("data-ready")) {
+      h1.querySelectorAll(".ln").forEach(function (line) {
+        var chars = line.textContent.split("");
+        line.innerHTML = chars.map(function (ch) { return '<span class="ch">' + (ch === " " ? "&nbsp;" : esc(ch)) + "</span>"; }).join("");
+      });
+      h1.setAttribute("data-ready", "1");
+      if (!RM && window.gsap) {
+        gsap.set("#h1 .ch", { yPercent: 110 });
+        gsap.to("#h1 .ch", { yPercent: 0, duration: 1.05, ease: "expo.out", stagger: 0.03 });
+        gsap.to("#h1 .out", { color: "#efebe2", webkitTextStroke: "0px transparent", duration: 1.2, delay: 1.1 });
+      } else {
+        var outlined = h1.querySelector(".out");
+        if (outlined) outlined.style.color = "#efebe2";
+      }
+    }
+    if (season && season.derived) {
+      countText($("hero-w"), season.derived.won);
+      countText($("hero-l"), season.derived.lost);
+      countText($("hero-d"), season.derived.drawn);
+      var pts = $("hero-pts");
+      var tries = $("hero-tries");
+      if (pts) pts.textContent = season.derived.pointsFor + "–" + season.derived.pointsAgainst;
+      if (tries) tries.textContent = season.derived.triesFor + "–" + season.derived.triesAgainst;
+    }
+    var rank = $("hero-rank");
+    if (rank && rankings && rankings.entries) {
+      var nz = rankings.entries.filter(function (row) { return row.team === "New Zealand"; })[0];
+      if (nz) rank.textContent = nz.position + " · " + Number(nz.points).toFixed(2);
+    }
+  }
+
+  function renderRanks() {
+    var host = $("rk");
+    if (!host || !rankings || !rankings.entries) {
+      if (host) host.innerHTML = "<p>The stored rankings table did not load. No ranking points are shown.</p>";
+      return;
+    }
+    var top = rankings.entries.slice(0, 12);
+    var max = top.reduce(function (best, row) { return Math.max(best, row.points); }, 1);
+    host.innerHTML = top.map(function (row) {
+      var width = Math.max(4, Math.round(100 * row.points / max));
+      return '<div class="rk' + (row.team === "New Zealand" ? " nz" : "") + '"><b>' + row.position + "</b><span>" + esc(row.team) + '<span class="bar" aria-hidden="true"><i data-w="' + width + '" style="width:' + (RM ? width : 0) + '%"></i></span></span><span>' + pointsLabel(row.points) + "</span></div>";
+    }).join("");
+    if (!RM) {
+      requestAnimationFrame(function () {
+        Array.prototype.forEach.call(host.querySelectorAll(".bar i"), function (bar) {
+          bar.style.transform = "scaleX(" + (Number(bar.getAttribute("data-w")) / 100) + ")";
+        });
+      });
+    }
+    var stale = (season.tests || []).some(function (test) {
+      return test.status === "played" && rankings.effective && test.date > rankings.effective;
+    });
+    $("rank-note").textContent = "World Rugby men's rankings, effective " + (rankings.effective || "date not in the file") + ". " + (rankings.licenceNote || "") + (stale ? " A Test in this file has been played since that date, so this is not a pre-match rating." : "") + " Not a prediction.";
+  }
+
+  function renderForecastNote(current) {
+    var box = $("forecast-note");
+    if (!box) return;
+    if (!forecast) { box.textContent = "The forecast file did not load. No win probability is shown."; return; }
+    var next = forecast.nextTest;
+    var prediction = forecast.prediction;
+    var isNext = next && current && next.id === current.id;
+    if (isNext && prediction && prediction.available) {
+      var nzProb = prediction.away === "New Zealand" ? prediction.awayWinProbability : prediction.homeWinProbability;
+      box.innerHTML = "<strong>" + esc(forecast.label || "Model estimate, not a guarantee") + ".</strong> New Zealand win chance " + num(nzProb * 100, 1) + "%. This is the figure in forecast.json for the next Test. It is not a guarantee.";
+    } else {
+      box.innerHTML = "<strong>Not calculated.</strong> " + esc(isNext ? (forecast.reason || "No probability was stored for this match.") : "This file only fits a probability for the next Test. No probability was stored for this match.");
+    }
+  }
+
+  function initials(name) {
+    var parts = String(name || "").split(/\s+/).filter(Boolean);
+    if (!parts.length) return "—";
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
+  function renderCards() {
+    var host = $("pcs");
+    if (!host || !rows.length) return;
+    var units = ["All"].concat((dossier.units || []).map(function (unit) { return unit.label; }));
+    $("f-unit").innerHTML = units.map(function (unit) {
+      return '<button type="button" class="chip' + (cardUnit === unit ? " on" : "") + '" data-unit="' + esc(unit) + '">' + esc(unit) + "</button>";
+    }).join("");
+    var unitId = "";
+    if (cardUnit !== "All") {
+      var found = (dossier.units || []).filter(function (unit) { return unit.label === cardUnit; })[0];
+      unitId = found ? found.id : "";
+    }
+    var list = rows.filter(function (player) {
+      return player.name && (!unitId || player.unit === unitId);
+    }).sort(function (a, b) { return b.points - a.points || b.tries - a.tries || a.name.localeCompare(b.name); });
+    if (cardUnit === "All") list = list.slice(0, 12);
+    host.innerHTML = list.map(function (player) {
+      var injury = injuryFor(player.name);
+      return '<button type="button" class="pcard" data-player="' + esc(player.name) + '" aria-expanded="false"><span class="bg"></span><span class="m" aria-hidden="true">' + esc(initials(player.name)) + '</span><span class="tg">No photo</span><span class="p">' + esc(player.pos || "Position not in this file") + (injury && injury.availability === "out" ? " · out" : "") + "</span><h3>" + esc(player.name) + '</h3><span class="n"><span>' + player.starts + "<small>Starts</small></span><span>" + player.tries + "<small>Tries</small></span><span>" + player.points + "<small>Pts</small></span></span><span class=\"x\">" + esc(player.summary || "No summary in the dossier file.") + (injury ? " " + injury.issue + " " + (injury.status || "") : "") + "</span></button>";
+    }).join("");
+    var outs = (dossier.injuries || []).filter(function (item) { return item.availability === "out"; }).slice(0, 8);
+    $("inj").innerHTML = outs.map(function (item) {
+      return "<div><b>" + esc(item.player) + "</b>" + esc(item.issue) + "</div>";
+    }).join("") || "<p>No player is marked out on the dossier list.</p>";
+  }
+
+  function findCard(name) {
+    var cards = $("pcs").querySelectorAll(".pcard");
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].getAttribute("data-player") === name) return cards[i];
+    }
+    return null;
+  }
+
+  function openCard(name) {
+    var found = findCard(name);
+    if (!found) {
+      var player = rows.filter(function (item) { return item.name === name; })[0];
+      if (player && player.unit) {
+        var unit = (dossier.units || []).filter(function (item) { return item.id === player.unit; })[0];
+        if (unit) { cardUnit = unit.label; renderCards(); }
+      }
+      found = findCard(name);
+    }
+    if (!found) return;
+    var open = found.classList.contains("on");
+    Array.prototype.forEach.call($("pcs").querySelectorAll(".pcard"), function (card) {
+      card.classList.remove("on");
+      card.setAttribute("aria-expanded", "false");
+    });
+    if (!open) {
+      found.classList.add("on");
+      found.setAttribute("aria-expanded", "true");
+    }
+    found.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "center" });
+  }
+
+  function bindHybrid() {
+    var track = $("track");
+    track.addEventListener("click", function (event) {
+      var node = event.target.closest(".node");
+      if (node) selectTest(node.getAttribute("data-id"));
+    });
+    var drag = false;
+    function pick(event) {
+      var rect = track.getBoundingClientRect();
+      var tests = scrubList();
+      var index = Math.round(((event.clientX - rect.left) / rect.width) * (tests.length - 1));
+      index = Math.max(0, Math.min(tests.length - 1, index));
+      selectTest(tests[index].id);
+    }
+    track.addEventListener("pointerdown", function (event) {
+      drag = true;
+      if (track.setPointerCapture) track.setPointerCapture(event.pointerId);
+      pick(event);
+    });
+    track.addEventListener("pointermove", function (event) { if (drag) pick(event); });
+    track.addEventListener("pointerup", function () { drag = false; });
+    track.addEventListener("pointercancel", function () { drag = false; });
+    track.addEventListener("keydown", function (event) {
+      var tests = scrubList();
+      var index = 0;
+      tests.forEach(function (test, item) { if (test.id === selectedTestId) index = item; });
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") { event.preventDefault(); selectTest(tests[Math.min(tests.length - 1, index + 1)].id); }
+      if (event.key === "ArrowLeft" || event.key === "ArrowUp") { event.preventDefault(); selectTest(tests[Math.max(0, index - 1)].id); }
+      var chosen = track.querySelector("[aria-checked=true]");
+      if (chosen) chosen.focus();
+    });
+    $("scorers").addEventListener("click", function (event) {
+      var chip = event.target.closest("[data-player]");
+      if (chip) openCard(chip.getAttribute("data-player"));
+    });
+    $("f-unit").addEventListener("click", function (event) {
+      var chip = event.target.closest("[data-unit]");
+      if (!chip) return;
+      cardUnit = chip.getAttribute("data-unit");
+      renderCards();
+    });
+    $("pcs").addEventListener("click", function (event) {
+      var card = event.target.closest(".pcard");
+      if (card) openCard(card.getAttribute("data-player"));
+    });
+    var seasonPlay = $("play-season");
+    var seasonTimer = 0;
+    if (seasonPlay) {
+      seasonPlay.addEventListener("click", function () {
+        if (seasonTimer) { clearInterval(seasonTimer); seasonTimer = 0; seasonPlay.textContent = "Play the season"; return; }
+        seasonPlay.textContent = "Pause";
+        seasonTimer = setInterval(function () {
+          var tests = scrubList();
+          var index = 0;
+          tests.forEach(function (test, item) { if (test.id === selectedTestId) index = item; });
+          if (index >= tests.length - 1) { clearInterval(seasonTimer); seasonTimer = 0; seasonPlay.textContent = "Play the season"; return; }
+          selectTest(tests[index + 1].id);
+        }, 1400);
+      });
+    }
+    var speedBtn = $("replay-speed");
+    if (speedBtn) speedBtn.addEventListener("click", function () {
+      replayRate = replayRate === 8 ? 16 : replayRate === 16 ? 4 : 8;
+      speedBtn.textContent = (replayRate / 8) + "×";
+    });
+    $("replay-play").addEventListener("click", function () {
+      if (this.getAttribute("aria-disabled") === "true" || RM) return;
+      var match = scoringMatch(selectedTestId);
+      if (!match || !window.MatakiteReplay || !window.MatakiteReplay.ready(match)) return;
+      replayPlaying = true;
+      $("replay-pause").setAttribute("aria-disabled", "false");
+      var max = Number($("replay-range").max) || 80;
+      var last = performance.now();
+      function tick(now) {
+        if (!replayPlaying) return;
+        replayMinute += (now - last) / 1000 * replayRate;
+        last = now;
+        if (replayMinute >= max) { replayMinute = max; replayPlaying = false; }
+        paintReplay(match);
+        if (replayPlaying) replayFrame = requestAnimationFrame(tick);
+      }
+      replayFrame = requestAnimationFrame(tick);
+    });
+    $("replay-pause").addEventListener("click", function () {
+      stopReplay();
+      this.setAttribute("aria-disabled", "true");
+    });
+    $("replay-range").addEventListener("input", function () {
+      stopReplay();
+      var match = scoringMatch(selectedTestId);
+      if (!match || !window.MatakiteReplay || !window.MatakiteReplay.ready(match)) return;
+      replayMinute = Number(this.value);
+      paintReplay(match);
+    });
+    startHero();
+  }
+
+  function startHero() {
+    var canvas = $("hero-canvas");
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    var running = 0;
+    function size() {
+      var rect = canvas.getBoundingClientRect();
+      var scale = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(rect.width * scale));
+      canvas.height = Math.max(1, Math.floor(rect.height * scale));
+    }
+    function draw(time) {
+      var w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      var tone = getComputedStyle(document.documentElement);
+      ctx.fillStyle = tone.getPropertyValue("--paper").trim() || "#161412";
+      ctx.fillRect(0, 0, w, h);
+      var padX = w * 0.08, padY = h * 0.12;
+      ctx.strokeStyle = tone.getPropertyValue("--grid").trim() || "rgba(237,237,237,0.16)";
+      ctx.lineWidth = Math.max(1, Math.round((window.devicePixelRatio || 1)));
+      ctx.strokeRect(padX, padY, w - padX * 2, h - padY * 2);
+      ctx.beginPath();
+      ctx.moveTo(w / 2, padY);
+      ctx.lineTo(w / 2, h - padY);
+      var inset = (w - padX * 2) * 0.22;
+      ctx.moveTo(padX + inset, padY);
+      ctx.lineTo(padX + inset, h - padY);
+      ctx.moveTo(w - padX - inset, padY);
+      ctx.lineTo(w - padX - inset, h - padY);
+      ctx.stroke();
+      var travel = RM ? 0.42 : ((time || 0) % 18000) / 18000;
+      var x = padX + travel * (w - padX * 2);
+      ctx.strokeStyle = tone.getPropertyValue("--accent").trim() || "#c4a574";
+      ctx.beginPath();
+      ctx.moveTo(x, padY);
+      ctx.lineTo(x, h - padY);
+      ctx.stroke();
+    }
+    size();
+    draw(0);
+    window.addEventListener("resize", function () { size(); if (RM) draw(0); });
+    if (RM) return;
+    var on = false;
+    function loop(time) {
+      if (!on) return;
+      draw(time);
+      running = requestAnimationFrame(loop);
+    }
+    function go(visible) {
+      on = visible;
+      if (visible) {
+        if (!running) running = requestAnimationFrame(loop);
+      } else if (running) {
+        cancelAnimationFrame(running);
+        running = 0;
+      }
+    }
+    go(true);
+    if ("IntersectionObserver" in window) {
+      var watcher = new IntersectionObserver(function (entries) { go(entries[0].isIntersecting); });
+      watcher.observe(canvas);
+    }
+  }
+  bindHybrid();
 
   $("player-search").addEventListener("input", renderPlayers);
   $("unit-filter").addEventListener("change", function () {
@@ -1587,12 +2056,14 @@
       fetch("data/forecast.json").then(function (response) { if (!response.ok) throw new Error("forecast " + response.status); return response.json(); }),
       fetch("data/wikidata-rugby-coverage.json").then(function (response) { if (!response.ok) return null; return response.json(); }).catch(function () { return null; }),
       fetch("data/rugbyapi-snapshot.json").then(function (response) { if (!response.ok) return null; return response.json(); }).catch(function () { return null; }),
-      fetch("data/world-rugby-rankings.json").then(function (response) { if (!response.ok) return null; return response.json(); }).catch(function () { return null; })
+      fetch("data/world-rugby-rankings.json").then(function (response) { if (!response.ok) return null; return response.json(); }).catch(function () { return null; }),
+      fetch("data/scoring-minutes-2026.json").then(function (response) { if (!response.ok) return null; return response.json(); }).catch(function () { return null; })
     ]).then(function (parts) {
       forecast = parts[1];
       coverage = parts[2];
       rugbySnapshot = parts[3];
       rankings = parts[4];
+      scoringMinutes = parts[5];
       boot(parts[0]);
     }).catch(function (error) {
       $("load-error").hidden = false;

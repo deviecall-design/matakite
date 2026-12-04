@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "checked": "2026-12-04",
+    "purpose": "One scoring timeline per end-of-year Test, for the match replay. The primary source is the Nations Championship match centre. Possession and territory are not stored. The season record stays in data/all-blacks-2026.json.",
+    "minuteNote": "Minutes from Nations Championship match centre; other reports differ by up to ~1 min."
+  },
+  "matches": [
+    {
+      "id": "2026-11-07-scotland",
+      "date": "2026-11-07",
+      "opponent": "Scotland",
+      "available": true,
+      "minuteNote": "Minutes from Nations Championship match centre; other reports differ by up to ~1 min.",
+      "source": {
+        "name": "Nations Championship match centre",
+        "url": "https://nationschampionshiprugby.com/en/match-centre/scotland-vs-new-zealand/291595"
+      },
+      "sources": [
+        {
+          "name": "Nations Championship match centre",
+          "url": "https://nationschampionshiprugby.com/en/match-centre/scotland-vs-new-zealand/291595"
+        }
+      ],
+      "final": { "nz": 43, "opp": 21 },
+      "halfTime": { "nz": 24, "opp": 21 },
+      "disagreements": [
+        "The match centre gives the 19' try to Peter Lakai. The season score sheet and Scottish Rugby's report give that try to Codie Taylor. Scottish Rugby puts it at 20 minutes, and Sky's score summary also says Lakai, at 20."
+      ],
+      "events": [
+        { "minute": 3, "side": "nz", "type": "try", "player": "Wallace Sititi", "beforeHalfTime": true },
+        { "minute": 7, "side": "opp", "type": "try", "player": "Ewan Ashman", "beforeHalfTime": true },
+        { "minute": 8, "side": "opp", "type": "conversion", "player": "Finn Russell", "success": true, "beforeHalfTime": true },
+        { "minute": 15, "side": "nz", "type": "try", "player": "Ethan de Groot", "beforeHalfTime": true },
+        { "minute": 16, "side": "nz", "type": "conversion", "player": "Damian McKenzie", "success": true, "beforeHalfTime": true },
+        { "minute": 19, "side": "nz", "type": "try", "player": "Peter Lakai", "beforeHalfTime": true },
+        { "minute": 25, "side": "opp", "type": "try", "player": "Ewan Ashman", "beforeHalfTime": true },
+        { "minute": 26, "side": "opp", "type": "conversion", "player": "Finn Russell", "success": true, "beforeHalfTime": true },
+        { "minute": 30, "side": "nz", "type": "try", "player": "Beauden Barrett", "beforeHalfTime": true },
+        { "minute": 31, "side": "nz", "type": "conversion", "player": "Damian McKenzie", "success": true, "beforeHalfTime": true },
+        { "minute": 37, "side": "opp", "type": "try", "player": "Ewan Ashman", "beforeHalfTime": true },
+        { "minute": 38, "side": "opp", "type": "conversion", "player": "Finn Russell", "success": true, "beforeHalfTime": true },
+        { "minute": 48, "side": "nz", "type": "try", "player": "Josh Moorby", "beforeHalfTime": false },
+        { "minute": 48, "side": "nz", "type": "conversion", "player": "Damian McKenzie", "success": false, "beforeHalfTime": false },
+        { "minute": 50, "side": "nz", "type": "try", "player": "Beauden Barrett", "beforeHalfTime": false },
+        { "minute": 51, "side": "nz", "type": "conversion", "player": "Damian McKenzie", "success": true, "beforeHalfTime": false },
+        { "minute": 67, "side": "nz", "type": "try", "player": "Asafo Aumua", "beforeHalfTime": false },
+        { "minute": 68, "side": "nz", "type": "conversion", "player": "Damian McKenzie", "success": true, "beforeHalfTime": false }
+      ]
+    },
+    {
+      "id": "2026-11-14-wales",
+      "date": "2026-11-14",
+      "opponent": "Wales",
+      "available": true,
+      "minuteNote": "Minutes from Nations Championship match centre; other reports differ by up to ~1 min.",
+      "source": {
+        "name": "Nations Championship match centre",
+        "url": "https://nationschampionshiprugby.com/en/match-centre/wales-vs-new-zealand/291603"
+      },
+      "sources": [
+        {
+          "name": "Nations Championship match centre",
+          "url": "https://nationschampionshiprugby.com/en/match-centre/wales-vs-new-zealand/291603"
+        }
+      ],
+      "final": { "nz": 28, "opp": 35 },
+      "halfTime": { "nz": 21, "opp": 21 },
+      "disagreements": [
+        "Sky's score summary is about a minute later than this clock, and Sky's header on the same page differs again (Louis Rees-Zammit at 49 rather than 48). The match centre logs Fehi Fineanganofo's try at 42 and Richie Mo'unga's conversion at 43 before the break, and Eddie James's try at 43 after it. Sky's prose calls Fineanganofo's try first-half stoppage and prints 43."
+      ],
+      "events": [
+        { "minute": 1, "side": "opp", "type": "try", "player": "Tomos Williams", "beforeHalfTime": true },
+        { "minute": 2, "side": "opp", "type": "conversion", "player": "Sam Costelow", "success": true, "beforeHalfTime": true },
+        { "minute": 5, "side": "opp", "type": "try", "player": "Dewi Lake", "beforeHalfTime": true },
+        { "minute": 6, "side": "opp", "type": "conversion", "player": "Sam Costelow", "success": true, "beforeHalfTime": true },
+        { "minute": 9, "side": "nz", "type": "try", "player": "Cortez Ratima", "beforeHalfTime": true },
+        { "minute": 9, "side": "nz", "type": "conversion", "player": "Richie Mo'unga", "success": true, "beforeHalfTime": true },
+        { "minute": 23, "side": "opp", "type": "try", "player": "Archie Griffin", "beforeHalfTime": true },
+        { "minute": 24, "side": "opp", "type": "conversion", "player": "Sam Costelow", "success": true, "beforeHalfTime": true },
+        { "minute": 30, "side": "nz", "type": "try", "player": "Wallace Sititi", "beforeHalfTime": true },
+        { "minute": 31, "side": "nz", "type": "conversion", "player": "Richie Mo'unga", "success": true, "beforeHalfTime": true },
+        { "minute": 42, "side": "nz", "type": "try", "player": "Fehi Fineanganofo", "beforeHalfTime": true },
+        { "minute": 43, "side": "nz", "type": "conversion", "player": "Richie Mo'unga", "success": true, "beforeHalfTime": true },
+        { "minute": 43, "side": "opp", "type": "try", "player": "Eddie James", "beforeHalfTime": false },
+        { "minute": 44, "side": "opp", "type": "conversion", "player": "Sam Costelow", "success": true, "beforeHalfTime": false },
+        { "minute": 48, "side": "opp", "type": "try", "player": "Louis Rees-Zammit", "beforeHalfTime": false },
+        { "minute": 48, "side": "opp", "type": "conversion", "player": "Sam Costelow", "success": true, "beforeHalfTime": false },
+        { "minute": 52, "side": "nz", "type": "try", "player": "Peter Lakai", "beforeHalfTime": false },
+        { "minute": 53, "side": "nz", "type": "conversion", "player": "Richie Mo'unga", "success": true, "beforeHalfTime": false }
+      ]
+    },
+    {
+      "id": "2026-11-21-england",
+      "date": "2026-11-21",
+      "opponent": "England",
+      "available": true,
+      "minuteNote": "Minutes from Nations Championship match centre; other reports differ by up to ~1 min.",
+      "source": {
+        "name": "Nations Championship match centre",
+        "url": "https://nationschampionshiprugby.com/api/match-centre/match/291607"
+      },
+      "sources": [
+        {
+          "name": "Nations Championship match centre",
+          "url": "https://nationschampionshiprugby.com/api/match-centre/match/291607"
+        }
+      ],
+      "final": { "nz": 12, "opp": 37 },
+      "halfTime": { "nz": 5, "opp": 19 },
+      "disagreements": [
+        "Sky's score summary is about a minute later (Henry Slade at 5, Jack van Poortvliet at 32, Ben Earl at 36, Ollie Chessum at 43, Seb Atkinson at 63, Ethan de Groot at 39, Beauden Barrett at 52, Marcus Smith's penalties at 57 and 80+1). BBC's live summary is closer to this clock and still not the same on the kicks (Fin Smith at 32 and 36, Marcus Smith at 58 and 80)."
+      ],
+      "events": [
+        { "minute": 4, "side": "opp", "type": "try", "player": "Henry Slade", "beforeHalfTime": true },
+        { "minute": 5, "side": "opp", "type": "conversion", "player": "Fin Smith", "success": false, "beforeHalfTime": true },
+        { "minute": 31, "side": "opp", "type": "try", "player": "Jack van Poortvliet", "beforeHalfTime": true },
+        { "minute": 31, "side": "opp", "type": "conversion", "player": "Fin Smith", "success": true, "beforeHalfTime": true },
+        { "minute": 35, "side": "opp", "type": "try", "player": "Ben Earl", "beforeHalfTime": true },
+        { "minute": 36, "side": "opp", "type": "conversion", "player": "Fin Smith", "success": true, "beforeHalfTime": true },
+        { "minute": 38, "side": "nz", "type": "try", "player": "Ethan de Groot", "beforeHalfTime": true },
+        { "minute": 39, "side": "nz", "type": "conversion", "player": "Damian McKenzie", "success": false, "beforeHalfTime": true },
+        { "minute": 42, "side": "opp", "type": "try", "player": "Ollie Chessum", "beforeHalfTime": false },
+        { "minute": 43, "side": "opp", "type": "conversion", "player": "Fin Smith", "success": false, "beforeHalfTime": false },
+        { "minute": 51, "side": "nz", "type": "try", "player": "Beauden Barrett", "beforeHalfTime": false },
+        { "minute": 51, "side": "nz", "type": "conversion", "player": "Damian McKenzie", "success": true, "beforeHalfTime": false },
+        { "minute": 56, "side": "opp", "type": "penalty", "player": "Marcus Smith", "success": true, "beforeHalfTime": false },
+        { "minute": 62, "side": "opp", "type": "try", "player": "Seb Atkinson", "beforeHalfTime": false },
+        { "minute": 63, "side": "opp", "type": "conversion", "player": "Marcus Smith", "success": true, "beforeHalfTime": false },
+        { "minute": 80, "side": "opp", "type": "penalty", "player": "Marcus Smith", "success": true, "beforeHalfTime": false }
+      ]
+    },
+    {
+      "id": "2026-11-28-england-playoff",
+      "date": "2026-11-28",
+      "opponent": "England",
+      "available": true,
+      "minuteNote": "Minutes from Nations Championship match centre; other reports differ by up to ~1 min.",
+      "source": {
+        "name": "Nations Championship match centre",
+        "url": "https://nationschampionshiprugby.com/api/match-centre/match/291617"
+      },
+      "sources": [
+        {
+          "name": "Nations Championship match centre",
+          "url": "https://nationschampionshiprugby.com/api/match-centre/match/291617"
+        }
+      ],
+      "final": { "nz": 26, "opp": 8 },
+      "halfTime": { "nz": 10, "opp": 3 },
+      "disagreements": [
+        "Sky's score summary is about a minute later (Henry Slade at 3, Wallace Sititi at 17, Cam Roigard at 46, Jamie George at 75, Richie Mo'unga's penalties at 41, 43, 54 and 66). England Rugby's report agrees with this clock on Slade after two minutes and Sititi at 16, and does not time every kick."
+      ],
+      "events": [
+        { "minute": 2, "side": "opp", "type": "penalty", "player": "Henry Slade", "success": true, "beforeHalfTime": true },
+        { "minute": 16, "side": "nz", "type": "try", "player": "Wallace Sititi", "beforeHalfTime": true },
+        { "minute": 17, "side": "nz", "type": "conversion", "player": "Richie Mo'unga", "success": true, "beforeHalfTime": true },
+        { "minute": 40, "side": "nz", "type": "penalty", "player": "Richie Mo'unga", "success": true, "beforeHalfTime": true },
+        { "minute": 42, "side": "nz", "type": "penalty", "player": "Richie Mo'unga", "success": true, "beforeHalfTime": false },
+        { "minute": 45, "side": "nz", "type": "try", "player": "Cam Roigard", "beforeHalfTime": false },
+        { "minute": 46, "side": "nz", "type": "conversion", "player": "Richie Mo'unga", "success": true, "beforeHalfTime": false },
+        { "minute": 53, "side": "nz", "type": "penalty", "player": "Richie Mo'unga", "success": true, "beforeHalfTime": false },
+        { "minute": 63, "side": "nz", "type": "drop_goal", "player": "Richie Mo'unga", "success": false, "beforeHalfTime": false },
+        { "minute": 65, "side": "nz", "type": "penalty", "player": "Richie Mo'unga", "success": true, "beforeHalfTime": false },
+        { "minute": 74, "side": "opp", "type": "try", "player": "Jamie George", "beforeHalfTime": false },
+        { "minute": 75, "side": "opp", "type": "conversion", "player": "Marcus Smith", "success": false, "beforeHalfTime": false }
+      ]
+    }
+  ]
+}
