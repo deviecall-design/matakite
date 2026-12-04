@@ -601,7 +601,7 @@
       });
     });
     var games = live.allGames;
-    $("all-games").textContent = "Played games in this file: " + games.played + " played, " + games.won + " wins, " + games.lost + " losses, " + games.pointsFor + " points for, " + games.pointsAgainst + " against. Try totals above are the " + live.played + " Tests. The tour matches have no try list in this file. Scotland is in this file from the match reports. It is not in the committed Rugby Database history.";
+    $("all-games").textContent = "Played games in this file: " + games.played + " played, " + games.won + " wins, " + games.lost + " losses, " + games.drawn + " draws, " + games.pointsFor + " points for, " + games.pointsAgainst + " against. Try totals above are the " + live.played + " Tests. " + (games.note || "");
     var coach = season.meta.headCoach, captain = season.meta.captain;
     $("coach").innerHTML = "<p><strong>Head coach.</strong> " + esc(coach.name) + ". " + esc(coach.detail) + "</p><p class='srcs'>Sources: " + links(coach.sources) + "</p><p><strong>Captain.</strong> " + esc(captain.summary) + "</p><p class='srcs'>Sources: " + links(captain.sources) + "</p>";
     $("honesty").innerHTML = "<strong>Checked " + esc(dossier.meta.asOfLabel) + ".</strong> " + esc(dossier.meta.honesty);
@@ -637,7 +637,10 @@
     "Bench use": SA_IDS.concat(["2026-10-17-australia-sydney"]),
     "What the results showed": ["2026-10-10-australia-eden-park"],
     "What Rennie said he wanted, before July": JULY_IDS,
-    "Preparation after Scotland, 7 November": ["2026-11-07-scotland", "2026-11-14-wales"]
+    "Preparation after Scotland, 7 November": ["2026-11-07-scotland", "2026-11-14-wales"],
+    "Cardiff, 14 November": ["2026-11-14-wales"],
+    "Twickenham, 21 November": ["2026-11-21-england"],
+    "Twickenham, 28 November": ["2026-11-28-england-playoff"]
   };
   var MONTHS = { jan: "01", feb: "02", mar: "03", apr: "04", may: "05", jun: "06", jul: "07", aug: "08", sep: "09", oct: "10", nov: "11", dec: "12" };
 
@@ -703,9 +706,8 @@
   }
   function cardFor(opponent) {
     if (!season.cards) return null;
-    if (opponent === "South Africa") return season.cards.southAfrica || null;
-    if (opponent === "Australia") return season.cards.australia || null;
-    return null;
+    var key = { "South Africa": "southAfrica", "Australia": "australia", "Wales": "wales", "England": "england" }[opponent];
+    return key ? season.cards[key] || null : null;
   }
   function snapshotMatch(id) {
     return ((rugbySnapshot && rugbySnapshot.matches) || []).filter(function (match) { return match.seasonId === id; })[0] || null;
@@ -1034,7 +1036,8 @@
     if (review.plan && review.plan.length) {
       html += "<h3>Order for this week</h3><ol class='plain'>";
       review.plan.forEach(function (line) { html += "<li>" + esc(line) + "</li>"; });
-      html += "</ol><p class='srcs'>Wales is the next fixture. These are preparation priorities. They are not a verified Wales weakness.</p>";
+      html += "</ol>";
+      if (review.planNote) html += "<p class='srcs'>" + esc(review.planNote) + "</p>";
     }
     html += "</article>";
     return html;

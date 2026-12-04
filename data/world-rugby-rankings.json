@@ -4,248 +4,248 @@
   "api": "https://api.wr-rims-prod.pulselive.com/rugby/v3/rankings/mru?language=en",
   "explanation": "https://www.world.rugby/rankings/explanation",
   "label": "Mens Rugby Union",
-  "effective": "2026-10-12",
-  "retrievedAt": "2026-10-13T07:26:38+00:00",
+  "effective": "2026-11-30",
+  "retrievedAt": "2026-12-03T23:45:00+00:00",
   "entries": [
     {
       "position": 1,
-      "team": "South Africa",
-      "abbreviation": "RSA",
-      "points": 93.09175036626566,
-      "previousPoints": 93.09175036626566,
-      "previousPosition": 1
+      "team": "France",
+      "abbreviation": "FRA",
+      "points": 90.57989255289209,
+      "previousPoints": 89.50560871170464,
+      "previousPosition": 3
     },
     {
       "position": 2,
-      "team": "New Zealand",
-      "abbreviation": "NZL",
-      "points": 91.80693483436683,
-      "previousPoints": 91.14644633904142,
+      "team": "Ireland",
+      "abbreviation": "IRE",
+      "points": 90.42958747421743,
+      "previousPoints": 89.98360936454785,
       "previousPosition": 2
     },
     {
       "position": 3,
-      "team": "Ireland",
-      "abbreviation": "IRE",
-      "points": 88.07507891841169,
-      "previousPoints": 88.07507891841169,
-      "previousPosition": 3
+      "team": "New Zealand",
+      "abbreviation": "NZL",
+      "points": 90.16510039515038,
+      "previousPoints": 88.59847989161636,
+      "previousPosition": 5
     },
     {
       "position": 4,
-      "team": "France",
-      "abbreviation": "FRA",
-      "points": 87.42548925673894,
-      "previousPoints": 87.42548925673894,
-      "previousPosition": 4
+      "team": "South Africa",
+      "abbreviation": "RSA",
+      "points": 89.17416328239179,
+      "previousPoints": 90.24844712357925,
+      "previousPosition": 1
     },
     {
       "position": 5,
       "team": "England",
       "abbreviation": "ENG",
-      "points": 85.68341259649182,
-      "previousPoints": 85.68341259649182,
-      "previousPosition": 5
+      "points": 87.4759960783091,
+      "previousPoints": 89.0426165818431,
+      "previousPosition": 4
     },
     {
       "position": 6,
-      "team": "Australia",
-      "abbreviation": "AUS",
-      "points": 84.88921447921875,
-      "previousPoints": 85.54970297454416,
+      "team": "Scotland",
+      "abbreviation": "SCO",
+      "points": 83.91160764376335,
+      "previousPoints": 85.27601379510736,
       "previousPosition": 6
     },
     {
       "position": 7,
-      "team": "Scotland",
-      "abbreviation": "SCO",
-      "points": 84.78186415091567,
-      "previousPoints": 84.78186415091567,
-      "previousPosition": 7
-    },
-    {
-      "position": 8,
       "team": "Argentina",
       "abbreviation": "ARG",
-      "points": 82.24458376012659,
-      "previousPoints": 82.24458376012659,
+      "points": 82.99635843301115,
+      "previousPoints": 81.63195228166713,
       "previousPosition": 8
     },
     {
+      "position": 8,
+      "team": "Australia",
+      "abbreviation": "AUS",
+      "points": 82.51081865267545,
+      "previousPoints": 82.95679676234504,
+      "previousPosition": 7
+    },
+    {
       "position": 9,
-      "team": "Japan",
-      "abbreviation": "JPN",
-      "points": 77.28248968718619,
-      "previousPoints": 77.28248968718619,
+      "team": "Wales",
+      "abbreviation": "WAL",
+      "points": 79.64561715912473,
+      "previousPoints": 78.65664452169547,
       "previousPosition": 9
     },
     {
       "position": 10,
       "team": "Fiji",
       "abbreviation": "FIJ",
-      "points": 76.8063846270742,
-      "previousPoints": 76.8063846270742,
+      "points": 77.23788989601242,
+      "previousPoints": 78.59425849851064,
       "previousPosition": 10
     },
     {
       "position": 11,
-      "team": "Wales",
-      "abbreviation": "WAL",
-      "points": 76.38404174832975,
-      "previousPoints": 76.38404174832975,
-      "previousPosition": 11
-    },
-    {
-      "position": 12,
       "team": "Italy",
       "abbreviation": "ITA",
-      "points": 76.30355101890964,
-      "previousPoints": 76.30355101890964,
+      "points": 76.38694107602662,
+      "previousPoints": 75.0305724735284,
       "previousPosition": 12
     },
     {
-      "position": 13,
+      "position": 12,
       "team": "Georgia",
       "abbreviation": "GEO",
-      "points": 73.94398014603844,
-      "previousPoints": 73.94398014603844,
+      "points": 74.85592803159957,
+      "previousPoints": 74.85592803159957,
       "previousPosition": 13
     },
     {
+      "position": 13,
+      "team": "Japan",
+      "abbreviation": "JPN",
+      "points": 74.26082280046121,
+      "previousPoints": 75.24979543789046,
+      "previousPosition": 11
+    },
+    {
       "position": 14,
-      "team": "Portugal",
-      "abbreviation": "POR",
-      "points": 69.39199864910687,
-      "previousPoints": 69.39199864910687,
+      "team": "Samoa",
+      "abbreviation": "SAM",
+      "points": 68.93647927505779,
+      "previousPoints": 68.93647927505779,
       "previousPosition": 14
     },
     {
       "position": 15,
-      "team": "USA",
-      "abbreviation": "USA",
-      "points": 67.58247395478487,
-      "previousPoints": 67.58247395478487,
+      "team": "Portugal",
+      "abbreviation": "POR",
+      "points": 68.24302172046183,
+      "previousPoints": 68.24302172046183,
       "previousPosition": 15
     },
     {
       "position": 16,
-      "team": "Chile",
-      "abbreviation": "CHI",
-      "points": 66.94252638883145,
-      "previousPoints": 66.94252638883145,
+      "team": "USA",
+      "abbreviation": "USA",
+      "points": 67.765411552212,
+      "previousPoints": 67.765411552212,
       "previousPosition": 16
     },
     {
       "position": 17,
-      "team": "Spain",
-      "abbreviation": "ESP",
-      "points": 66.83418362427102,
-      "previousPoints": 66.83418362427102,
+      "team": "Chile",
+      "abbreviation": "CHI",
+      "points": 67.07205653593807,
+      "previousPoints": 67.07205653593807,
       "previousPosition": 17
     },
     {
       "position": 18,
-      "team": "Uruguay",
-      "abbreviation": "URU",
-      "points": 65.74672464145856,
-      "previousPoints": 65.74672464145856,
+      "team": "Tonga",
+      "abbreviation": "TGA",
+      "points": 66.0108107276569,
+      "previousPoints": 66.0108107276569,
       "previousPosition": 18
     },
     {
       "position": 19,
-      "team": "Tonga",
-      "abbreviation": "TGA",
-      "points": 65.13556291165912,
-      "previousPoints": 65.13556291165912,
+      "team": "Spain",
+      "abbreviation": "ESP",
+      "points": 65.19316937009803,
+      "previousPoints": 65.19316937009803,
       "previousPosition": 19
     },
     {
       "position": 20,
-      "team": "Samoa",
-      "abbreviation": "SAM",
-      "points": 64.73354475680023,
-      "previousPoints": 64.73354475680023,
+      "team": "Uruguay",
+      "abbreviation": "URU",
+      "points": 65.17231813090433,
+      "previousPoints": 65.17231813090433,
       "previousPosition": 20
     },
     {
       "position": 21,
-      "team": "Romania",
-      "abbreviation": "ROU",
-      "points": 62.452210665064264,
-      "previousPoints": 62.452210665064264,
+      "team": "Canada",
+      "abbreviation": "CAN",
+      "points": 64.15119732281313,
+      "previousPoints": 64.15119732281313,
       "previousPosition": 21
     },
     {
       "position": 22,
-      "team": "Canada",
-      "abbreviation": "CAN",
-      "points": 62.28611634579251,
-      "previousPoints": 62.28611634579251,
+      "team": "Belgium",
+      "abbreviation": "BEL",
+      "points": 61.997796455068745,
+      "previousPoints": 61.997796455068745,
       "previousPosition": 22
     },
     {
       "position": 23,
-      "team": "Belgium",
-      "abbreviation": "BEL",
-      "points": 61.02664182407006,
-      "previousPoints": 61.02664182407006,
+      "team": "Romania",
+      "abbreviation": "ROU",
+      "points": 60.356891696052145,
+      "previousPoints": 60.356891696052145,
       "previousPosition": 23
     },
     {
       "position": 24,
       "team": "Hong Kong China",
       "abbreviation": "HKG",
-      "points": 60.7381881340569,
-      "previousPoints": 60.7381881340569,
+      "points": 58.027138196063675,
+      "previousPoints": 58.027138196063675,
       "previousPosition": 24
     },
     {
       "position": 25,
       "team": "Zimbabwe",
       "abbreviation": "ZIM",
-      "points": 57.676648055618614,
-      "previousPoints": 57.676648055618614,
+      "points": 57.63653860196687,
+      "previousPoints": 57.63653860196687,
       "previousPosition": 25
     },
     {
       "position": 26,
-      "team": "Namibia",
-      "abbreviation": "NAM",
-      "points": 56.95622323902014,
-      "previousPoints": 56.95622323902014,
-      "previousPosition": 26
-    },
-    {
-      "position": 27,
       "team": "Netherlands",
       "abbreviation": "NED",
       "points": 56.44477741279684,
       "previousPoints": 56.44477741279684,
+      "previousPosition": 26
+    },
+    {
+      "position": 27,
+      "team": "Namibia",
+      "abbreviation": "NAM",
+      "points": 56.02826572067998,
+      "previousPoints": 56.02826572067998,
       "previousPosition": 27
     },
     {
       "position": 28,
-      "team": "Switzerland",
-      "abbreviation": "SUI",
-      "points": 55.47280651404568,
-      "previousPoints": 55.47280651404568,
+      "team": "Czechia",
+      "abbreviation": "CZE",
+      "points": 55.41593589777239,
+      "previousPoints": 55.41593589777239,
       "previousPosition": 28
     },
     {
       "position": 29,
-      "team": "Czechia",
-      "abbreviation": "CZE",
-      "points": 54.78328514781327,
-      "previousPoints": 54.78328514781327,
-      "previousPosition": 29
+      "team": "Switzerland",
+      "abbreviation": "SUI",
+      "points": 53.48129937346043,
+      "previousPoints": 53.48129937346043,
+      "previousPosition": 30
     },
     {
       "position": 30,
       "team": "Poland",
       "abbreviation": "POL",
-      "points": 54.53706216126246,
+      "points": 52.838280170014066,
       "previousPoints": 54.53706216126246,
-      "previousPosition": 30
+      "previousPosition": 29
     },
     {
       "position": 31,
@@ -273,122 +273,122 @@
     },
     {
       "position": 34,
-      "team": "Sweden",
-      "abbreviation": "SWE",
-      "points": 51.10979264740453,
-      "previousPoints": 51.10979264740453,
-      "previousPosition": 34
-    },
-    {
-      "position": 35,
-      "team": "Germany",
-      "abbreviation": "GER",
-      "points": 50.9200299745633,
-      "previousPoints": 50.9200299745633,
-      "previousPosition": 35
-    },
-    {
-      "position": 36,
       "team": "Kenya",
       "abbreviation": "KEN",
       "points": 50.08791644542441,
       "previousPoints": 50.08791644542441,
-      "previousPosition": 36
+      "previousPosition": 34
     },
     {
-      "position": 37,
+      "position": 35,
       "team": "Mexico",
       "abbreviation": "MEX",
       "points": 49.97383911441897,
       "previousPoints": 49.97383911441897,
+      "previousPosition": 35
+    },
+    {
+      "position": 36,
+      "team": "Germany",
+      "abbreviation": "GER",
+      "points": 49.83078566782931,
+      "previousPoints": 49.83078566782931,
+      "previousPosition": 36
+    },
+    {
+      "position": 37,
+      "team": "Sweden",
+      "abbreviation": "SWE",
+      "points": 49.536057322226014,
+      "previousPoints": 49.536057322226014,
       "previousPosition": 37
     },
     {
       "position": 38,
-      "team": "Korea",
-      "abbreviation": "KOR",
-      "points": 49.29101317272516,
-      "previousPoints": 49.29101317272516,
+      "team": "Malta",
+      "abbreviation": "MLT",
+      "points": 49.33522570280546,
+      "previousPoints": 49.33522570280546,
       "previousPosition": 38
     },
     {
       "position": 39,
-      "team": "Morocco",
-      "abbreviation": "MAR",
-      "points": 47.537319971755046,
-      "previousPoints": 47.537319971755046,
+      "team": "Korea",
+      "abbreviation": "KOR",
+      "points": 49.29101317272516,
+      "previousPoints": 49.29101317272516,
       "previousPosition": 39
     },
     {
       "position": 40,
-      "team": "United Arab Emirates",
-      "abbreviation": "UAE",
-      "points": 47.44613636493621,
-      "previousPoints": 47.44613636493621,
+      "team": "Tunisia",
+      "abbreviation": "TUN",
+      "points": 49.248024240026886,
+      "previousPoints": 47.549242248778484,
       "previousPosition": 40
     },
     {
       "position": 41,
-      "team": "Colombia",
-      "abbreviation": "COL",
-      "points": 47.10509415230885,
-      "previousPoints": 47.10509415230885,
+      "team": "Morocco",
+      "abbreviation": "MAR",
+      "points": 47.537319971755046,
+      "previousPoints": 47.537319971755046,
       "previousPosition": 41
     },
     {
       "position": 42,
-      "team": "Cayman Islands",
-      "abbreviation": "CAY",
-      "points": 46.51990388837325,
-      "previousPoints": 46.51990388837325,
+      "team": "United Arab Emirates",
+      "abbreviation": "UAE",
+      "points": 47.44613636493621,
+      "previousPoints": 47.44613636493621,
       "previousPosition": 42
     },
     {
       "position": 43,
-      "team": "Philippines",
-      "abbreviation": "PHI",
-      "points": 46.350505133794606,
-      "previousPoints": 46.350505133794606,
+      "team": "Colombia",
+      "abbreviation": "COL",
+      "points": 47.10509415230885,
+      "previousPoints": 47.10509415230885,
       "previousPosition": 43
     },
     {
       "position": 44,
-      "team": "Malta",
-      "abbreviation": "MLT",
-      "points": 45.83053156566738,
-      "previousPoints": 45.83053156566738,
+      "team": "Cayman Islands",
+      "abbreviation": "CAY",
+      "points": 46.51990388837325,
+      "previousPoints": 46.51990388837325,
       "previousPosition": 44
     },
     {
       "position": 45,
-      "team": "Algeria",
-      "abbreviation": "ALG",
-      "points": 45.8244435014771,
-      "previousPoints": 45.8244435014771,
+      "team": "Philippines",
+      "abbreviation": "PHI",
+      "points": 46.350505133794606,
+      "previousPoints": 46.350505133794606,
       "previousPosition": 45
     },
     {
       "position": 46,
-      "team": "Madagascar",
-      "abbreviation": "MAD",
-      "points": 45.7587432874345,
-      "previousPoints": 45.7587432874345,
+      "team": "Algeria",
+      "abbreviation": "ALG",
+      "points": 45.8244435014771,
+      "previousPoints": 45.8244435014771,
       "previousPosition": 46
     },
     {
       "position": 47,
-      "team": "Senegal",
-      "abbreviation": "SEN",
-      "points": 45.719659885327474,
-      "previousPoints": 45.719659885327474,
+      "team": "Madagascar",
+      "abbreviation": "MAD",
+      "points": 45.7587432874345,
+      "previousPoints": 45.7587432874345,
       "previousPosition": 47
     },
     {
       "position": 48,
-      "team": "Tunisia",
-      "abbreviation": "TUN",
-      "points": 45.55773510819324,
-      "previousPoints": 45.55773510819324,
+      "team": "Senegal",
+      "abbreviation": "SEN",
+      "points": 45.719659885327474,
+      "previousPoints": 45.719659885327474,
       "previousPosition": 48
     },
     {
@@ -428,8 +428,8 @@
       "team": "Croatia",
       "abbreviation": "CRO",
       "points": 43.5929831923542,
-      "previousPoints": 42.836141553299534,
-      "previousPosition": 56
+      "previousPoints": 43.5929831923542,
+      "previousPosition": 53
     },
     {
       "position": 54,
@@ -437,23 +437,23 @@
       "abbreviation": "LUX",
       "points": 43.08779183191246,
       "previousPoints": 43.08779183191246,
-      "previousPosition": 53
-    },
-    {
-      "position": 55,
-      "team": "Lithuania",
-      "abbreviation": "LTU",
-      "points": 43.018744999194595,
-      "previousPoints": 43.018744999194595,
       "previousPosition": 54
     },
     {
-      "position": 56,
+      "position": 55,
       "team": "Malaysia",
       "abbreviation": "MAS",
       "points": 42.93281134348533,
       "previousPoints": 42.93281134348533,
       "previousPosition": 55
+    },
+    {
+      "position": 56,
+      "team": "Lithuania",
+      "abbreviation": "LTU",
+      "points": 42.36991836829173,
+      "previousPoints": 42.36991836829173,
+      "previousPosition": 56
     },
     {
       "position": 57,
@@ -465,18 +465,18 @@
     },
     {
       "position": 58,
-      "team": "Denmark",
-      "abbreviation": "DEN",
-      "points": 40.9354176282707,
-      "previousPoints": 40.9354176282707,
-      "previousPosition": 58
-    },
-    {
-      "position": 59,
       "team": "Kazakhstan",
       "abbreviation": "KAZ",
       "points": 40.49407695763477,
       "previousPoints": 40.49407695763477,
+      "previousPosition": 58
+    },
+    {
+      "position": 59,
+      "team": "Israel",
+      "abbreviation": "ISR",
+      "points": 40.48519871171332,
+      "previousPoints": 40.48519871171332,
       "previousPosition": 59
     },
     {
@@ -493,10 +493,18 @@
       "abbreviation": "TPE",
       "points": 40.26611741292254,
       "previousPoints": 40.26611741292254,
-      "previousPosition": 62
+      "previousPosition": 61
     },
     {
       "position": 62,
+      "team": "Denmark",
+      "abbreviation": "DEN",
+      "points": 40.109879003988866,
+      "previousPoints": 40.109879003988866,
+      "previousPosition": 62
+    },
+    {
+      "position": 63,
       "team": "Jamaica",
       "abbreviation": "JAM",
       "points": 40.00466139351325,
@@ -504,20 +512,12 @@
       "previousPosition": 63
     },
     {
-      "position": 63,
-      "team": "Israel",
-      "abbreviation": "ISR",
-      "points": 39.966663999822906,
-      "previousPoints": 39.966663999822906,
-      "previousPosition": 64
-    },
-    {
       "position": 64,
       "team": "Austria",
       "abbreviation": "AUT",
       "points": 39.64771630479145,
-      "previousPoints": 40.404557943846115,
-      "previousPosition": 61
+      "previousPoints": 39.64771630479145,
+      "previousPosition": 64
     },
     {
       "position": 65,
@@ -585,66 +585,66 @@
     },
     {
       "position": 73,
-      "team": "Guyana",
-      "abbreviation": "GUY",
-      "points": 36.84887872020798,
-      "previousPoints": 36.84887872020798,
+      "team": "Botswana",
+      "abbreviation": "BOT",
+      "points": 36.92721414877553,
+      "previousPoints": 36.92721414877553,
       "previousPosition": 73
     },
     {
       "position": 74,
-      "team": "Nigeria",
-      "abbreviation": "NGR",
-      "points": 36.816623595983124,
-      "previousPoints": 36.816623595983124,
+      "team": "Guyana",
+      "abbreviation": "GUY",
+      "points": 36.84887872020798,
+      "previousPoints": 36.84887872020798,
       "previousPosition": 74
     },
     {
       "position": 75,
-      "team": "Venezuela",
-      "abbreviation": "VEN",
-      "points": 36.780649109864626,
-      "previousPoints": 36.780649109864626,
+      "team": "Nigeria",
+      "abbreviation": "NGR",
+      "points": 36.816623595983124,
+      "previousPoints": 36.816623595983124,
       "previousPosition": 75
     },
     {
       "position": 76,
-      "team": "Bulgaria",
-      "abbreviation": "BUL",
-      "points": 36.750842369849885,
-      "previousPoints": 36.750842369849885,
+      "team": "Venezuela",
+      "abbreviation": "VEN",
+      "points": 36.780649109864626,
+      "previousPoints": 36.780649109864626,
       "previousPosition": 76
     },
     {
       "position": 77,
-      "team": "Finland",
-      "abbreviation": "FIN",
-      "points": 36.35262908571864,
-      "previousPoints": 36.35262908571864,
+      "team": "Bulgaria",
+      "abbreviation": "BUL",
+      "points": 36.750842369849885,
+      "previousPoints": 36.750842369849885,
       "previousPosition": 77
     },
     {
       "position": 78,
-      "team": "Botswana",
-      "abbreviation": "BOT",
-      "points": 36.21395294232694,
-      "previousPoints": 36.21395294232694,
+      "team": "Finland",
+      "abbreviation": "FIN",
+      "points": 36.35262908571864,
+      "previousPoints": 36.35262908571864,
       "previousPosition": 78
     },
     {
       "position": 79,
-      "team": "Andorra",
-      "abbreviation": "AND",
-      "points": 35.15201111872708,
-      "previousPoints": 35.15201111872708,
+      "team": "Peru",
+      "abbreviation": "PER",
+      "points": 35.75424734698821,
+      "previousPoints": 35.75424734698821,
       "previousPosition": 79
     },
     {
       "position": 80,
-      "team": "Peru",
-      "abbreviation": "PER",
-      "points": 35.049415446168545,
-      "previousPoints": 35.049415446168545,
+      "team": "Andorra",
+      "abbreviation": "AND",
+      "points": 34.633476406836664,
+      "previousPoints": 34.633476406836664,
       "previousPosition": 80
     },
     {
@@ -715,8 +715,8 @@
       "position": 89,
       "team": "Lesotho",
       "abbreviation": "LES",
-      "points": 30.456155217261962,
-      "previousPoints": 30.456155217261962,
+      "points": 30.25576644553562,
+      "previousPoints": 30.25576644553562,
       "previousPosition": 89
     },
     {
@@ -731,8 +731,8 @@
       "position": 91,
       "team": "Costa Rica",
       "abbreviation": "CRC",
-      "points": 29.748294784966305,
-      "previousPoints": 29.748294784966305,
+      "points": 29.04346288414664,
+      "previousPoints": 29.04346288414664,
       "previousPosition": 91
     },
     {
@@ -777,30 +777,38 @@
     },
     {
       "position": 97,
-      "team": "Eswatini",
-      "abbreviation": "SWZ",
-      "points": 25.584879564484446,
-      "previousPoints": 25.584879564484446,
-      "previousPosition": 97
-    },
-    {
-      "position": 98,
       "team": "Qatar",
       "abbreviation": "QAT",
       "points": 25.31491966269572,
       "previousPoints": 25.31491966269572,
-      "previousPosition": 98
+      "previousPosition": 97
     },
     {
-      "position": 99,
+      "position": 98,
       "team": "Uzbekistan",
       "abbreviation": "UZB",
       "points": 25.2828007869781,
       "previousPoints": 25.2828007869781,
+      "previousPosition": 98
+    },
+    {
+      "position": 99,
+      "team": "Eswatini",
+      "abbreviation": "SWZ",
+      "points": 25.0720071297622,
+      "previousPoints": 25.0720071297622,
       "previousPosition": 99
     },
     {
       "position": 100,
+      "team": "Rwanda",
+      "abbreviation": "RWA",
+      "points": 24.739667313014273,
+      "previousPoints": 23.783758194069794,
+      "previousPosition": 104
+    },
+    {
+      "position": 101,
       "team": "Mauritius",
       "abbreviation": "MRI",
       "points": 24.5580989461403,
@@ -808,7 +816,7 @@
       "previousPosition": 100
     },
     {
-      "position": 101,
+      "position": 102,
       "team": "Norway",
       "abbreviation": "NOR",
       "points": 24.49986059821276,
@@ -816,7 +824,7 @@
       "previousPosition": 101
     },
     {
-      "position": 102,
+      "position": 103,
       "team": "Pakistan",
       "abbreviation": "PAK",
       "points": 24.131830833302693,
@@ -824,20 +832,12 @@
       "previousPosition": 102
     },
     {
-      "position": 103,
+      "position": 104,
       "team": "Nepal",
       "abbreviation": "NEP",
       "points": 24.0,
       "previousPoints": 24.0,
       "previousPosition": 103
-    },
-    {
-      "position": 104,
-      "team": "Rwanda",
-      "abbreviation": "RWA",
-      "points": 23.783758194069794,
-      "previousPoints": 23.783758194069794,
-      "previousPosition": 104
     },
     {
       "position": 105,
@@ -867,7 +867,7 @@
       "position": 108,
       "team": "Burundi",
       "abbreviation": "BDI",
-      "points": 20.15648565369965,
+      "points": 19.20057653475517,
       "previousPoints": 20.15648565369965,
       "previousPosition": 108
     },

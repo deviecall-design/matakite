@@ -1,14 +1,14 @@
 {
   "meta": {
-    "asOf": "2026-11-08",
-    "asOfLabel": "8 Nov 2026",
+    "asOf": "2026-12-03",
+    "asOfLabel": "3 Dec 2026",
     "title": "Player dossier",
     "team": "New Zealand",
-    "honesty": "Selections come from published match-day 23s. Points and tries come from the Test score sheets in data/all-blacks-2026.json. Injuries come from All Blacks, RNZ, ESPN and Planet Rugby. Nothing on this page is a rating, a prediction, or a guess at minutes.",
-    "checked": "On 8 November 2026 the All Blacks match report, Scottish Rugby, BBC Sport and the ESPN results list all had Scotland 21, New Zealand 43 at Scottish Gas Murrayfield on Saturday 7 November. www.rugbydatabase.com.au did not resolve.",
-    "next": "Saturday 14 November local, Wales, Principality Stadium, Cardiff. allblacks.com heads this as Sunday 15 November. Scotland on 7 November is played: New Zealand 43–21 Scotland.",
-    "recordLine": "Tests: played 10, won 7, lost 3, points 368–252, tries 56–32. Scotland was won 43–21. Sydney was won 43–21. Will Jordan has 11 tries and 55 points, the most of both on these sheets. Tour matches are not in the player charts.",
-    "captain": "Codie Taylor captained the Scotland Test on 7 November 2026, on the Scottish Rugby live blog and the All Blacks match report. He captained Eden Park. The Sydney game page does not name a captain.",
+    "honesty": "Selections come from published match-day 23s. Points and tries come from the Test score sheets in data/all-blacks-2026.json. Injuries come from All Blacks, RNZ, BBC Sport and the Nations Championship match centre. Nothing on this page is a rating, a prediction, or a guess at minutes.",
+    "checked": "On 3 Dec 2026 the Wales, 21 November England and 28 November England scores were checked against All Blacks, BBC Sport, and, for the play-off, England Rugby and the Nations Championship match centre. www.rugbydatabase.com.au did not resolve. The ESPN results page returned a bot check.",
+    "next": "No later All Blacks Test is in this file. The last one is Saturday 28 November 2026 local, England, Allianz Stadium: New Zealand 26\u20138 England.",
+    "recordLine": "Tests: played 13, won 8, lost 5, drawn 0, points 434\u2013332, tries 64\u201343. Wales was lost 28\u201335. England on 21 November was lost 12\u201337. England on 28 November was won 26\u20138. Will Jordan has 11 tries and 55 points, the most of both on these sheets. Tour matches are not in the player charts.",
+    "captain": "Ardie Savea captained the Tests he started, through Soweto. Codie Taylor captained Baltimore, Eden Park and Scotland. The All Blacks reaction piece after 21 November calls Codie Taylor captain at Twickenham. Jordie Barrett captained the 28 November play-off, his first Test as captain, on the All Blacks team page and the Nations Championship lineup. The Sydney game page does not name a captain.",
     "coach": "Dave Rennie",
     "squadNamed": "29 Sep 2026",
     "squadSize": 34,
@@ -42,9 +42,29 @@
       {
         "name": "RNZ",
         "url": "https://www.rnz.co.nz/news/sport/1837508/four-all-blacks-ruled-out-of-sydney-trip-fan-favourite-du-plessis-kirifi-included"
+      },
+      {
+        "name": "BBC Sport \u2014 Wales",
+        "url": "https://www.bbc.com/sport/rugby-union/articles/c820q64ezyn7o"
+      },
+      {
+        "name": "BBC Sport \u2014 England, 21 Nov",
+        "url": "https://www.bbc.com/sport/rugby-union/articles/cwm2jxd8k15mo"
+      },
+      {
+        "name": "BBC Sport \u2014 England, 28 Nov",
+        "url": "https://www.bbc.com/sport/rugby-union/articles/cw8dv76yvgn5o"
+      },
+      {
+        "name": "All Blacks team",
+        "url": "https://www.allblacks.com/news/all-blacks/all-blacks-name-team-for-nations-championship-third-place-playoff"
+      },
+      {
+        "name": "Nations Championship match centre",
+        "url": "https://nationschampionshiprugby.com/api/match-centre/match/291617"
       }
     ],
-    "squadNote": "34 players were named on 29 September. On 11 October four did not travel to Sydney and four replacements were added. The travelling group is still described as a squad. A fresh head count was not published as a new number."
+    "squadNote": "The 34-player list is the squad named on 29 September, plus the October call-ups. It is not a new head count. The 21 November 23 is the BBC team list. The 28 November 23 is the Nations Championship lineup, and it matches the All Blacks team named for that play-off. No Wales match-day 23 is in this file."
   },
   "units": [
     {
@@ -253,6 +273,36 @@
         }
       ],
       "note": "Match-day 23 from the Scottish Rugby live blog. Codie Taylor is marked captain there. The same 23 is on the Scottish Rugby match report."
+    },
+    {
+      "id": "2026-11-21-england",
+      "short": "ENG",
+      "dateLabel": "21 Nov",
+      "opponent": "England",
+      "sources": [
+        {
+          "name": "BBC Sport",
+          "url": "https://www.bbc.com/sport/rugby-union/articles/cwm2jxd8k15mo"
+        }
+      ],
+      "note": "Match-day 23 from the BBC report. BBC prints initials. J Barrett is Jordie Barrett, B Barrett is Beauden Barrett, and S Barrett is Scott Barrett. The All Blacks reaction piece calls Codie Taylor captain."
+    },
+    {
+      "id": "2026-11-28-england-playoff",
+      "short": "ENG2",
+      "dateLabel": "28 Nov",
+      "opponent": "England",
+      "sources": [
+        {
+          "name": "All Blacks team",
+          "url": "https://www.allblacks.com/news/all-blacks/all-blacks-name-team-for-nations-championship-third-place-playoff"
+        },
+        {
+          "name": "Nations Championship match centre",
+          "url": "https://nationschampionshiprugby.com/api/match-centre/match/291617"
+        }
+      ],
+      "note": "Match-day 23 from the Nations Championship lineup. It is the same 23 the All Blacks named. Jordie Barrett is marked captain on both. Cam Roigard is on the bench on that 23."
     }
   ],
   "players": [
@@ -297,6 +347,16 @@
           "testId": "2026-11-07-scotland",
           "role": "start",
           "note": "Named on the Scottish Rugby live blog, 7 Nov 2026."
+        },
+        {
+          "testId": "2026-11-21-england",
+          "role": "start",
+          "note": "Named in the BBC report of 21 Nov 2026."
+        },
+        {
+          "testId": "2026-11-28-england-playoff",
+          "role": "start",
+          "note": "Named to start on the Nations Championship lineup, 28 Nov 2026."
         }
       ],
       "notes": [
@@ -371,6 +431,11 @@
           "testId": "2026-11-07-scotland",
           "role": "bench",
           "note": "Named on the Scottish Rugby live blog, 7 Nov 2026."
+        },
+        {
+          "testId": "2026-11-21-england",
+          "role": "bench",
+          "note": "Named on the BBC reserve list, 21 Nov 2026."
         }
       ],
       "sources": [
@@ -426,6 +491,11 @@
           "testId": "2026-10-17-australia-sydney",
           "role": "bench",
           "note": "Named on Rugby Database game 30266."
+        },
+        {
+          "testId": "2026-11-28-england-playoff",
+          "role": "bench",
+          "note": "Named on the Nations Championship bench, 28 Nov 2026."
         }
       ],
       "sources": [
@@ -457,9 +527,9 @@
       },
       "pos": "Hooker",
       "unit": "FR",
-      "squad": "squad",
-      "captain": true,
-      "summary": "Captain of the 34-man Bledisloe squad, named on 29 September 2026, and captain at Eden Park. Started at hooker against France, Italy, Ireland, Ellis Park, Cape Town, Baltimore and Eden Park, and scored at Eden Park. Baltimore was his first Test as captain. Left out of the Soweto match-day 23. Scottish Rugby's live blog and the All Blacks report name him captain against Scotland on 7 November 2026.",
+      "squad": "injured",
+      "captain": false,
+      "summary": "Captain of the 34-man Bledisloe squad, named on 29 September 2026, and captain at Eden Park. Started at hooker against France, Italy, Ireland, Ellis Park, Cape Town, Baltimore and Eden Park, and scored at Eden Park. Baltimore was his first Test as captain. Left out of the Soweto match-day 23. Scottish Rugby's live blog and the All Blacks report name him captain against Scotland on 7 November 2026. The All Blacks reaction piece calls him captain against England on 21 November 2026. The 28 November team page lists him unavailable through injury, with no diagnosis named.",
       "sheets": [
         {
           "testId": "2026-07-04-france",
@@ -500,6 +570,11 @@
           "testId": "2026-11-07-scotland",
           "role": "start",
           "note": "Named on the Scottish Rugby live blog, 7 Nov 2026."
+        },
+        {
+          "testId": "2026-11-21-england",
+          "role": "start",
+          "note": "Named in the BBC report of 21 Nov 2026."
         }
       ],
       "sources": [
@@ -567,6 +642,16 @@
           "testId": "2026-11-07-scotland",
           "role": "bench",
           "note": "Named on the Scottish Rugby live blog, 7 Nov 2026."
+        },
+        {
+          "testId": "2026-11-21-england",
+          "role": "bench",
+          "note": "Named on the BBC reserve list, 21 Nov 2026."
+        },
+        {
+          "testId": "2026-11-28-england-playoff",
+          "role": "start",
+          "note": "Named to start on the Nations Championship lineup, 28 Nov 2026."
         }
       ],
       "sources": [
@@ -600,7 +685,13 @@
       "unit": "FR",
       "squad": "squad",
       "summary": "Added on 11 October as the Sydney injury replacement for Asafo Aumua. No 2026 Test match-day 23 in this file.",
-      "sheets": [],
+      "sheets": [
+        {
+          "testId": "2026-11-28-england-playoff",
+          "role": "bench",
+          "note": "Named on the Nations Championship bench, 28 Nov 2026."
+        }
+      ],
       "sources": [
         {
           "name": "All Blacks",
@@ -761,6 +852,16 @@
           "testId": "2026-11-07-scotland",
           "role": "start",
           "note": "Named on the Scottish Rugby live blog, 7 Nov 2026."
+        },
+        {
+          "testId": "2026-11-21-england",
+          "role": "start",
+          "note": "Named in the BBC report of 21 Nov 2026."
+        },
+        {
+          "testId": "2026-11-28-england-playoff",
+          "role": "start",
+          "note": "Named to start on the Nations Championship lineup, 28 Nov 2026."
         }
       ],
       "sources": [
@@ -808,6 +909,16 @@
           "testId": "2026-11-07-scotland",
           "role": "bench",
           "note": "Named on the Scottish Rugby live blog, 7 Nov 2026."
+        },
+        {
+          "testId": "2026-11-21-england",
+          "role": "bench",
+          "note": "Named on the BBC reserve list, 21 Nov 2026."
+        },
+        {
+          "testId": "2026-11-28-england-playoff",
+          "role": "bench",
+          "note": "Named on the Nations Championship bench, 28 Nov 2026."
         }
       ],
       "sources": [
@@ -880,6 +991,16 @@
           "testId": "2026-11-07-scotland",
           "role": "start",
           "note": "Named on the Scottish Rugby live blog, 7 Nov 2026."
+        },
+        {
+          "testId": "2026-11-21-england",
+          "role": "start",
+          "note": "Named in the BBC report of 21 Nov 2026."
+        },
+        {
+          "testId": "2026-11-28-england-playoff",
+          "role": "start",
+          "note": "Named to start on the Nations Championship lineup, 28 Nov 2026."
         }
       ],
       "sources": [
@@ -965,6 +1086,11 @@
         {
           "testId": "2026-10-10-australia-eden-park",
           "role": "start"
+        },
+        {
+          "testId": "2026-11-28-england-playoff",
+          "role": "bench",
+          "note": "Named on the Nations Championship bench, 28 Nov 2026."
         }
       ],
       "notes": [
@@ -1031,6 +1157,16 @@
           "testId": "2026-11-07-scotland",
           "role": "start",
           "note": "Named on the Scottish Rugby live blog, 7 Nov 2026."
+        },
+        {
+          "testId": "2026-11-21-england",
+          "role": "start",
+          "note": "Named in the BBC report of 21 Nov 2026."
+        },
+        {
+          "testId": "2026-11-28-england-playoff",
+          "role": "start",
+          "note": "Named to start on the Nations Championship lineup, 28 Nov 2026."
         }
       ],
       "notes": [
@@ -1073,7 +1209,7 @@
       },
       "pos": "Lock / blindside",
       "unit": "LK",
-      "squad": "squad",
+      "squad": "injured",
       "summary": "In the Bledisloe squad. Ruled out of the France Test with concussion, then named in every Test since, including Eden Park. He has started at lock and at blindside. At Eden Park he started at blindside and scored.",
       "sheets": [
         {
@@ -1120,6 +1256,11 @@
           "testId": "2026-11-07-scotland",
           "role": "start",
           "note": "Named on the Scottish Rugby live blog, 7 Nov 2026."
+        },
+        {
+          "testId": "2026-11-21-england",
+          "role": "start",
+          "note": "Named in the BBC report of 21 Nov 2026."
         }
       ],
       "notes": [
@@ -1350,6 +1491,16 @@
           "testId": "2026-11-07-scotland",
           "role": "bench",
           "note": "Named on the Scottish Rugby live blog, 7 Nov 2026."
+        },
+        {
+          "testId": "2026-11-21-england",
+          "role": "bench",
+          "note": "Named on the BBC reserve list, 21 Nov 2026."
+        },
+        {
+          "testId": "2026-11-28-england-playoff",
+          "role": "start",
+          "note": "Named to start on the Nations Championship lineup, 28 Nov 2026."
         }
       ],
       "notes": [
@@ -1428,6 +1579,11 @@
         {
           "testId": "2026-09-12-south-africa-baltimore",
           "role": "start"
+        },
+        {
+          "testId": "2026-11-28-england-playoff",
+          "role": "bench",
+          "note": "Named on the Nations Championship bench, 28 Nov 2026."
         }
       ],
       "sources": [
@@ -1505,6 +1661,16 @@
           "testId": "2026-11-07-scotland",
           "role": "start",
           "note": "Named on the Scottish Rugby live blog, 7 Nov 2026."
+        },
+        {
+          "testId": "2026-11-21-england",
+          "role": "start",
+          "note": "Named in the BBC report of 21 Nov 2026."
+        },
+        {
+          "testId": "2026-11-28-england-playoff",
+          "role": "start",
+          "note": "Named to start on the Nations Championship lineup, 28 Nov 2026."
         }
       ],
       "sources": [
@@ -1565,6 +1731,16 @@
           "testId": "2026-11-07-scotland",
           "role": "start",
           "note": "Named on the Scottish Rugby live blog, 7 Nov 2026."
+        },
+        {
+          "testId": "2026-11-21-england",
+          "role": "start",
+          "note": "Named in the BBC report of 21 Nov 2026."
+        },
+        {
+          "testId": "2026-11-28-england-playoff",
+          "role": "start",
+          "note": "Named to start on the Nations Championship lineup, 28 Nov 2026."
         }
       ],
       "sources": [
@@ -1757,6 +1933,16 @@
           "testId": "2026-11-07-scotland",
           "role": "start",
           "note": "Named on the Scottish Rugby live blog, 7 Nov 2026."
+        },
+        {
+          "testId": "2026-11-21-england",
+          "role": "start",
+          "note": "Named in the BBC report of 21 Nov 2026."
+        },
+        {
+          "testId": "2026-11-28-england-playoff",
+          "role": "bench",
+          "note": "Named on the Nations Championship bench, 28 Nov 2026."
         }
       ],
       "sources": [
@@ -1808,6 +1994,16 @@
           "testId": "2026-11-07-scotland",
           "role": "bench",
           "note": "Named on the Scottish Rugby live blog, 7 Nov 2026."
+        },
+        {
+          "testId": "2026-11-21-england",
+          "role": "bench",
+          "note": "Named on the BBC reserve list, 21 Nov 2026."
+        },
+        {
+          "testId": "2026-11-28-england-playoff",
+          "role": "start",
+          "note": "Named to start on the Nations Championship lineup, 28 Nov 2026."
         }
       ],
       "sources": [
@@ -1906,6 +2102,16 @@
         {
           "testId": "2026-09-12-south-africa-baltimore",
           "role": "start"
+        },
+        {
+          "testId": "2026-11-21-england",
+          "role": "bench",
+          "note": "Named on the BBC reserve list, 21 Nov 2026."
+        },
+        {
+          "testId": "2026-11-28-england-playoff",
+          "role": "start",
+          "note": "Named to start on the Nations Championship lineup, 28 Nov 2026."
         }
       ],
       "sources": [
@@ -2062,6 +2268,16 @@
           "testId": "2026-11-07-scotland",
           "role": "start",
           "note": "Named on the Scottish Rugby live blog, 7 Nov 2026."
+        },
+        {
+          "testId": "2026-11-21-england",
+          "role": "start",
+          "note": "Named in the BBC report of 21 Nov 2026."
+        },
+        {
+          "testId": "2026-11-28-england-playoff",
+          "role": "start",
+          "note": "Named to start on the Nations Championship lineup, 28 Nov 2026."
         }
       ],
       "sources": [
@@ -2077,7 +2293,8 @@
           "name": "ESPN",
           "url": "https://www.espn.com.sg/rugby/story/_/id/50056066/bledisloe-cup-shannon-frizell-back-all-blacks-lose-star-10-injury"
         }
-      ]
+      ],
+      "captain": true
     },
     {
       "name": "Quinn Tupaea",
@@ -2173,6 +2390,11 @@
           "testId": "2026-11-07-scotland",
           "role": "bench",
           "note": "Named on the Scottish Rugby live blog, 7 Nov 2026."
+        },
+        {
+          "testId": "2026-11-28-england-playoff",
+          "role": "bench",
+          "note": "Named on the Nations Championship bench, 28 Nov 2026."
         }
       ],
       "sources": [
@@ -2221,6 +2443,16 @@
           "testId": "2026-11-07-scotland",
           "role": "bench",
           "note": "Named on the Scottish Rugby live blog, 7 Nov 2026."
+        },
+        {
+          "testId": "2026-11-21-england",
+          "role": "bench",
+          "note": "Named on the BBC reserve list, 21 Nov 2026."
+        },
+        {
+          "testId": "2026-11-28-england-playoff",
+          "role": "start",
+          "note": "Named to start on the Nations Championship lineup, 28 Nov 2026."
         }
       ],
       "sources": [
@@ -2297,7 +2529,7 @@
       },
       "pos": "Centre",
       "unit": "MF",
-      "squad": "squad",
+      "squad": "injured",
       "summary": "Left out of the 29 September squad with a knee injury. The 21 September list said an MCL injury, a likely return of four to six weeks, and that it did not appear to be an ACL. On 11 October the All Blacks brought him into the Sydney squad as Leroy Carter's replacement. He was not in the Eden Park 23. Named on the bench from Italy through Soweto, and named to start in Baltimore.",
       "sheets": [
         {
@@ -2323,6 +2555,11 @@
         {
           "testId": "2026-09-12-south-africa-baltimore",
           "role": "start"
+        },
+        {
+          "testId": "2026-11-21-england",
+          "role": "start",
+          "note": "Named in the BBC report of 21 Nov 2026."
         }
       ],
       "sources": [
@@ -2514,6 +2751,16 @@
           "testId": "2026-11-07-scotland",
           "role": "start",
           "note": "Named on the Scottish Rugby live blog, 7 Nov 2026."
+        },
+        {
+          "testId": "2026-11-21-england",
+          "role": "start",
+          "note": "Named in the BBC report of 21 Nov 2026."
+        },
+        {
+          "testId": "2026-11-28-england-playoff",
+          "role": "start",
+          "note": "Named to start on the Nations Championship lineup, 28 Nov 2026."
         }
       ],
       "sources": [
@@ -2541,8 +2788,8 @@
       },
       "pos": "Wing / fullback",
       "unit": "BK",
-      "squad": "squad",
-      "summary": "In the Bledisloe squad. Named to start on the wing in the Tests through Sydney, and scored at Eden Park. He did not score in Sydney. On these Test score sheets he has 11 tries and 55 points, the most of both.",
+      "squad": "injured",
+      "summary": "Named to start on the wing through Scotland and against England on 21 November 2026. On these Test score sheets he has 11 tries and 55 points. The 28 November team page lists him unavailable through injury, and does not name the injury.",
       "sheets": [
         {
           "testId": "2026-07-04-france",
@@ -2586,6 +2833,11 @@
           "testId": "2026-11-07-scotland",
           "role": "start",
           "note": "Named on the Scottish Rugby live blog, 7 Nov 2026."
+        },
+        {
+          "testId": "2026-11-21-england",
+          "role": "start",
+          "note": "Named in the BBC report of 21 Nov 2026."
         }
       ],
       "sources": [
@@ -2635,6 +2887,16 @@
           "testId": "2026-11-07-scotland",
           "role": "start",
           "note": "Named on the Scottish Rugby live blog, 7 Nov 2026."
+        },
+        {
+          "testId": "2026-11-21-england",
+          "role": "start",
+          "note": "Named in the BBC report of 21 Nov 2026."
+        },
+        {
+          "testId": "2026-11-28-england-playoff",
+          "role": "bench",
+          "note": "Named on the Nations Championship bench, 28 Nov 2026."
         }
       ],
       "sources": [
@@ -2719,6 +2981,16 @@
           "testId": "2026-11-07-scotland",
           "role": "start",
           "note": "Named on the Scottish Rugby live blog, 7 Nov 2026."
+        },
+        {
+          "testId": "2026-11-21-england",
+          "role": "start",
+          "note": "Named in the BBC report of 21 Nov 2026."
+        },
+        {
+          "testId": "2026-11-28-england-playoff",
+          "role": "start",
+          "note": "Named to start on the Nations Championship lineup, 28 Nov 2026."
         }
       ],
       "sources": [
@@ -2814,6 +3086,39 @@
         {
           "name": "Scottish Rugby",
           "url": "https://scottishrugby.org/matches/internationals/2026-27/nations-championship/scotland-v-new-zealand-3/"
+        }
+      ]
+    },
+    {
+      "name": "Leicester Fainga'anuku",
+      "pos": "Midfield. The 28 November team page calls him a midfielder. The match centre lists him at outside centre.",
+      "unit": "MF",
+      "squad": "",
+      "summary": "Not on the 29 September squad list in this file. Named on the BBC bench on 21 November 2026, and named to start at centre on 28 November 2026. No official profile link is stored. He did not score on these sheets.",
+      "sheets": [
+        {
+          "testId": "2026-11-21-england",
+          "role": "bench",
+          "note": "Named on the BBC reserve list, 21 Nov 2026."
+        },
+        {
+          "testId": "2026-11-28-england-playoff",
+          "role": "start",
+          "note": "Named to start on the Nations Championship lineup, 28 Nov 2026."
+        }
+      ],
+      "sources": [
+        {
+          "name": "BBC Sport",
+          "url": "https://www.bbc.com/sport/rugby-union/articles/cwm2jxd8k15mo"
+        },
+        {
+          "name": "All Blacks team",
+          "url": "https://www.allblacks.com/news/all-blacks/all-blacks-name-team-for-nations-championship-third-place-playoff"
+        },
+        {
+          "name": "Nations Championship match centre",
+          "url": "https://nationschampionshiprugby.com/api/match-centre/match/291617"
         }
       ]
     }
@@ -2961,9 +3266,9 @@
     },
     {
       "player": "Anton Lienert-Brown",
-      "issue": "Knee. The 21 September list said MCL, and that it did not look like an ACL.",
-      "status": "Called into the Sydney squad on 11 October as the injury replacement for Leroy Carter. He did not play at Eden Park.",
-      "return": "He is travelling. The 21 September window was about four to six weeks. No newer medical date was published on 11 October.",
+      "issue": "Unavailable for the 28 November match-day 23. The All Blacks said injury and did not name it.",
+      "status": "Out of the 28 November 23. No diagnosis was published on the team page checked 3 Dec 2026.",
+      "return": "Not verified. No calendar date.",
       "returnKnown": false,
       "events": [
         {
@@ -2981,6 +3286,10 @@
         {
           "date": "11 Oct 2026",
           "text": "Brought into the Sydney squad as Leroy Carter's replacement. The All Blacks did not publish a new scan result."
+        },
+        {
+          "date": "28 Nov 2026",
+          "text": "The All Blacks team page lists him unavailable for selection due to injury. The injury is not named."
         }
       ],
       "sources": [
@@ -3003,9 +3312,17 @@
         {
           "name": "RNZ",
           "url": "https://www.rnz.co.nz/news/sport/1837508/four-all-blacks-ruled-out-of-sydney-trip-fan-favourite-du-plessis-kirifi-included"
+        },
+        {
+          "name": "All Blacks team",
+          "url": "https://www.allblacks.com/news/all-blacks/all-blacks-name-team-for-nations-championship-third-place-playoff"
+        },
+        {
+          "name": "Nations Championship match centre",
+          "url": "https://nationschampionshiprugby.com/api/match-centre/match/291617"
         }
       ],
-      "availability": "back"
+      "availability": "out"
     },
     {
       "player": "Billy Proctor",
@@ -3106,14 +3423,18 @@
     {
       "player": "Richie Mo'unga",
       "issue": "Calf strain.",
-      "status": "Unavailable for Eden Park. The selection story said he is likely to miss Sydney as well.",
-      "return": "Not verified. No calendar date.",
+      "status": "Named to start at first five on 28 November and kicked 16 points. The October calf note is not his current availability.",
+      "return": "Named in a later match-day 23. That is not a medical clearance, and it is not a return date.",
       "returnKnown": false,
-      "availability": "out",
+      "availability": "back",
       "events": [
         {
           "date": "8 Oct 2026",
           "text": "The Eden Park team page listed him unavailable with a calf. The All Blacks selection story said he had been in line to start and is likely to miss the return Test."
+        },
+        {
+          "date": "28 Nov 2026",
+          "text": "Named to start at first five on 28 November and kicked 16 points. The October calf note is not his current availability."
         }
       ],
       "sources": [
@@ -3124,26 +3445,46 @@
         {
           "name": "All Blacks",
           "url": "https://www.allblacks.com/news/all-blacks/why-this-was-rennie-s-hardest-all-blacks-team-to-pick-yet"
+        },
+        {
+          "name": "All Blacks team",
+          "url": "https://www.allblacks.com/news/all-blacks/all-blacks-name-team-for-nations-championship-third-place-playoff"
+        },
+        {
+          "name": "Nations Championship match centre",
+          "url": "https://nationschampionshiprugby.com/api/match-centre/match/291617"
         }
       ]
     },
     {
       "player": "Fehi Fineanganofo",
       "issue": "Concussion and a hamstring.",
-      "status": "Unavailable for Eden Park. The 11 October travel note did not say if he went to Sydney.",
-      "return": "Not verified.",
+      "status": "Scored against Wales. He is not in the England match-day 23 on 21 or 28 November. No current injury was published in the sources checked on 3 Dec 2026.",
+      "return": "Named in a later match-day 23. That is not a medical clearance, and it is not a return date.",
       "returnKnown": false,
-      "availability": "out",
+      "availability": "back",
       "events": [
         {
           "date": "8 Oct 2026",
           "text": "The Eden Park team page listed him unavailable with concussion and a hamstring."
+        },
+        {
+          "date": "14 Nov 2026",
+          "text": "Scored against Wales. He is not in the England match-day 23 on 21 or 28 November. No current injury was published in the sources checked on 3 Dec 2026."
         }
       ],
       "sources": [
         {
           "name": "All Blacks",
           "url": "https://www.allblacks.com/news/all-blacks/all-blacks-team-named-for-first-bledisloe-cup-test"
+        },
+        {
+          "name": "All Blacks team",
+          "url": "https://www.allblacks.com/news/all-blacks/all-blacks-name-team-for-nations-championship-third-place-playoff"
+        },
+        {
+          "name": "Nations Championship match centre",
+          "url": "https://nationschampionshiprugby.com/api/match-centre/match/291617"
         }
       ]
     },
@@ -3162,6 +3503,10 @@
         {
           "date": "11 Oct 2026",
           "text": "All Blacks: high ankle sprain, does not travel. Replaced in the squad by Anton Lienert-Brown. RNZ: left on crutches with a badly swollen left ankle."
+        },
+        {
+          "date": "3 Dec 2026",
+          "text": "Not in the BBC 21 November 23 or the 28 November lineup. Also not on the four-name unavailable list. No return date was published."
         }
       ],
       "sources": [
@@ -3182,10 +3527,10 @@
     {
       "player": "Asafo Aumua",
       "issue": "Failed a second head-injury assessment.",
-      "status": "Named on the bench against Scotland on 7 November 2026 and scored. The October stand-down was from the Sydney trip.",
-      "return": "Not a medical clearance. He was in the Scotland match-day 23.",
+      "status": "Named to start at hooker on 28 November. The October head-injury stand-down was from the Sydney trip.",
+      "return": "Named in a later match-day 23. That is not a medical clearance, and it is not a return date.",
       "returnKnown": false,
-      "availability": "named",
+      "availability": "back",
       "events": [
         {
           "date": "10 Oct 2026",
@@ -3198,6 +3543,10 @@
         {
           "date": "7 Nov 2026",
           "text": "Named as reserve 16 on the Scottish Rugby live blog and scored."
+        },
+        {
+          "date": "28 Nov 2026",
+          "text": "Named to start at hooker on 28 November. The October head-injury stand-down was from the Sydney trip."
         }
       ],
       "sources": [
@@ -3212,16 +3561,24 @@
         {
           "name": "Scottish Rugby",
           "url": "https://scottishrugby.org/matches/internationals/2026-27/nations-championship/scotland-v-new-zealand-3/"
+        },
+        {
+          "name": "All Blacks team",
+          "url": "https://www.allblacks.com/news/all-blacks/all-blacks-name-team-for-nations-championship-third-place-playoff"
+        },
+        {
+          "name": "Nations Championship match centre",
+          "url": "https://nationschampionshiprugby.com/api/match-centre/match/291617"
         }
       ]
     },
     {
       "player": "Anton Segner",
       "issue": "Failed a second head-injury assessment.",
-      "status": "Named on the bench against Scotland on 7 November 2026. The October stand-down was from the Sydney trip.",
-      "return": "Not a medical clearance. He was in the Scotland match-day 23.",
+      "status": "Named to start at blindside on 28 November. The October head-injury stand-down was from the Sydney trip.",
+      "return": "Named in a later match-day 23. That is not a medical clearance, and it is not a return date.",
       "returnKnown": false,
-      "availability": "named",
+      "availability": "back",
       "events": [
         {
           "date": "10 Oct 2026",
@@ -3234,6 +3591,10 @@
         {
           "date": "7 Nov 2026",
           "text": "Named as reserve 20 on the Scottish Rugby live blog."
+        },
+        {
+          "date": "28 Nov 2026",
+          "text": "Named to start at blindside on 28 November. The October head-injury stand-down was from the Sydney trip."
         }
       ],
       "sources": [
@@ -3248,16 +3609,24 @@
         {
           "name": "Scottish Rugby",
           "url": "https://scottishrugby.org/matches/internationals/2026-27/nations-championship/scotland-v-new-zealand-3/"
+        },
+        {
+          "name": "All Blacks team",
+          "url": "https://www.allblacks.com/news/all-blacks/all-blacks-name-team-for-nations-championship-third-place-playoff"
+        },
+        {
+          "name": "Nations Championship match centre",
+          "url": "https://nationschampionshiprugby.com/api/match-centre/match/291617"
         }
       ]
     },
     {
       "player": "Ethan Blackadder",
       "issue": "Calf, hurt in the Eden Park warm-up.",
-      "status": "Out of the Sydney trip. Not in the Eden Park 23. Jamie Hannah comes in.",
-      "return": "Not verified. RNZ said it is not thought to be serious. No calendar date.",
+      "status": "Named on the bench on 28 November. The October calf note kept him out of Sydney. No new diagnosis was published.",
+      "return": "Named in a later match-day 23. That is not a medical clearance, and it is not a return date.",
       "returnKnown": false,
-      "availability": "out",
+      "availability": "back",
       "events": [
         {
           "date": "10 Oct 2026",
@@ -3266,6 +3635,10 @@
         {
           "date": "11 Oct 2026",
           "text": "Does not travel. RNZ said the calf is not thought to be serious."
+        },
+        {
+          "date": "28 Nov 2026",
+          "text": "Named on the bench on 28 November. The October calf note kept him out of Sydney. No new diagnosis was published."
         }
       ],
       "sources": [
@@ -3276,6 +3649,14 @@
         {
           "name": "RNZ",
           "url": "https://www.rnz.co.nz/news/sport/1837508/four-all-blacks-ruled-out-of-sydney-trip-fan-favourite-du-plessis-kirifi-included"
+        },
+        {
+          "name": "All Blacks team",
+          "url": "https://www.allblacks.com/news/all-blacks/all-blacks-name-team-for-nations-championship-third-place-playoff"
+        },
+        {
+          "name": "Nations Championship match centre",
+          "url": "https://nationschampionshiprugby.com/api/match-centre/match/291617"
         }
       ]
     },
@@ -3308,6 +3689,102 @@
         {
           "name": "All Blacks",
           "url": "https://www.allblacks.com/news/all-blacks/all-blacks-injury-update-x2281"
+        }
+      ]
+    },
+    {
+      "player": "Will Jordan",
+      "issue": "Unavailable for the 28 November match-day 23. The All Blacks said injury and did not name it.",
+      "status": "Out of the 28 November 23. No diagnosis was published on the team page checked 3 Dec 2026.",
+      "return": "Not verified. No calendar date.",
+      "returnKnown": false,
+      "availability": "out",
+      "events": [
+        {
+          "date": "28 Nov 2026",
+          "text": "The All Blacks team page lists him unavailable for selection due to injury. The injury is not named."
+        }
+      ],
+      "sources": [
+        {
+          "name": "All Blacks team",
+          "url": "https://www.allblacks.com/news/all-blacks/all-blacks-name-team-for-nations-championship-third-place-playoff"
+        },
+        {
+          "name": "Nations Championship match centre",
+          "url": "https://nationschampionshiprugby.com/api/match-centre/match/291617"
+        },
+        {
+          "name": "All Blacks team",
+          "url": "https://www.allblacks.com/news/all-blacks/all-blacks-name-team-for-nations-championship-third-place-playoff"
+        },
+        {
+          "name": "Nations Championship match centre",
+          "url": "https://nationschampionshiprugby.com/api/match-centre/match/291617"
+        }
+      ]
+    },
+    {
+      "player": "Codie Taylor",
+      "issue": "Unavailable for the 28 November match-day 23. The All Blacks said injury and did not name it.",
+      "status": "Out of the 28 November 23. No diagnosis was published on the team page checked 3 Dec 2026.",
+      "return": "Not verified. No calendar date.",
+      "returnKnown": false,
+      "availability": "out",
+      "events": [
+        {
+          "date": "28 Nov 2026",
+          "text": "The All Blacks team page lists him unavailable for selection due to injury. The injury is not named."
+        }
+      ],
+      "sources": [
+        {
+          "name": "All Blacks team",
+          "url": "https://www.allblacks.com/news/all-blacks/all-blacks-name-team-for-nations-championship-third-place-playoff"
+        },
+        {
+          "name": "Nations Championship match centre",
+          "url": "https://nationschampionshiprugby.com/api/match-centre/match/291617"
+        },
+        {
+          "name": "All Blacks team",
+          "url": "https://www.allblacks.com/news/all-blacks/all-blacks-name-team-for-nations-championship-third-place-playoff"
+        },
+        {
+          "name": "Nations Championship match centre",
+          "url": "https://nationschampionshiprugby.com/api/match-centre/match/291617"
+        }
+      ]
+    },
+    {
+      "player": "Tupou Vaa'i",
+      "issue": "Unavailable for the 28 November match-day 23. The All Blacks said injury and did not name it.",
+      "status": "Out of the 28 November 23. No diagnosis was published on the team page checked 3 Dec 2026.",
+      "return": "Not verified. No calendar date.",
+      "returnKnown": false,
+      "availability": "out",
+      "events": [
+        {
+          "date": "28 Nov 2026",
+          "text": "The All Blacks team page lists him unavailable for selection due to injury. The injury is not named."
+        }
+      ],
+      "sources": [
+        {
+          "name": "All Blacks team",
+          "url": "https://www.allblacks.com/news/all-blacks/all-blacks-name-team-for-nations-championship-third-place-playoff"
+        },
+        {
+          "name": "Nations Championship match centre",
+          "url": "https://nationschampionshiprugby.com/api/match-centre/match/291617"
+        },
+        {
+          "name": "All Blacks team",
+          "url": "https://www.allblacks.com/news/all-blacks/all-blacks-name-team-for-nations-championship-third-place-playoff"
+        },
+        {
+          "name": "Nations Championship match centre",
+          "url": "https://nationschampionshiprugby.com/api/match-centre/match/291617"
         }
       ]
     }
@@ -3352,7 +3829,7 @@
       "kind": "worked",
       "unit": "Whole team",
       "title": "Eden Park was won after a tight first half",
-      "text": "New Zealand 50–19 Australia. Half-time 17–14. Seven tries to three. The tries were Peter Lakai, Tupou Vaa'i, Cam Roigard, Codie Taylor, Leroy Carter, Josh Moorby and Will Jordan. Damian McKenzie kicked six conversions and one penalty. Sky and BBC both have five of the seven tries after the break. On 1News, Rennie said the first half was an arm wrestle and that opportunities were left out there, then that the areas which needed to be better after South Africa showed shifts. An ESPN story quoted him on mindset, work rate and brutality.",
+      "text": "New Zealand 50\u201319 Australia. Half-time 17\u201314. Seven tries to three. The tries were Peter Lakai, Tupou Vaa'i, Cam Roigard, Codie Taylor, Leroy Carter, Josh Moorby and Will Jordan. Damian McKenzie kicked six conversions and one penalty. Sky and BBC both have five of the seven tries after the break. On 1News, Rennie said the first half was an arm wrestle and that opportunities were left out there, then that the areas which needed to be better after South Africa showed shifts. An ESPN story quoted him on mindset, work rate and brutality.",
       "sources": [
         {
           "name": "BBC Sport",
@@ -3419,7 +3896,7 @@
       "kind": "worked",
       "unit": "Whole team",
       "title": "Ellis Park is the pattern that worked against this Springboks side",
-      "text": "The only win of the series was 33–16 at Emirates Airline Park on 22 August. New Zealand scored five tries to one: Will Jordan two, Josh Moorby, Fabian Holland and Luke Jacobson. Ruben Love kicked four conversions and no penalties. Half-time was 12–13, so the lead was built after the break. The All Blacks site, reviewing the series, said the attack can trouble the Springboks. This is the match that showed it. It was the last win of the South Africa series. The next win was Eden Park, against Australia, on 10 October.",
+      "text": "The only win of the series was 33\u201316 at Emirates Airline Park on 22 August. New Zealand scored five tries to one: Will Jordan two, Josh Moorby, Fabian Holland and Luke Jacobson. Ruben Love kicked four conversions and no penalties. Half-time was 12\u201313, so the lead was built after the break. The All Blacks site, reviewing the series, said the attack can trouble the Springboks. This is the match that showed it. It was the last win of the South Africa series. The next win was Eden Park, against Australia, on 10 October.",
       "sources": [
         {
           "name": "All Blacks",
@@ -3440,7 +3917,7 @@
       "kind": "missed",
       "unit": "Whole team",
       "title": "Points took too long, and South Africa punished the mistakes",
-      "text": "The All Blacks site said the attack can trouble the Springboks, but New Zealand too often needed long passages of possession to score. In Baltimore, Will Jordan's try finished a patient 32-phase attack. The same report said South Africa were more ruthless after penalties and turnovers. Cape Town was 14–24 at half-time and finished 26–33. Soweto was 12–12 at half-time and finished 24–29, with a penalty try to South Africa. Baltimore finished 28–43. The series was lost 1–3 after the Ellis Park win.",
+      "text": "The All Blacks site said the attack can trouble the Springboks, but New Zealand too often needed long passages of possession to score. In Baltimore, Will Jordan's try finished a patient 32-phase attack. The same report said South Africa were more ruthless after penalties and turnovers. Cape Town was 14\u201324 at half-time and finished 26\u201333. Soweto was 12\u201312 at half-time and finished 24\u201329, with a penalty try to South Africa. Baltimore finished 28\u201343. The series was lost 1\u20133 after the Ellis Park win.",
       "sources": [
         {
           "name": "All Blacks",
@@ -3600,7 +4077,7 @@
       "kind": "worked",
       "unit": "Whole team",
       "title": "The July block was three wins. It is not a six-from-six season.",
-      "text": "France 34–32, Italy 47–17, Ireland 40–21, then the Ellis Park win, then three losses. The four tour matches were also wins, and they are not Tests. Their try scorers are not in this file. The mockup that said six from six, and that the Ellis Park Test was still to come, is out of date. Do not brief the team on that record.",
+      "text": "France 34\u201332, Italy 47\u201317, Ireland 40\u201321, then the Ellis Park win, then three losses. The four tour matches were also wins, and they are not Tests. Their try scorers are not in this file. The mockup that said six from six, and that the Ellis Park Test was still to come, is out of date. Do not brief the team on that record.",
       "sources": [
         {
           "name": "Rugby Database",
@@ -3636,10 +4113,46 @@
           "url": "https://www.allblacks.com/news/all-blacks/match-report-all-blacks-v-scotland-nations-championship-2026"
         }
       ]
+    },
+    {
+      "id": "november-results",
+      "kind": "review",
+      "unit": "Whole team",
+      "title": "November results, checked 3 Dec 2026",
+      "text": "Wales won 35\u201328 on 14 November. England won 37\u201312 on 21 November. New Zealand won 26\u20138 on 28 November. Half-times were 21\u201321, England 19\u20135, and New Zealand 10\u20133. No win probability is attached to these three. Rugby Database was not retrieved. The Wales 23 is not in this file.",
+      "sources": [
+        {
+          "name": "All Blacks",
+          "url": "https://www.allblacks.com/news/all-blacks/match-report-all-blacks-v-wales-nations-championship-2026"
+        },
+        {
+          "name": "BBC Sport",
+          "url": "https://www.bbc.com/sport/rugby-union/articles/c820q64ezyn7o"
+        },
+        {
+          "name": "BBC Sport",
+          "url": "https://www.bbc.com/sport/rugby-union/articles/cwm2jxd8k15mo"
+        },
+        {
+          "name": "BBC match page",
+          "url": "https://www.bbc.com/sport/rugby-union/match/EVP5087132"
+        },
+        {
+          "name": "BBC Sport",
+          "url": "https://www.bbc.com/sport/rugby-union/articles/cw8dv76yvgn5o"
+        },
+        {
+          "name": "England Rugby",
+          "url": "https://www.englandrugby.com/follow/news-and-media/england-beaten-new-zealand-final-game-2026-nations-championship"
+        },
+        {
+          "name": "Nations Championship match centre",
+          "url": "https://nationschampionshiprugby.com/api/match-centre/match/291617"
+        }
+      ]
     }
   ],
   "notVerified": [
-    "A captain for Wales and England. Codie Taylor captained Scotland on 7 November 2026. Nothing checked on 8 November names a captain after that.",
     "Scotland crowd and player of the match. Scottish Rugby prints 67,148 as player of the match and Quinn Tupaea as attendance. Those labels do not match the values, so neither is used.",
     "Sydney's captain. Rugby Database game 30266 lists the match-day 23 and does not name a captain. A captain for the November Tests is also not named in the sources checked on 19 October 2026.",
     "Return dates, as a calendar day, for Leroy Carter, Asafo Aumua, Anton Segner, Ethan Blackadder, Richie Mo'unga, Fehi Fineanganofo, Luke Jacobson, Ruben Love, Patrick Tuipulotu, Billy Proctor, Caleb Clarke and Ollie Norris. The words above are the published estimates. They are not a date a coach can write on a board as fact.",
@@ -3654,12 +4167,16 @@
     "Rennie's line that Beauden Barrett played a fair bit of fullback in South Africa. The Test sheets have Damian McKenzie starting at fullback until Eden Park, where Barrett started at 15. Tour games at 15 were not collected game by game.",
     "ESPN's count of 14 scrum penalties, a lineout at 86 percent, eight lost throws, 24 high-ball turnovers for Will Jordan, and three tries from wingers being pushed off in midfield. Reported by ESPN about the South Africa series. Not re-counted here.",
     "1News tackle counts from Eden Park: Jordie Barrett 16, Australia 200, New Zealand 144. Not re-counted here.",
-    "Will Jordan's career try total of 56, as stated by 1News. The sheets on this page give him 11 Test tries in 2026.",
     "How many years the Bledisloe Cup has been held. Held since 2003 on allblacks.com. BBC says a 23rd year. Sky and ESPN say a 24th. No count is shown.",
     "ESPN's New Zealand team-page scorer module. It was not used on 28 September because it did not match the sheets. It was not re-opened as a scoring source on 12 October. The match page score was used.",
     "Sydney half-time. Rugby Database game 30266 does not list one. A Rugby Australia report says 36-7 at the break. Sky Sports lists try minutes that do not add to 36 in the first half. No half-time is shown.",
     "The spelling Du'plessis on the All Blacks injury update. RNZ writes Du'Plessis Kirifi. The card uses the RNZ spelling.",
     "BBC's reserve surname Loane. The card uses Rieko Ioane.",
-    "Strengths, target areas, and pre-match cue lines from the earlier mockup. Those were modelled, not sourced. They have been removed."
+    "Strengths, target areas, and pre-match cue lines from the earlier mockup. Those were modelled, not sourced. They have been removed.",
+    "A Wales match-day 23. The score sheet is on the season file. The 23 was not in the reports used on 3 Dec 2026, so this dossier has no Wales column.",
+    "The injury named for Will Jordan, Codie Taylor, Tupou Vaa'i and Anton Lienert-Brown. The 28 November team page says injury and stops there.",
+    "Leroy Carter's return date. He is not in the two England 23s checked on 3 Dec 2026. No calendar day was published.",
+    "Will Jordan's 2026 Test totals on these sheets: 11 tries and 55 points. A career total is still not re-counted. 1News said 56 after Eden Park. That figure is not used.",
+    "No All Blacks Test after 28 November 2026 was found on 3 Dec 2026."
   ]
 }
