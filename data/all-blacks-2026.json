@@ -3,10 +3,10 @@
     "team": "New Zealand",
     "nickname": "All Blacks",
     "season": 2026,
-    "asOf": "2026-10-19",
-    "asOfLabel": "19 Oct 2026",
+    "asOf": "2026-12-03",
+    "asOfLabel": "3 Dec 2026",
     "scoreConvention": "Every score on this page is New Zealand first, then the opponent. Rugby Database lists the home side first. Away wins are flipped so New Zealand stays first.",
-    "competitionNote": "July Tests and the November fixtures are the Nations Championship. The South Africa Tests and the four tour matches are listed by Rugby Database under All Blacks in South Africa & United States - 2026. Eden Park and Sydney are on the Rugby Database list as Bledisloe Cup - 2026.",
+    "competitionNote": "July Tests and the November matches are the Nations Championship. The South Africa Tests and the four tour matches are listed by Rugby Database under All Blacks in South Africa & United States - 2026. Eden Park and Sydney are Bledisloe Cup - 2026. Scotland, Wales and both England Tests were checked on 3 Dec 2026 from match reports. www.rugbydatabase.com.au did not resolve, and www.rugbydatabase.co.nz returned a Cloudflare check, so those four Tests are not taken from Rugby Database.",
     "headCoach": {
       "name": "Dave Rennie",
       "detail": "Appointed All Blacks head coach on 4 March 2026, through to the 2027 Rugby World Cup. Scott Robertson had departed in January 2026.",
@@ -22,7 +22,7 @@
       ]
     },
     "captain": {
-      "summary": "Ardie Savea captained the Tests he started, through Soweto. He dislocated a shoulder in that match. Codie Taylor captained Baltimore, was named captain of the 34-man Bledisloe squad on 29 September 2026, and captained Eden Park on 10 October. A captain for the November Tests had not been named in the sources checked on 12 Oct 2026.",
+      "summary": "Ardie Savea captained the Tests he started, through Soweto. Codie Taylor captained Baltimore, Eden Park and Scotland. The All Blacks reaction piece after 21 November calls Codie Taylor captain at Twickenham. Jordie Barrett captained the 28 November play-off, his first Test as captain, on the All Blacks team page and the Nations Championship lineup. The Sydney game page does not name a captain.",
       "sources": [
         {
           "name": "All Blacks \u2014 Italy team",
@@ -39,19 +39,39 @@
         {
           "name": "RNZ \u2014 Bledisloe squad",
           "url": "https://www.rnz.co.nz/news/sport/1649070/all-blacks-named-for-bledisloe-codie-taylor-captain-scott-barrett-and-shannon-frizell-back"
+        },
+        {
+          "name": "All Blacks \u2014 Scotland",
+          "url": "https://www.allblacks.com/news/all-blacks/match-report-all-blacks-v-scotland-nations-championship-2026"
+        },
+        {
+          "name": "Scottish Rugby",
+          "url": "https://scottishrugby.org/matches/internationals/2026-27/nations-championship/scotland-v-new-zealand-3/"
+        },
+        {
+          "name": "All Blacks \u2014 England, 21 Nov",
+          "url": "https://www.allblacks.com/news/all-blacks/dave-rennie-takes-responsibility-after-record-all-blacks-defeat-to-england"
+        },
+        {
+          "name": "All Blacks team",
+          "url": "https://www.allblacks.com/news/all-blacks/all-blacks-name-team-for-nations-championship-third-place-playoff"
+        },
+        {
+          "name": "Nations Championship match centre",
+          "url": "https://nationschampionshiprugby.com/api/match-centre/match/291617"
         }
       ]
     },
     "primarySource": {
       "name": "Rugby Database",
       "url": "https://www.rugbydatabase.com.au/team/games-list.php?teamId=3",
-      "note": "Primary source for 2026 results, venues and crowds. The New Zealand games list and the All Test Match list were read on 19 Oct 2026 (Sydney). The newest All Blacks game is Sydney, Australia 21-43 All Blacks, Accor Stadium, game 30266, crowd 73,399, kick-off 3:45pm."
+      "note": "Primary source for results through Sydney: Rugby Database, last retrieved 19 Oct 2026 Sydney time. On 3 Dec 2026 www.rugbydatabase.com.au did not resolve (DNS) and www.rugbydatabase.co.nz returned HTTP 403 with a Cloudflare check. Scotland, Wales and both England Tests are not taken from that list."
     },
     "crossCheckSource": {
       "name": "ESPN",
       "teamUrl": "https://www.espn.com.au/rugby/team/_/id/8/new-zealand",
       "resultsUrl": "https://www.espn.com.au/rugby/results/_/team/8/",
-      "note": "The ESPN Australia results list was fetched on 19 Oct 2026 (Sydney) and shows Australia 21-43 New Zealand at Accor Stadium on Sat, Oct 17. Sky Sports shows the same final score."
+      "note": "Checked 3 Dec 2026. The ESPN Australia results HTML returned a bot check and was not read. Wales, England on 21 November and England on 28 November were cross-checked on All Blacks, BBC Sport, and, for the play-off, England Rugby and the Nations Championship match centre."
     }
   },
   "tests": [
@@ -1288,82 +1308,544 @@
       "id": "2026-11-07-scotland",
       "date": "2026-11-07",
       "dateLabel": "07 Nov",
-      "dateNote": "Not on the Rugby Database games list or the ESPN New Zealand results list checked on 28 Sep 2026, on 7 Oct 2026, and again on 12 Oct 2026. Local kick-off listed by allblacks.com as 2.10pm GMT, which is Saturday 7 November in Edinburgh and 3.10am Sunday 8 November in New Zealand. The All Blacks page heads this fixture as Sunday 8 November.",
+      "dateNote": "Crowd and player of the match are not shown. Scottish Rugby's match report prints 67,148 under Player of the Match and Quinn Tupaea under Attendance, so those labels do not match the values. www.rugbydatabase.com.au did not resolve on 8 Nov 2026, so this result is not in the committed Test history file.",
       "opponent": "Scotland",
-      "venue": "Murrayfield, Edinburgh",
+      "venue": "Scottish Gas Murrayfield, Edinburgh",
       "competition": "Nations Championship",
-      "status": "upcoming",
-      "nzScore": null,
-      "oppScore": null,
-      "halfTimeNz": null,
-      "halfTimeOpp": null,
-      "nzTries": [],
-      "oppTries": [],
-      "nzKickers": [],
-      "oppKickers": [],
+      "status": "played",
+      "nzScore": 43,
+      "oppScore": 21,
+      "halfTimeNz": 24,
+      "halfTimeOpp": 21,
+      "nzTries": [
+        {
+          "player": "Wallace Sititi",
+          "count": 1
+        },
+        {
+          "player": "Ethan de Groot",
+          "count": 1
+        },
+        {
+          "player": "Codie Taylor",
+          "count": 1
+        },
+        {
+          "player": "Beauden Barrett",
+          "count": 2
+        },
+        {
+          "player": "Josh Moorby",
+          "count": 1
+        },
+        {
+          "player": "Asafo Aumua",
+          "count": 1
+        }
+      ],
+      "oppTries": [
+        {
+          "player": "Ewan Ashman",
+          "count": 3
+        }
+      ],
+      "nzKickers": [
+        {
+          "player": "Damian McKenzie",
+          "conversions": 4,
+          "penalties": 0
+        }
+      ],
+      "oppKickers": [
+        {
+          "player": "Finn Russell",
+          "conversions": 3,
+          "penalties": 0
+        }
+      ],
       "sources": [
         {
           "name": "All Blacks",
-          "url": "https://www.allblacks.com/news/all-blacks/the-nations-championship-explained"
+          "url": "https://www.allblacks.com/news/all-blacks/match-report-all-blacks-v-scotland-nations-championship-2026"
+        },
+        {
+          "name": "Scottish Rugby",
+          "url": "https://scottishrugby.org/matches/internationals/2026-27/nations-championship/scotland-v-new-zealand-3/"
+        },
+        {
+          "name": "Scottish Rugby report",
+          "url": "https://scottishrugby.org/news-and-features/match-reportscotland-21-43-new-zealand/"
+        },
+        {
+          "name": "BBC Sport",
+          "url": "https://www.bbc.com/sport/rugby-union/articles/c9e8l5vlgxl5o"
+        },
+        {
+          "name": "ESPN",
+          "url": "https://www.espn.com.au/rugby/results/_/team/8/"
         }
       ],
       "kind": "test",
       "crowd": null,
-      "crowdLabel": null
+      "crowdLabel": null,
+      "kickOffLabel": "2.10pm local, Saturday 7 November 2026. That is 1.10am Sunday 8 November 2026 in Sydney (AEDT, UTC+11).",
+      "modelEstimate": {
+        "label": "Model estimate, not a guarantee",
+        "writtenAt": "2026-10-18T21:32:40+00:00",
+        "source": "data/forecast.json",
+        "nzWinProbability": 0.6890683465722494,
+        "opponentWinProbability": 0.27521736771346494,
+        "drawProbability": 0.03571428571428571,
+        "expectedMarginNzMinusOpponent": 9.855987432184094,
+        "note": "Stored from data/forecast.json before this match was marked played. The page formats the win chance and the margin. It does not type a new percentage after the result."
+      },
+      "coachingReview": {
+        "checked": "8 Nov 2026",
+        "label": "Sourced reading of the match reports. Not a model, and not a film review. No footage was watched for this card.",
+        "coverage": "One Test, from articles and the live blog fetched on 8 Nov 2026. A full penalty count, a kick map, and metres gained are not in those pages. Where a report disagrees with another, both are shown.",
+        "items": [
+          {
+            "title": "Scotland scored from a driven line-out",
+            "status": "Observed in this match",
+            "confidence": "Named in more than one report",
+            "evidence": "Ewan Ashman's first try, about 8 minutes, is a rolling maul in the Scottish Rugby report and 'patience at the maul' on the live blog, after Kyle Rowe's 50:22. BBC calls it a driven line-out. Ashman's second, about 26 minutes, is not a maul: BBC says he blasted through Wallace Sititi off a penalty advantage. Ashman's third, about 37 minutes, is a line-out maul in the BBC report. The Scottish Rugby report does not use the word maul for that third try.",
+            "reading": "One Scotland try is a rolling or driven maul on every report that describes it. A second maul try is BBC only. This is one match, not a season trend.",
+            "response": "Stop the first drive while staying on feet. Collapsing a maul is not the action.",
+            "practice": "Coaching suggestion, tied to the scored maul: two defenders, the first on the ball carrier and the second on the drive, both bound and on their feet. World Rugby's law list includes Law 16, Maul. The page did not load the law text, so no subsection is quoted.",
+            "measure": "Proposed count, not a figure from this match: opposition line-out drives that move more than a few metres or score. Murrayfield has no such count in this file.",
+            "sources": [
+              {
+                "name": "Scottish Rugby report",
+                "url": "https://scottishrugby.org/news-and-features/match-reportscotland-21-43-new-zealand/"
+              },
+              {
+                "name": "Scottish Rugby live blog",
+                "url": "https://scottishrugby.org/matches/internationals/2026-27/nations-championship/scotland-v-new-zealand-3/"
+              },
+              {
+                "name": "BBC Sport",
+                "url": "https://www.bbc.com/sport/rugby-union/articles/c9e8l5vlgxl5o"
+              },
+              {
+                "name": "World Rugby laws list",
+                "url": "https://passport.world.rugby/laws-of-the-game/laws-by-number/"
+              }
+            ]
+          },
+          {
+            "title": "New Zealand also scored from the line-out",
+            "status": "Observed in this match",
+            "confidence": "Named in more than one report",
+            "evidence": "Codie Taylor, about 19 or 20 minutes: BBC says a Scotland penalty was kicked and the All Blacks scored from the line-out maul. The All Blacks report says a line-out drive at 19 minutes. The live blog says the penalty count against Scotland was mounting and Taylor dotted down. Wallace Sititi, about 3 or 4 minutes, is not a maul: the live blog says a kick to touch after a Scotland offside, then a corner score; BBC says dummy runners at a close-range line-out.",
+            "reading": "The Taylor score is a penalty kick to touch, then a drive or maul. The Sititi score is a planned line-out, not a rolling maul. Both are New Zealand attacks, not a failure to maul.",
+            "response": "Keep the penalty-to-touch call when the side is inside the opposition 22. Do not treat it as the same skill as stopping Scotland's maul.",
+            "practice": "Coaching suggestion: from a penalty inside the 22, the kicker and the line-out caller name touch or tap before the kick. That habit is not something these reports measured.",
+            "measure": "Proposed count, not a Murrayfield stat: penalties kicked to the corner that end in a retained drive or a score.",
+            "sources": [
+              {
+                "name": "BBC Sport",
+                "url": "https://www.bbc.com/sport/rugby-union/articles/c9e8l5vlgxl5o"
+              },
+              {
+                "name": "All Blacks",
+                "url": "https://www.allblacks.com/news/all-blacks/match-report-all-blacks-v-scotland-nations-championship-2026"
+              },
+              {
+                "name": "Scottish Rugby live blog",
+                "url": "https://scottishrugby.org/matches/internationals/2026-27/nations-championship/scotland-v-new-zealand-3/"
+              }
+            ]
+          },
+          {
+            "title": "Ethan de Groot's try is not a settled mechanism",
+            "status": "Sources disagree",
+            "confidence": "Do not coach off one version",
+            "evidence": "About 15 or 16 minutes, after Matt Fagerson was penalised. The live blog says a quickly taken tap and de Groot powered through. BBC says New Zealand went to touch and de Groot went over. The Scottish report says he barged over and does not say tap or line-out.",
+            "reading": "It is a try from a Scotland penalty. It is not established as a maul, a tap, or a kick to the corner.",
+            "response": "Leave it out of the maul plan and out of the kicking plan.",
+            "practice": "No drill is attached. A drill would pick a version the sources do not share.",
+            "measure": "None. A mechanism count would invent the method.",
+            "sources": [
+              {
+                "name": "Scottish Rugby live blog",
+                "url": "https://scottishrugby.org/matches/internationals/2026-27/nations-championship/scotland-v-new-zealand-3/"
+              },
+              {
+                "name": "BBC Sport",
+                "url": "https://www.bbc.com/sport/rugby-union/articles/c9e8l5vlgxl5o"
+              },
+              {
+                "name": "Scottish Rugby report",
+                "url": "https://scottishrugby.org/news-and-features/match-reportscotland-21-43-new-zealand/"
+              }
+            ]
+          },
+          {
+            "title": "Two New Zealand yellow cards, and no verified penalty total",
+            "status": "Observed cards. The count is incomplete",
+            "confidence": "Cards are named. The totals are not",
+            "evidence": "Peter Lakai was shown yellow for a run of offsides. BBC, the live blog and the Scottish report agree. Ashman's second try came while Lakai was off, on BBC's account. Wallace Sititi was shown yellow as Lakai returned. BBC says Sititi went off his feet. The Scottish report says a team accumulation of infringements. Ashman's third followed. BBC says those cards cost 14 points, which is the two converted tries, not a separate official table. Sione Tuipulotu, Scotland's captain, was shown yellow for repeated team infringements. Beauden Barrett's second try followed. Before Taylor's try the Scottish report says the penalty count was 5-0 against Scotland. Later the same report says New Zealand had surpassed Scotland's penalty count, with no number. The All Blacks report says, with Scotland as the subject, that they conceded 13 to eight. That 13-8 figure is not in the other reports.",
+            "reading": "The first-half cards are a discipline event in this match. A season trend is not established here. A final penalty count is not cross-checked, so 13-8 is not used as the match total.",
+            "response": "The named offences are offside in one phase, and either off feet or a team tally for Sititi. The next step is to record the offence, not to treat the side as ill-disciplined from the score.",
+            "practice": "Coaching suggestion: in opposed sessions, stop the rep when the whistle is offside or off feet, and restart only after the call is named. This does not use a Murrayfield penalty total.",
+            "measure": "Proposed count for the next Test: penalties and cards in each half, split by offside, off feet, scrum and other. Write it during the match. It is not a stat from Murrayfield.",
+            "sources": [
+              {
+                "name": "BBC Sport",
+                "url": "https://www.bbc.com/sport/rugby-union/articles/c9e8l5vlgxl5o"
+              },
+              {
+                "name": "Scottish Rugby live blog",
+                "url": "https://scottishrugby.org/matches/internationals/2026-27/nations-championship/scotland-v-new-zealand-3/"
+              },
+              {
+                "name": "Scottish Rugby report",
+                "url": "https://scottishrugby.org/news-and-features/match-reportscotland-21-43-new-zealand/"
+              },
+              {
+                "name": "All Blacks",
+                "url": "https://www.allblacks.com/news/all-blacks/match-report-all-blacks-v-scotland-nations-championship-2026"
+              }
+            ]
+          },
+          {
+            "title": "Kicking depth is not shown",
+            "status": "Not in the reports",
+            "confidence": "Do not treat a hypothesis as a finding",
+            "evidence": "No report gives a New Zealand kick count, a share of contestable kicks, or a depth. The kicks that are described are a penalty kick to touch before Sititi's try, Kyle Rowe's 50:22 for Scotland, and Josh Moorby's cover on a Scotland grubber at the end of the half. Damian McKenzie kicked 4 conversions from 7 tries. The live blog says he had missed the attempt before converting Beauden Barrett's second. That is a place-kick, not a territorial kick.",
+            "reading": "Aimless kicking, or kicking too deep, is not established. Saying it from the score would be a guess.",
+            "response": "No kicking-fault plan comes from this match.",
+            "practice": "Generic preparation only, not an observed fault: each kick has a named purpose, touch, contest or territory, and a named chaser. Do not brief it as something Murrayfield proved.",
+            "measure": "Proposed count, not a Murrayfield stat: kicks with a called purpose and a chaser who arrived. It was not recorded here.",
+            "sources": [
+              {
+                "name": "Scottish Rugby live blog",
+                "url": "https://scottishrugby.org/matches/internationals/2026-27/nations-championship/scotland-v-new-zealand-3/"
+              },
+              {
+                "name": "BBC Sport",
+                "url": "https://www.bbc.com/sport/rugby-union/articles/c9e8l5vlgxl5o"
+              },
+              {
+                "name": "All Blacks",
+                "url": "https://www.allblacks.com/news/all-blacks/match-report-all-blacks-v-scotland-nations-championship-2026"
+              }
+            ]
+          },
+          {
+            "title": "The second half was 19 points to nil",
+            "status": "Observed score split",
+            "confidence": "The split is in the scores. The cause is not",
+            "evidence": "Half-time was Scotland 21, New Zealand 24, on the live blog and the All Blacks scoring summary. Full-time was 21-43. Scotland did not score after the break. New Zealand added 19. BBC says 19-0 in the second half. Josh Moorby scored from scrum pressure, about 48 minutes: the report says the third scrum, and the live blog says they scrummed a penalty inside the five metres. Barrett's second, about 50 or 51 minutes, came after Tuipulotu's yellow. Asafo Aumua's try, about 67 minutes, is a set-piece score in the BBC report. It does not say maul.",
+            "reading": "The reports call the second half one-way. The scoreline agrees. That does not identify maul defence or kicking as the cause.",
+            "response": "For Cardiff, these are preparation priorities, not a verified Wales weakness. Nothing in these reports scouts Wales.",
+            "practice": "Order for the week: legal maul stop first, then the penalty-to-corner call, then a live penalty-and-card tally. Kicking purpose stays a generic habit, labelled as not shown in this match.",
+            "measure": "Proposed for Wales, not a result: drives stopped, penalties kicked to touch that are retained, and cards by offence. Collect them on the day.",
+            "sources": [
+              {
+                "name": "Scottish Rugby live blog",
+                "url": "https://scottishrugby.org/matches/internationals/2026-27/nations-championship/scotland-v-new-zealand-3/"
+              },
+              {
+                "name": "All Blacks",
+                "url": "https://www.allblacks.com/news/all-blacks/match-report-all-blacks-v-scotland-nations-championship-2026"
+              },
+              {
+                "name": "BBC Sport",
+                "url": "https://www.bbc.com/sport/rugby-union/articles/c9e8l5vlgxl5o"
+              },
+              {
+                "name": "Scottish Rugby report",
+                "url": "https://scottishrugby.org/news-and-features/match-reportscotland-21-43-new-zealand/"
+              }
+            ]
+          }
+        ],
+        "plan": [
+          "First: legal stop of the first drive. Scotland's opening try was a rolling maul. Do not collapse it.",
+          "Second: keep the penalty kick to touch that led to Taylor's drive. That is an attack, separate from the maul stop.",
+          "Third: log offside and off-feet whistles. Two yellow cards are described. A full penalty total is not.",
+          "Not in the plan as a fault: kicking too deep or without a chase. The reports do not show it."
+        ],
+        "planNote": "Written on 8 Nov 2026, before Cardiff. Wales, England on 21 November, and England on 28 November have since been played. These lines are not a scouted weakness of those sides."
+      }
     },
     {
       "id": "2026-11-14-wales",
       "date": "2026-11-14",
       "dateLabel": "14 Nov",
-      "dateNote": "Not on the Rugby Database games list or the ESPN New Zealand results list checked on 28 Sep 2026, on 7 Oct 2026, and again on 12 Oct 2026. Local kick-off listed by allblacks.com as 2.10pm GMT, which is Saturday 14 November in Cardiff and 3.10am Sunday 15 November in New Zealand. The All Blacks page heads this fixture as Sunday 15 November.",
+      "dateNote": "Crowd 55,152 is the BBC report only. Rugby Database was not retrieved on 3 Dec 2026. The All Blacks scoring summary prints Tomas Williams. The same report's narrative says Tomos Williams, and the BBC match page prints TG Williams. The sheet uses Tomos Williams. The All Blacks report says Wales made 332 tackles to 122. BBC says 346 tackles. Neither tackle total is stored. The 2.10pm GMT clock is the pre-match allblacks.com listing and was not re-read on a live blog.",
       "opponent": "Wales",
       "venue": "Principality Stadium, Cardiff",
       "competition": "Nations Championship",
-      "status": "upcoming",
-      "nzScore": null,
-      "oppScore": null,
-      "halfTimeNz": null,
-      "halfTimeOpp": null,
-      "nzTries": [],
-      "oppTries": [],
-      "nzKickers": [],
-      "oppKickers": [],
+      "status": "played",
+      "nzScore": 28,
+      "oppScore": 35,
+      "halfTimeNz": 21,
+      "halfTimeOpp": 21,
+      "nzTries": [
+        {
+          "player": "Cortez Ratima",
+          "count": 1
+        },
+        {
+          "player": "Wallace Sititi",
+          "count": 1
+        },
+        {
+          "player": "Fehi Fineanganofo",
+          "count": 1
+        },
+        {
+          "player": "Peter Lakai",
+          "count": 1
+        }
+      ],
+      "oppTries": [
+        {
+          "player": "Tomos Williams",
+          "count": 1
+        },
+        {
+          "player": "Dewi Lake",
+          "count": 1
+        },
+        {
+          "player": "Archie Griffin",
+          "count": 1
+        },
+        {
+          "player": "Eddie James",
+          "count": 1
+        },
+        {
+          "player": "Louis Rees-Zammit",
+          "count": 1
+        }
+      ],
+      "nzKickers": [
+        {
+          "player": "Richie Mo'unga",
+          "conversions": 4,
+          "penalties": 0
+        }
+      ],
+      "oppKickers": [
+        {
+          "player": "Sam Costelow",
+          "conversions": 5,
+          "penalties": 0
+        }
+      ],
       "sources": [
         {
           "name": "All Blacks",
-          "url": "https://www.allblacks.com/news/all-blacks/the-nations-championship-explained"
+          "url": "https://www.allblacks.com/news/all-blacks/match-report-all-blacks-v-wales-nations-championship-2026"
+        },
+        {
+          "name": "BBC Sport",
+          "url": "https://www.bbc.com/sport/rugby-union/articles/c820q64ezyn7o"
+        },
+        {
+          "name": "BBC match page",
+          "url": "https://www.bbc.com/sport/rugby-union/match/EVP5087126"
         }
       ],
       "kind": "test",
-      "crowd": null,
-      "crowdLabel": null
+      "crowd": 55152,
+      "crowdLabel": "55,152",
+      "kickOffLabel": "Saturday 14 November 2026, local. Pre-match listing 2.10pm GMT.",
+      "crossCheck": {
+        "name": "BBC Sport",
+        "matchUrl": "https://www.bbc.com/sport/rugby-union/match/EVP5087126",
+        "listed": true,
+        "scoreAgrees": true,
+        "score": "Wales 35-28 New Zealand",
+        "dateLabel": "Sat, Nov 14",
+        "venue": "Principality Stadium",
+        "note": "All Blacks scoring summary and the BBC match page both finish Wales 35, New Zealand 28, half-time 21-21. Rugby Database was not retrieved."
+      }
     },
     {
       "id": "2026-11-21-england",
       "date": "2026-11-21",
       "dateLabel": "21 Nov",
-      "dateNote": "Not on the Rugby Database games list or the ESPN New Zealand results list checked on 28 Sep 2026, on 7 Oct 2026, and again on 12 Oct 2026. Local kick-off listed by allblacks.com as 2.10pm GMT, which is Saturday 21 November at Twickenham and 3.10am Sunday 22 November in New Zealand. The All Blacks page heads this fixture as Sunday 22 November.",
+      "dateNote": "Crowd 81,953 is the BBC report only. Rugby Database was not retrieved on 3 Dec 2026. BBC's scoreline prints F Smith and M Smith. The same report names Fin Smith and Marcus Smith in the side, and the kicks are stored under those names. The All Blacks reaction piece calls Codie Taylor captain. Venue: BBC and the All Blacks say Allianz Stadium and Twickenham for the same ground.",
       "opponent": "England",
-      "venue": "Twickenham Stadium, London",
+      "venue": "Allianz Stadium, Twickenham",
       "competition": "Nations Championship",
-      "status": "upcoming",
-      "nzScore": null,
-      "oppScore": null,
-      "halfTimeNz": null,
-      "halfTimeOpp": null,
-      "nzTries": [],
-      "oppTries": [],
-      "nzKickers": [],
-      "oppKickers": [],
+      "status": "played",
+      "nzScore": 12,
+      "oppScore": 37,
+      "halfTimeNz": 5,
+      "halfTimeOpp": 19,
+      "nzTries": [
+        {
+          "player": "Ethan de Groot",
+          "count": 1
+        },
+        {
+          "player": "Beauden Barrett",
+          "count": 1
+        }
+      ],
+      "oppTries": [
+        {
+          "player": "Henry Slade",
+          "count": 1
+        },
+        {
+          "player": "Jack van Poortvliet",
+          "count": 1
+        },
+        {
+          "player": "Ben Earl",
+          "count": 1
+        },
+        {
+          "player": "Ollie Chessum",
+          "count": 1
+        },
+        {
+          "player": "Seb Atkinson",
+          "count": 1
+        }
+      ],
+      "nzKickers": [
+        {
+          "player": "Damian McKenzie",
+          "conversions": 1,
+          "penalties": 0
+        }
+      ],
+      "oppKickers": [
+        {
+          "player": "Fin Smith",
+          "conversions": 2,
+          "penalties": 0
+        },
+        {
+          "player": "Marcus Smith",
+          "conversions": 1,
+          "penalties": 2
+        }
+      ],
       "sources": [
         {
+          "name": "BBC Sport",
+          "url": "https://www.bbc.com/sport/rugby-union/articles/cwm2jxd8k15mo"
+        },
+        {
+          "name": "BBC match page",
+          "url": "https://www.bbc.com/sport/rugby-union/match/EVP5087132"
+        },
+        {
+          "name": "Sky Sports",
+          "url": "https://www.skysports.com/rugby-union/england-vs-new-zealand/111694"
+        },
+        {
           "name": "All Blacks",
-          "url": "https://www.allblacks.com/news/all-blacks/the-nations-championship-explained"
+          "url": "https://www.allblacks.com/news/all-blacks/dave-rennie-takes-responsibility-after-record-all-blacks-defeat-to-england"
+        },
+        {
+          "name": "AP",
+          "url": "https://apnews.com/article/england-new-zealand-all-blacks-nations-rugby-1845b94ec36184356c6f773fbbafe8b6"
         }
       ],
       "kind": "test",
-      "crowd": null,
-      "crowdLabel": null
+      "crowd": 81953,
+      "crowdLabel": "81,953",
+      "kickOffLabel": "2.10pm local, Saturday 21 November 2026.",
+      "crossCheck": {
+        "name": "BBC Sport",
+        "matchUrl": "https://www.bbc.com/sport/rugby-union/match/EVP5087132",
+        "listed": true,
+        "scoreAgrees": true,
+        "score": "England 37-12 New Zealand",
+        "dateLabel": "Sat, Nov 21",
+        "venue": "Allianz Stadium",
+        "note": "BBC, Sky Sports, AP and the All Blacks all finish England 37, New Zealand 12. Half-time on the BBC scoreline is England 19, New Zealand 5."
+      }
+    },
+    {
+      "id": "2026-11-28-england-playoff",
+      "date": "2026-11-28",
+      "dateLabel": "28 Nov",
+      "dateNote": "Third-place play-off. Crowd 60,040 is the BBC report only. Rugby Database was not retrieved on 3 Dec 2026. The Nations Championship timeline records a Marcus Smith conversion at 75 minutes with success false, and the score stays 8-26. BBC says he slipped taking the kick. No England conversion is stored. Scott Barrett's yellow card is on that timeline at 72 minutes and in the England Rugby report. A penalty count is not stored: BBC says 12 and 14, and that pair was not in the other reports used here.",
+      "opponent": "England",
+      "venue": "Allianz Stadium, Twickenham",
+      "competition": "Nations Championship",
+      "status": "played",
+      "nzScore": 26,
+      "oppScore": 8,
+      "halfTimeNz": 10,
+      "halfTimeOpp": 3,
+      "nzTries": [
+        {
+          "player": "Wallace Sititi",
+          "count": 1
+        },
+        {
+          "player": "Cam Roigard",
+          "count": 1
+        }
+      ],
+      "oppTries": [
+        {
+          "player": "Jamie George",
+          "count": 1
+        }
+      ],
+      "nzKickers": [
+        {
+          "player": "Richie Mo'unga",
+          "conversions": 2,
+          "penalties": 4
+        }
+      ],
+      "oppKickers": [
+        {
+          "player": "Henry Slade",
+          "conversions": 0,
+          "penalties": 1
+        }
+      ],
+      "sources": [
+        {
+          "name": "BBC Sport",
+          "url": "https://www.bbc.com/sport/rugby-union/articles/cw8dv76yvgn5o"
+        },
+        {
+          "name": "England Rugby",
+          "url": "https://www.englandrugby.com/follow/news-and-media/england-beaten-new-zealand-final-game-2026-nations-championship"
+        },
+        {
+          "name": "Nations Championship match centre",
+          "url": "https://nationschampionshiprugby.com/api/match-centre/match/291617"
+        },
+        {
+          "name": "All Blacks",
+          "url": "https://www.allblacks.com/news/all-blacks/barrett-and-rennie-reflect-on-all-blacks-win-over-england"
+        },
+        {
+          "name": "All Blacks team",
+          "url": "https://www.allblacks.com/news/all-blacks/all-blacks-name-team-for-nations-championship-third-place-playoff"
+        }
+      ],
+      "kind": "test",
+      "crowd": 60040,
+      "crowdLabel": "60,040",
+      "kickOffLabel": "4.40pm local, Saturday 28 November 2026. That is 5.40am Sunday 29 November in New Zealand.",
+      "crossCheck": {
+        "name": "England Rugby",
+        "matchUrl": "https://www.englandrugby.com/follow/news-and-media/england-beaten-new-zealand-final-game-2026-nations-championship",
+        "listed": true,
+        "scoreAgrees": true,
+        "score": "England 8-26 New Zealand",
+        "dateLabel": "Sat, Nov 28",
+        "venue": "Allianz Stadium",
+        "note": "BBC, England Rugby and the Nations Championship match centre all finish England 8, New Zealand 26. Half-time is England 3, New Zealand 10 on BBC and the match centre."
+      }
     }
   ],
   "cards": {
@@ -1408,7 +1890,7 @@
         "Half-time is not on the Rugby Database game page. A Rugby Australia report says 36\u20137 at the break. Sky Sports lists try minutes that do not add to 36 before half-time, so no half-time is shown.",
         "The cup was retained at Eden Park. allblacks.com says New Zealand have held it since 2003. BBC says a 23rd straight year. Sky and an ESPN story say a 24th year. This page does not pick a year count. Rugby Australia's Sydney report calls the result a clean sweep.",
         "The Sydney match-day 23 is the Rugby Database game page. It does not name a captain.",
-        "On 11 October the All Blacks said Leroy Carter, Asafo Aumua, Anton Segner and Ethan Blackadder would not travel to Sydney. That note is still the injury source. The Sydney game page does not say whether they have returned."
+        "On 11 October the All Blacks said Leroy Carter, Asafo Aumua, Anton Segner and Ethan Blackadder would not travel to Sydney. That note is the 11 October list, not the November availability. Aumua, Segner and Blackadder were named in the 28 November match-day 23. Carter was not in the two England 23s checked on 3 Dec 2026, and no return date was published."
       ],
       "sources": [
         {
@@ -1456,11 +1938,85 @@
           "url": "https://www.rugby.com.au/news/all-blacks-complete-bledisloe-cup-sweep-with-sydney-victory-over-wallabies-20261017"
         }
       ]
+    },
+    "wales": {
+      "title": "Wales",
+      "meta": "Nations Championship \u00b7 Cardiff played",
+      "facts": [
+        "Saturday 14 November, Principality Stadium: Wales 35, New Zealand 28. Half-time 21\u201321. BBC crowd 55,152. Rugby Database was not retrieved.",
+        "New Zealand: Cortez Ratima, Wallace Sititi, Fehi Fineanganofo, Peter Lakai. Richie Mo'unga kicked four conversions and no penalties.",
+        "Wales: Tomos Williams, Dewi Lake, Archie Griffin, Eddie James, Louis Rees-Zammit. Sam Costelow kicked five conversions and no penalties. The All Blacks scoring summary prints Tomas Williams. The narrative of that report says Tomos Williams."
+      ],
+      "sources": [
+        {
+          "name": "All Blacks",
+          "url": "https://www.allblacks.com/news/all-blacks/match-report-all-blacks-v-wales-nations-championship-2026"
+        },
+        {
+          "name": "BBC Sport",
+          "url": "https://www.bbc.com/sport/rugby-union/articles/c820q64ezyn7o"
+        },
+        {
+          "name": "BBC match page",
+          "url": "https://www.bbc.com/sport/rugby-union/match/EVP5087126"
+        }
+      ]
+    },
+    "england": {
+      "title": "England",
+      "meta": "Two Tests at Allianz Stadium \u00b7 England won the first, New Zealand the second",
+      "facts": [
+        "Saturday 21 November: England 37, New Zealand 12. Half-time England 19, New Zealand 5. BBC crowd 81,953. The All Blacks reaction piece calls Codie Taylor captain.",
+        "Saturday 28 November, third-place play-off: England 8, New Zealand 26. Half-time England 3, New Zealand 10. BBC crowd 60,040. Jordie Barrett captained. Kick-off 4.40pm local.",
+        "No later All Blacks Test was found in the sources checked on 3 Dec 2026. The Nations Championship final was not a New Zealand match and is not on this page."
+      ],
+      "sources": [
+        {
+          "name": "BBC Sport",
+          "url": "https://www.bbc.com/sport/rugby-union/articles/cwm2jxd8k15mo"
+        },
+        {
+          "name": "BBC match page",
+          "url": "https://www.bbc.com/sport/rugby-union/match/EVP5087132"
+        },
+        {
+          "name": "Sky Sports",
+          "url": "https://www.skysports.com/rugby-union/england-vs-new-zealand/111694"
+        },
+        {
+          "name": "All Blacks",
+          "url": "https://www.allblacks.com/news/all-blacks/dave-rennie-takes-responsibility-after-record-all-blacks-defeat-to-england"
+        },
+        {
+          "name": "AP",
+          "url": "https://apnews.com/article/england-new-zealand-all-blacks-nations-rugby-1845b94ec36184356c6f773fbbafe8b6"
+        },
+        {
+          "name": "BBC Sport",
+          "url": "https://www.bbc.com/sport/rugby-union/articles/cw8dv76yvgn5o"
+        },
+        {
+          "name": "England Rugby",
+          "url": "https://www.englandrugby.com/follow/news-and-media/england-beaten-new-zealand-final-game-2026-nations-championship"
+        },
+        {
+          "name": "Nations Championship match centre",
+          "url": "https://nationschampionshiprugby.com/api/match-centre/match/291617"
+        },
+        {
+          "name": "All Blacks",
+          "url": "https://www.allblacks.com/news/all-blacks/barrett-and-rennie-reflect-on-all-blacks-win-over-england"
+        },
+        {
+          "name": "All Blacks team",
+          "url": "https://www.allblacks.com/news/all-blacks/all-blacks-name-team-for-nations-championship-third-place-playoff"
+        }
+      ]
     }
   },
   "gamePlan": {
     "heading": "All Blacks game plan (public reporting)",
-    "label": "Compiled from public reporting. The South Africa notes were collected on 28 Sep 2026. The Eden Park notes were added on 12 Oct 2026. This is not AI analysis, and it is not an internal All Blacks document.",
+    "label": "Compiled from public reporting. The South Africa notes were collected on 28 Sep 2026. The Eden Park notes were added on 12 Oct 2026. The Scotland note was added on 8 Nov 2026. The Cardiff and Twickenham notes were added on 3 Dec 2026 from the match reports. This is not AI analysis, and it is not an internal All Blacks document.",
     "bullets": [
       {
         "topic": "Eden Park, 10 October",
@@ -1589,12 +2145,103 @@
             "url": "https://www.rugbypass.com/news/stephen-donald-unpacks-what-dave-rennies-comments-reveal-about-his-game-plan/"
           }
         ]
+      },
+      {
+        "topic": "Preparation after Scotland, 7 November",
+        "text": "Checked 8 Nov 2026, before Cardiff, and left as that week's note. Scotland's first try was a rolling maul. Codie Taylor's try was a New Zealand line-out drive after a penalty. Peter Lakai and Wallace Sititi were shown yellow. A final penalty count was not cross-checked, and no report showed aimless or overly deep New Zealand kicking. These were preparation priorities, not a scouted Wales weakness. Cardiff, Twickenham on 21 November, and Twickenham on 28 November have since been played.",
+        "sources": [
+          {
+            "name": "Scottish Rugby report",
+            "url": "https://scottishrugby.org/news-and-features/match-reportscotland-21-43-new-zealand/"
+          },
+          {
+            "name": "BBC Sport",
+            "url": "https://www.bbc.com/sport/rugby-union/articles/c9e8l5vlgxl5o"
+          },
+          {
+            "name": "All Blacks",
+            "url": "https://www.allblacks.com/news/all-blacks/match-report-all-blacks-v-scotland-nations-championship-2026"
+          },
+          {
+            "name": "Scottish Rugby live blog",
+            "url": "https://scottishrugby.org/matches/internationals/2026-27/nations-championship/scotland-v-new-zealand-3/"
+          }
+        ]
+      },
+      {
+        "topic": "Cardiff, 14 November",
+        "text": "Wales won 35\u201328. Half-time was 21\u201321. New Zealand tries: Cortez Ratima, Wallace Sititi, Fehi Fineanganofo, Peter Lakai, all converted by Richie Mo'unga. Wales tries: Tomos Williams, Dewi Lake, Archie Griffin, Eddie James, Louis Rees-Zammit, all converted by Sam Costelow. The All Blacks report and the BBC match page agree on that sheet. Tackle totals do not: the All Blacks report says 332 to 122, and BBC says 346. No tackle total is used.",
+        "sources": [
+          {
+            "name": "All Blacks",
+            "url": "https://www.allblacks.com/news/all-blacks/match-report-all-blacks-v-wales-nations-championship-2026"
+          },
+          {
+            "name": "BBC Sport",
+            "url": "https://www.bbc.com/sport/rugby-union/articles/c820q64ezyn7o"
+          },
+          {
+            "name": "BBC match page",
+            "url": "https://www.bbc.com/sport/rugby-union/match/EVP5087126"
+          }
+        ]
+      },
+      {
+        "topic": "Twickenham, 21 November",
+        "text": "England won 37\u201312. Half-time was England 19, New Zealand 5. New Zealand tries: Ethan de Groot and Beauden Barrett. Damian McKenzie kicked the one conversion. England tries: Henry Slade, Jack van Poortvliet, Ben Earl, Ollie Chessum, Seb Atkinson. BBC's scoreline gives two conversions to F Smith, and one conversion and two penalties to M Smith. The All Blacks piece calls Codie Taylor captain and quotes Dave Rennie saying the side were miles off. His possession figure is a quote, not a stored stat.",
+        "sources": [
+          {
+            "name": "BBC Sport",
+            "url": "https://www.bbc.com/sport/rugby-union/articles/cwm2jxd8k15mo"
+          },
+          {
+            "name": "BBC match page",
+            "url": "https://www.bbc.com/sport/rugby-union/match/EVP5087132"
+          },
+          {
+            "name": "Sky Sports",
+            "url": "https://www.skysports.com/rugby-union/england-vs-new-zealand/111694"
+          },
+          {
+            "name": "All Blacks",
+            "url": "https://www.allblacks.com/news/all-blacks/dave-rennie-takes-responsibility-after-record-all-blacks-defeat-to-england"
+          },
+          {
+            "name": "AP",
+            "url": "https://apnews.com/article/england-new-zealand-all-blacks-nations-rugby-1845b94ec36184356c6f773fbbafe8b6"
+          }
+        ]
+      },
+      {
+        "topic": "Twickenham, 28 November",
+        "text": "New Zealand won 26\u20138 in the third-place play-off. Half-time was New Zealand 10, England 3. Wallace Sititi and Cam Roigard scored. Richie Mo'unga kicked two conversions and four penalties. Jamie George scored England's try. Henry Slade kicked the penalty. Marcus Smith's conversion is on the match-centre timeline as unsuccessful, and BBC says he slipped. Jordie Barrett captained. No win probability was stored before this match.",
+        "sources": [
+          {
+            "name": "BBC Sport",
+            "url": "https://www.bbc.com/sport/rugby-union/articles/cw8dv76yvgn5o"
+          },
+          {
+            "name": "England Rugby",
+            "url": "https://www.englandrugby.com/follow/news-and-media/england-beaten-new-zealand-final-game-2026-nations-championship"
+          },
+          {
+            "name": "Nations Championship match centre",
+            "url": "https://nationschampionshiprugby.com/api/match-centre/match/291617"
+          },
+          {
+            "name": "All Blacks",
+            "url": "https://www.allblacks.com/news/all-blacks/barrett-and-rennie-reflect-on-all-blacks-win-over-england"
+          },
+          {
+            "name": "All Blacks team",
+            "url": "https://www.allblacks.com/news/all-blacks/all-blacks-name-team-for-nations-championship-third-place-playoff"
+          }
+        ]
       }
     ]
   },
   "notVerified": [
     "Sydney half-time. Rugby Database game 30266 does not list one. Rugby Australia's report says 36-7 at the break. Sky Sports lists try minutes that do not add to 36 in the first half. No half-time is shown.",
-    "A captain for Sydney and for the November Tests. Rugby Database game 30266 lists the match-day 23 and does not name a captain. Codie Taylor captained Eden Park.",
     "How many years the Bledisloe Cup has been held. allblacks.com says since 2003. BBC says a 23rd straight year. Sky and ESPN say a 24th year. No count is shown.",
     "Leroy Carter's return date. RNZ said a high ankle sprain, a likely long spell out, and that the November Tests in Britain are in doubt. No calendar day.",
     "Whether Fehi Fineanganofo travelled to Sydney. He was unavailable at Eden Park with concussion and a hamstring. The 11 October list of four players staying home does not name him.",
@@ -1606,14 +2253,22 @@
     "Tackle counts in the 1News report: Jordie Barrett 16 tackles, Australia 200 tackles, New Zealand 144. Reported, not re-counted here.",
     "Ardie Savea's exact return date. On 4 October Dave Rennie said Savea will not be back until Super Rugby in 2027, and he is not sure that will be in time for the start. There is no calendar day.",
     "ESPN's series counts from Liam Napier's review: 14 scrum penalties, a lineout at 86 percent, eight lost lineouts, and 24 high-ball turnovers for Will Jordan. Reported, not re-counted here.",
-    "Nations Championship Finals Weekend, 27\u201329 November in London. The opponent is not known, so it is not a fixture.",
     "Try scorers for the four tour matches. Rugby Database's games list has the score, venue and crowd. It does not list tries. They are left blank.",
     "ESPN's New Zealand team page has a 2026 Top Scorers module labelled The Rugby Championship. Damian McKenzie is listed on 33 points. Will Jordan is not the leading try scorer in that module. It does not match the Test score sheets, so it is not used.",
     "The Rugby Championship table on that same ESPN page is empty.",
     "Crowds other than Baltimore. ESPN match pages store attendance as 0, so they are not a crowd check. Baltimore's 68,173 matches BBC Sport as well as Rugby Database. The other crowds are Rugby Database only.",
     "A Dubai Telegraph line that called the France Test 32\u201330. Rugby Database, ESPN, the All Blacks and BBC Sport say 34\u201332.",
     "Surnames printed without a first name on the Baltimore score sheet: van den Berg, Hanekom and Libbok.",
-    "No official All Blacks statistical leaderboard was used. Test try and points leaders are added up from published score sheets. Try 5, conversion 2, penalty goal 3. A penalty try is 7 points and is not given to a player."
+    "No official All Blacks statistical leaderboard was used. Test try and points leaders are added up from published score sheets. Try 5, conversion 2, penalty goal 3. A penalty try is 7 points and is not given to a player.",
+    "Rugby Database for Scotland, Wales and both England Tests. On 3 Dec 2026 www.rugbydatabase.com.au did not resolve and www.rugbydatabase.co.nz returned a Cloudflare check. Those scores are from the match reports named on each Test.",
+    "The ESPN Australia results page. On 3 Dec 2026 the fetch returned a bot check, so it was not used as a cross-check.",
+    "A Wales match-day 23. The score sheet is stored. The 23 is not, because a full sheet was not in the reports used on 3 Dec 2026.",
+    "The diagnosis for Will Jordan, Codie Taylor, Tupou Vaa'i and Anton Lienert-Brown. The 28 November team page says they were unavailable through injury and does not name the injury.",
+    "Wales tackle totals. The All Blacks report says 332 to 122. BBC says 346. Neither is stored.",
+    "A penalty count for the 28 November play-off. BBC says England conceded 12 and New Zealand 14. The other reports used here do not give that pair, so it is not stored.",
+    "Possession and territory quotes. Rennie's 30 percent line after 21 November, and the match-centre percentages on 28 November, are not copied onto the record as official stats.",
+    "No All Blacks Test after 28 November 2026 was found on 3 Dec 2026. The Nations Championship final is not added, because it was not a New Zealand match.",
+    "A win probability for Wales, for England on 21 November, and for the 28 November play-off. The history file was not refreshed, and none of those three had a stored pre-match estimate."
   ],
   "feeds": [
     {
@@ -1661,16 +2316,16 @@
     "note": "A penalty try is worth 7 and is not given to a player. It still counts as a try for or against."
   },
   "derived": {
-    "played": 9,
-    "upcoming": 3,
-    "won": 6,
-    "lost": 3,
+    "played": 13,
+    "upcoming": 0,
+    "won": 8,
+    "lost": 5,
     "drawn": 0,
-    "pointsFor": 325,
-    "pointsAgainst": 231,
-    "pointsDifference": 94,
-    "triesFor": 49,
-    "triesAgainst": 29,
+    "pointsFor": 434,
+    "pointsAgainst": 332,
+    "pointsDifference": 102,
+    "triesFor": 64,
+    "triesAgainst": 43,
     "topTryScorer": {
       "player": "Will Jordan",
       "tries": 11,
@@ -2002,16 +2657,152 @@
             "url": "https://www.rugby.com.au/news/all-blacks-complete-bledisloe-cup-sweep-with-sydney-victory-over-wallabies-20261017"
           }
         ]
+      },
+      {
+        "id": "2026-11-07-scotland",
+        "date": "2026-11-07",
+        "dateLabel": "07 Nov",
+        "opponent": "Scotland",
+        "venue": "Scottish Gas Murrayfield, Edinburgh",
+        "competition": "Nations Championship",
+        "result": "W",
+        "nzScore": 43,
+        "oppScore": 21,
+        "line": "W 43\u201321",
+        "triesFor": 7,
+        "triesAgainst": 3,
+        "sources": [
+          {
+            "name": "All Blacks",
+            "url": "https://www.allblacks.com/news/all-blacks/match-report-all-blacks-v-scotland-nations-championship-2026"
+          },
+          {
+            "name": "Scottish Rugby",
+            "url": "https://scottishrugby.org/matches/internationals/2026-27/nations-championship/scotland-v-new-zealand-3/"
+          },
+          {
+            "name": "Scottish Rugby report",
+            "url": "https://scottishrugby.org/news-and-features/match-reportscotland-21-43-new-zealand/"
+          },
+          {
+            "name": "BBC Sport",
+            "url": "https://www.bbc.com/sport/rugby-union/articles/c9e8l5vlgxl5o"
+          },
+          {
+            "name": "ESPN",
+            "url": "https://www.espn.com.au/rugby/results/_/team/8/"
+          }
+        ]
+      },
+      {
+        "id": "2026-11-14-wales",
+        "date": "2026-11-14",
+        "dateLabel": "14 Nov",
+        "opponent": "Wales",
+        "venue": "Principality Stadium, Cardiff",
+        "competition": "Nations Championship",
+        "result": "L",
+        "nzScore": 28,
+        "oppScore": 35,
+        "line": "L 28\u201335",
+        "triesFor": 4,
+        "triesAgainst": 5,
+        "sources": [
+          {
+            "name": "All Blacks",
+            "url": "https://www.allblacks.com/news/all-blacks/match-report-all-blacks-v-wales-nations-championship-2026"
+          },
+          {
+            "name": "BBC Sport",
+            "url": "https://www.bbc.com/sport/rugby-union/articles/c820q64ezyn7o"
+          },
+          {
+            "name": "BBC match page",
+            "url": "https://www.bbc.com/sport/rugby-union/match/EVP5087126"
+          }
+        ]
+      },
+      {
+        "id": "2026-11-21-england",
+        "date": "2026-11-21",
+        "dateLabel": "21 Nov",
+        "opponent": "England",
+        "venue": "Allianz Stadium, Twickenham",
+        "competition": "Nations Championship",
+        "result": "L",
+        "nzScore": 12,
+        "oppScore": 37,
+        "line": "L 12\u201337",
+        "triesFor": 2,
+        "triesAgainst": 5,
+        "sources": [
+          {
+            "name": "BBC Sport",
+            "url": "https://www.bbc.com/sport/rugby-union/articles/cwm2jxd8k15mo"
+          },
+          {
+            "name": "BBC match page",
+            "url": "https://www.bbc.com/sport/rugby-union/match/EVP5087132"
+          },
+          {
+            "name": "Sky Sports",
+            "url": "https://www.skysports.com/rugby-union/england-vs-new-zealand/111694"
+          },
+          {
+            "name": "All Blacks",
+            "url": "https://www.allblacks.com/news/all-blacks/dave-rennie-takes-responsibility-after-record-all-blacks-defeat-to-england"
+          },
+          {
+            "name": "AP",
+            "url": "https://apnews.com/article/england-new-zealand-all-blacks-nations-rugby-1845b94ec36184356c6f773fbbafe8b6"
+          }
+        ]
+      },
+      {
+        "id": "2026-11-28-england-playoff",
+        "date": "2026-11-28",
+        "dateLabel": "28 Nov",
+        "opponent": "England",
+        "venue": "Allianz Stadium, Twickenham",
+        "competition": "Nations Championship",
+        "result": "W",
+        "nzScore": 26,
+        "oppScore": 8,
+        "line": "W 26\u20138",
+        "triesFor": 2,
+        "triesAgainst": 1,
+        "sources": [
+          {
+            "name": "BBC Sport",
+            "url": "https://www.bbc.com/sport/rugby-union/articles/cw8dv76yvgn5o"
+          },
+          {
+            "name": "England Rugby",
+            "url": "https://www.englandrugby.com/follow/news-and-media/england-beaten-new-zealand-final-game-2026-nations-championship"
+          },
+          {
+            "name": "Nations Championship match centre",
+            "url": "https://nationschampionshiprugby.com/api/match-centre/match/291617"
+          },
+          {
+            "name": "All Blacks",
+            "url": "https://www.allblacks.com/news/all-blacks/barrett-and-rennie-reflect-on-all-blacks-win-over-england"
+          },
+          {
+            "name": "All Blacks team",
+            "url": "https://www.allblacks.com/news/all-blacks/all-blacks-name-team-for-nations-championship-third-place-playoff"
+          }
+        ]
       }
     ],
     "allGames": {
-      "played": 13,
-      "won": 10,
-      "lost": 3,
+      "played": 17,
+      "won": 12,
+      "lost": 5,
       "drawn": 0,
-      "pointsFor": 508,
-      "pointsAgainst": 306,
-      "note": "Tests plus the four tour matches on the Rugby Database list. Try counts are Tests only."
+      "pointsFor": 617,
+      "pointsAgainst": 407,
+      "note": "Every played game in this file, including the four tour matches. November Tests are from the match reports. On 3 Dec 2026 www.rugbydatabase.com.au did not resolve and www.rugbydatabase.co.nz returned a Cloudflare check, so those Tests are not in the committed Rugby Database history. Try counts are Tests only."
     },
     "rules": "Tests only for tries and points scorers. try 5, conversion 2, penalty goal 3, penalty try 7 (counts as a try, no player credited). Tour matches have no score sheet here, so they are in the all-games record only."
   },
