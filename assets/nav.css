@@ -1,9 +1,9 @@
 .site-nav{position:sticky;top:0;z-index:70;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:10px 20px;background:#0a0a0a;border-bottom:1px solid rgba(239,235,226,.16);color:#efebe2}
 .site-nav,.jump{transform:none}
 .site-nav .brand{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:900;font-size:26px;letter-spacing:.04em;text-decoration:none;color:#efebe2;min-height:44px;display:inline-flex;align-items:center}
-.section-rail{position:sticky;top:64px;z-index:40;display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px 12px;background:#0a0a0a;border-bottom:1px solid rgba(239,235,226,.16)}
+.section-rail{position:sticky;top:64px;z-index:40;display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px 40px 8px 12px;background:#0a0a0a;border-bottom:1px solid rgba(239,235,226,.16);scroll-snap-type:x mandatory;scroll-padding-inline:12px;-webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 36px),transparent 100%);mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 36px),transparent 100%)}
 .rail-kicker{flex:0 0 auto;font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efebe2;padding-right:8px;border-right:1px solid rgba(239,235,226,.16)}
-.section-rail a{flex:0 0 auto;min-height:44px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#9ea3a8;border:1px solid rgba(239,235,226,.16)}
+.section-rail a{flex:0 0 auto;min-height:44px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#9ea3a8;border:1px solid rgba(239,235,226,.16);scroll-snap-align:start}
 .section-rail a i{font-style:normal;color:#efebe2;font-size:11px}
 .section-rail a[aria-current="true"]{color:#0a0a0a;background:#efebe2;border-color:#efebe2}
 .section-rail a[aria-current="true"] i{color:#0a0a0a}

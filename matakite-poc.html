@@ -92,7 +92,8 @@ body{font-family:var(--body);font-size:16px;line-height:1.5}
       </div>
     </div>
   </div>
-  <p class="ai-note">AI-generated image. No real people. Replace assets/hero-blackout.jpg with licensed match photography.</p>
+  <div class="board-mask" aria-hidden="true"></div>
+  <p class="ai-note"><span class="ai-short">AI-generated image. No real people.</span><span class="ai-long"> Replace assets/hero-blackout.jpg with licensed match photography.</span></p>
   <div class="scrollhint lab"><i></i>Scroll</div>
   <div class="tick" aria-hidden="true"><div class="tr" id="ticker"></div></div>
 </div>
@@ -180,14 +181,17 @@ body{font-family:var(--body);font-size:16px;line-height:1.5}
   </div>
 </section>
 <section id="thirteen" data-spy>
+  <div class="thirteen-lead">
+    <div class="lab">03 — All thirteen</div>
+    <h2 class="disp">The Thirteen</h2>
+    <p class="lab">Scores are New Zealand first.</p>
+  </div>
   <div class="hz-ctl">
     <button class="btn" type="button" id="thirteen-prev">Previous</button>
     <button class="btn" type="button" id="thirteen-next">Next</button>
     <span class="lab">Swipe the row. Each card snaps.</span>
   </div>
-  <div class="hz" id="thirteen-row" tabindex="0" aria-label="The thirteen Tests. Swipe, or use the previous and next buttons.">
-    <div class="intro"><div><div class="lab">03 — All thirteen</div><h2 class="disp">The<br>Thirteen</h2></div><p class="lab">Swipe sideways through every Test. Scores are New Zealand first.</p></div>
-  </div>
+  <div class="hz" id="thirteen-row" tabindex="0" aria-label="The thirteen Tests. Swipe, or use the previous and next buttons."></div>
   <div class="next-up">
     <a class="next-card" href="#players"><span class="lab">Next up</span><strong>Players</strong><span>Starts, bench and points from the Test score sheets.</span></a>
     <a class="to-top" href="#top">Back to top</a>
@@ -1860,7 +1864,10 @@ body{font-family:var(--body);font-size:16px;line-height:1.5}
     }).join("");
     var diffs = (match.disagreements || []).map(function (line) { return "<li>" + esc(line) + "</li>"; }).join("");
     $("replay-board").innerHTML = "<p class='eyebrow'>Sourced clock · " + esc(match.sources && match.sources[0] ? match.sources[0].name : "source in the file") + "</p><p class='clock'>" + state.nz + " - " + state.opp + "</p><p class='meta'>" + esc(match.minuteNote || "") + "</p>" + (diffs ? "<ul class='plain'>" + diffs + "</ul>" : "") + "<p class='srcs'>Final on this file " + match.final.nz + "-" + match.final.opp + ". Half-time " + (match.halfTime ? match.halfTime.nz + "-" + match.halfTime.opp : "not stored") + ". Possession and territory are not shown.</p>";
-    $("replay-events").innerHTML = rows ? "<ol class='plain'>" + rows + "</ol>" : "<p>No scoring event at or before this minute.</p>";
+    var idleLine = !replayPlaying && state.shown.length === 0
+      ? "<p>Press play to start the replay.</p>"
+      : "<p>No scoring event at or before this minute.</p>";
+    $("replay-events").innerHTML = rows ? "<ol class='plain'>" + rows + "</ol>" : idleLine;
     var max = Number($("replay-range").max) || 80;
     var coords = [];
     for (var minute = 0; minute <= max; minute += 1) {
