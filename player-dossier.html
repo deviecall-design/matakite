@@ -6,31 +6,30 @@
 <title>MATAKITE · Player dossier</title>
 <link rel="icon" href="data:,">
 <style>
-  @font-face{font-family:"Instrument Serif";src:url("assets/fonts/instrument-serif-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-  @font-face{font-family:Inter;src:url("assets/fonts/inter-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-  @font-face{font-family:Inter;src:url("assets/fonts/inter-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
-  @font-face{font-family:"JetBrains Mono";src:url("assets/fonts/jetbrains-mono-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-  @font-face{font-family:"JetBrains Mono";src:url("assets/fonts/jetbrains-mono-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+  @font-face{font-family:"Big Shoulders Display";src:url("assets/fonts/big-shoulders-display-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+  @font-face{font-family:Archivo;src:url("assets/fonts/archivo-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:Archivo;src:url("assets/fonts/archivo-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+  @font-face{font-family:"Archivo Narrow";src:url("assets/fonts/archivo-narrow-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
   :root{
-    --bg:#161412;--panel:#1e1b17;--line:rgba(237,237,237,.1);--line-soft:rgba(237,237,237,.06);
-    --txt:#ededed;--muted:#a1a1a6;--dim:#8a8a90;
-    --us:#ededed;--them:#c4a574;--call:#c4a574;--open:#4cc38a;--threat:#e5484d;--watch:#c4a574;--fwd:#c4a574;
+    --bg:#0a0a0a;--panel:#121212;--line:rgba(239,235,226,.16);--line-soft:rgba(239,235,226,.08);
+    --txt:#efebe2;--muted:#9ea3a8;--dim:#9ea3a8;
+    --us:#efebe2;--them:#efebe2;--call:#efebe2;--open:#efebe2;--threat:#d1493a;--watch:#9ea3a8;--fwd:#efebe2;
     --ink:#a1a1a6;--card:#232325;--radius:12px;
     --bar:#c4a574;--bar-2:#8a8a90;--win:#4cc38a;--loss:#e5484d;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{overflow-x:clip;max-width:100%}
-  body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:14px;min-height:100vh;line-height:1.5}
+  body{background:var(--bg);color:var(--txt);font-family:Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:14px;min-height:100vh;line-height:1.5}
   :focus-visible{outline:2px solid var(--them);outline-offset:3px}
   .wrap{max-width:1080px;margin:0 auto}
   a{color:var(--them);text-decoration:none}
   a:hover{text-decoration:underline}
-  h2{font-family:"Instrument Serif",Georgia,serif;text-transform:none;letter-spacing:-0.02em;font-size:28px;font-weight:400;margin:28px 0 10px;display:flex;align-items:center;gap:8px}
+  h2{font-family:"Big Shoulders Display","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.04em;line-height:.95;font-size:36px;font-weight:800;margin:28px 0 10px}
   .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;font-weight:400}
   .topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
   .brand{display:flex;align-items:center;gap:10px}
-  .brand .name{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-0.02em;font-size:22px}
-  .brand .sub{font-size:13px;letter-spacing:0;color:var(--dim);text-transform:none;font-family:Inter,system-ui,sans-serif}
+  .brand .name{font-family:"Big Shoulders Display","Arial Narrow",sans-serif;font-weight:800;letter-spacing:.04em;font-size:32px;text-transform:uppercase;line-height:.9}
+  .brand .sub{font-size:12px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;font-family:"Archivo Narrow",Archivo,sans-serif}
   .actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   button.act{font-family:Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0;font-size:14px;font-weight:500;color:var(--bg);background:var(--txt);border:1px solid transparent;padding:10px 14px;border-radius:8px;cursor:pointer;min-height:44px}
   button.act.ghost{background:transparent;border-color:var(--line);color:var(--txt)}

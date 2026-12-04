@@ -1,8 +1,7 @@
 # Credits
 
-The dark restyle follows two published design methods. Their source files are not copied into this repository.
+Black Out follows the direction A prototype: a night-stadium campaign page. Big Shoulders Display, Archivo and Archivo Narrow are self-hosted under the SIL Open Font License. GSAP 3 and ScrollTrigger are self-hosted.
 
-- **Hallmark** (MIT), fork [deviecall-design/hallmark](https://github.com/deviecall-design/hallmark) of [nutlope/hallmark](https://github.com/nutlope/hallmark). The page uses the Lumen Night Foundry direction: Instrument Serif, a brass accent, and one drawn instrument in the hero. Violet paper, glow, all-lowercase prose, and uppercase mono labels from that theme were not used.
-- **unslop by heydamir** (CC BY 4.0), fork [deviecall-design/unslop](https://github.com/deviecall-design/unslop) of [heydamir/unslop](https://github.com/heydamir/unslop). The graphite surface steps, sentence case, and the ban on blobs, purple gradients, glass, and glowing pills come from that checklist. No unslop images or prose are embedded here.
+The hero photograph is `assets/hero-blackout.jpg`, an AI-generated stadium with no real people. Swap that file for licensed match photography. The page labels it as AI-generated.
 
-Fonts are self-hosted under the SIL Open Font License: Instrument Serif, Inter, JetBrains Mono. License texts sit beside the files in `assets/fonts/`.
+The direction borrows from the Nike, Runway and Ferrari notes in [awesome-design-md](https://github.com/deviecall-design/awesome-design-md) (MIT, fork of [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md), copyright 2026 VoltAgent). Hallmark and unslop were used as constraints: no hue-to-hue gradients, no glass cards, and no invented statistics. Their source files are not copied here.

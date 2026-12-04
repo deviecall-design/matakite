@@ -6,287 +6,107 @@
 <title>MATAKITE | 2026 All Blacks record</title>
 <link rel="icon" href="data:,">
 <script src="src/scoring-replay.js"></script>
-<style>
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4
- * theme: lumen (night foundry, graphite surfaces)
- * genre: atmospheric · macrostructure: workbench
- * contrast: brass on warm graphite for large figures; off-white primary buttons
- */
-@font-face{font-family:"Instrument Serif";src:url("assets/fonts/instrument-serif-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:Inter;src:url("assets/fonts/inter-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:Inter;src:url("assets/fonts/inter-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:"JetBrains Mono";src:url("assets/fonts/jetbrains-mono-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"JetBrains Mono";src:url("assets/fonts/jetbrains-mono-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
-:root{
-  --paper:#161412;--paper-2:#1e1b17;--paper-3:#28241e;
-  --ink:#ededed;--ink-2:#a1a1a6;--muted:#8a8a90;--series:#e8e4dc;--series-opp:#6e6a63;
-  --rule:rgba(237,237,237,.1);--line:rgba(237,237,237,.1);--line-soft:rgba(237,237,237,.06);--grid:rgba(237,237,237,.16);--ghost:rgba(237,237,237,.08);--scrim:rgba(0,0,0,.6);
-  --accent:#c4a574;--accent-ink:#1a1612;--hover:#f4f4f5;
-  --win:#4cc38a;--win-deep:#2f6b4f;--win-ink:#10261c;--loss:#e5484d;--loss-ink:#2a0d0e;--opp-mid:#8a857a;--opp-deep:#5d5a52;
-  --bone:var(--paper);--card:var(--paper-2);--mut:var(--muted);--volt:var(--accent);
-  --w:var(--win);--l:var(--loss);
-  --hd:"Instrument Serif",Georgia,serif;--bd:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
-  --bg:var(--paper);--panel:var(--paper-2);--txt:var(--ink);
-  --them:var(--accent);--call:var(--accent);--open:var(--win);--threat:var(--loss);--watch:var(--muted);--fwd:var(--accent);
-  --radius:12px;
-}
-*{box-sizing:border-box}
-html{overflow-x:clip;scroll-behavior:smooth;background:var(--paper)}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--bd);overflow-x:clip;max-width:100%}
-img,svg,video,canvas,table{max-width:100%}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.skip{position:absolute;left:12px;top:-48px;background:var(--ink);color:var(--paper);padding:8px 12px;z-index:40}
-.skip:focus{top:12px}
-.hero{position:relative;background:var(--paper);color:var(--ink);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:24px clamp(16px,4vw,48px) 48px;border-bottom:1px solid var(--rule)}
-.hero-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,var(--paper) 0%,color-mix(in srgb,var(--paper) 72%,transparent) 46%,color-mix(in srgb,var(--paper) 20%,transparent) 100%);pointer-events:none}
-.hero-slot{position:relative;z-index:2;width:min(440px,100%);margin-top:24px}
-.hero-slot video{display:block;width:100%;aspect-ratio:16/9;background:var(--paper-3);object-fit:cover;border-radius:8px;border:1px solid var(--rule)}
-.top{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
-.wordmark{font:400 22px/1 var(--hd);letter-spacing:-0.02em;text-decoration:none;color:var(--ink)}
-.top nav{display:flex;flex-wrap:wrap;gap:8px 16px}
-.top nav a,.scrub-links a{color:var(--ink-2);text-decoration:none;min-height:36px;display:inline-flex;align-items:center;font-size:14px}
-.top nav a:hover,.scrub-links a:hover{color:var(--ink)}
-.ph{border:1px solid var(--rule);color:var(--ink-2);padding:6px 10px;border-radius:8px;font:500 12px var(--bd)}
-.hero-copy{position:relative;z-index:2;max-width:720px}
-.hero h1{font:400 clamp(40px,6vw,72px)/1.05 var(--hd);margin:48px 0 0;letter-spacing:-0.03em;text-transform:none}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero-copy p{max-width:62ch;color:var(--ink-2);margin:16px 0 0;font-size:18px;line-height:1.45}
-.scrub{position:sticky;top:0;z-index:30;background:var(--paper-3);color:var(--ink);padding:12px clamp(16px,4vw,48px);border-bottom:1px solid var(--rule)}
-.scrub .lab{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 13px var(--bd);color:var(--muted);margin-bottom:8px}
-.scrub .lab b{color:var(--accent);font-weight:500}
-.scrub-links{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.track{position:relative;display:flex;justify-content:space-between;gap:2px;touch-action:none;padding:8px 0;max-width:100%}
-.track::before{content:"";position:absolute;left:0;right:0;top:16px;height:1px;background:var(--rule)}
-.node{position:relative;flex:1 1 0;min-width:0;display:grid;justify-items:center;gap:6px;background:none;border:0;color:var(--ink);font:500 11px var(--mono);cursor:pointer;padding:0}
-.node i{width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--c,var(--series-opp));z-index:1}
-.node.W{--c:var(--win)}.node.L{--c:var(--loss)}.node.D{--c:var(--accent)}.node.U{--c:var(--series-opp)}
-.node[aria-checked=true] i{background:var(--accent);border-color:var(--accent);transform:none;box-shadow:none}
-.node span{color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.node[aria-checked=true] span{color:var(--ink)}
-.wrap{max-width:1200px;margin:0 auto;padding:32px clamp(16px,4vw,40px) 80px;min-width:0}
-.stage,section,h2{scroll-margin-top:120px}
-.stage{display:grid;gap:24px;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-.panel{background:var(--paper-2);border:1px solid var(--rule);border-radius:12px;padding:20px;margin:12px 0;min-width:0}
-.panel.dark{background:var(--paper-3);color:var(--ink);border-color:var(--rule)}
-.eyebrow{font:500 13px var(--bd);color:var(--muted)}
-.dark .eyebrow{color:var(--muted)}
-.score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font:400 clamp(56px,8vw,96px)/1 var(--hd);margin:8px 0 4px;font-variant-numeric:tabular-nums}
-.score small{font:500 14px var(--bd);letter-spacing:0;text-transform:none}
-.res{display:inline-block;font:500 12px var(--bd);padding:4px 8px;border-radius:6px;color:var(--paper)}
-.res.W{background:var(--win);color:var(--win-ink)}.res.L{background:var(--loss);color:var(--loss-ink)}.res.D,.res.U{background:var(--paper-3);color:var(--ink);border:1px solid var(--rule)}
-.opp{font:400 clamp(28px,4vw,44px)/1.05 var(--hd);margin-top:4px;text-transform:none;letter-spacing:-0.02em}
-.meta,.note,.lede,.srcs{color:var(--muted);font-size:15px}
-.lede,.note{max-width:72ch}
-.dark .meta{color:var(--ink-2)}
-.htb{display:flex;height:32px;border-radius:6px;overflow:hidden;font:500 12px var(--mono);margin-top:8px;max-width:100%}
-.htb div{display:flex;align-items:center;padding:0 8px;color:var(--win-ink);min-width:0;overflow:hidden}
-.htb .ht-a{background:var(--win-deep)}.htb .ht-b{background:var(--win)}.htb .ht-c{background:var(--opp-mid);color:var(--accent-ink)}.htb .ht-d{background:var(--opp-deep);color:var(--ink)}
-.clip{position:relative;aspect-ratio:16/9;margin-top:16px;border-radius:8px;overflow:hidden;background:var(--paper);border:1px solid var(--rule);display:grid;place-items:center;color:var(--ink)}
-.clip .mesh{display:none}
-.clip>div{position:relative;text-align:center;padding:16px}
-.clip .ph{display:inline-block;margin-bottom:8px}
-.clip button,.act,.fbtn,button.act{font:500 14px var(--bd);letter-spacing:0;text-transform:none;border:1px solid transparent;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;cursor:pointer;min-height:44px}
-.clip button:hover,.fbtn:hover,button.act:hover{background:var(--hover)}
-.clip button:active,.fbtn:active,button.act:active,.chip:active{transform:translateY(1px)}
-.clip button[disabled],.replay-bar button[aria-disabled=true]{background:var(--paper-3);color:var(--muted);border-color:var(--rule);cursor:not-allowed}
-.clip small{display:block;color:var(--ink-2);max-width:36ch;margin:8px auto 0;font-size:13px}
-.stat{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding:12px 0}
-.stat:last-child{border:0}
-.stat b{font:400 clamp(28px,4vw,40px)/1 var(--hd);color:var(--accent);font-variant-numeric:tabular-nums}
-.stat span{font:400 14px var(--bd);letter-spacing:0;text-transform:none;color:var(--ink-2);max-width:58%}
-.stat small{display:block;color:var(--muted);font:400 12px var(--bd)}
-h1,h2,h3{font-family:var(--hd);font-weight:400;letter-spacing:-0.02em;line-height:1.05;margin:0;text-transform:none;overflow-wrap:anywhere;min-width:0}
-h1{font-size:clamp(36px,5vw,56px)}
-h2{font-size:clamp(32px,4vw,48px);margin:48px 0 12px}
-h2 em{font-style:normal;color:var(--accent);background:none;padding:0}
-.phase{font:500 13px var(--bd);color:var(--muted);margin:16px 0 8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chip{font:500 14px var(--bd);border:1px solid var(--rule);background:var(--paper-2);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:44px}
-.chip.on,.fbtn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.chip:hover{border-color:var(--ink-2)}
-.chip small{color:var(--muted);margin-left:6px;font-weight:400}
-.chart{width:100%;height:auto;display:block}
-.chart text{font:400 11px var(--mono);fill:var(--muted)}
-.grow-bar{transform-box:fill-box;transform-origin:center bottom;animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
-.draw-line{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw .8s ease forwards}
-@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-@keyframes draw{to{stroke-dashoffset:0}}
-.pcs{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
-.pcard{position:relative;min-height:240px;border-radius:12px;overflow:hidden;background:var(--paper-2);color:var(--ink);padding:16px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;border:1px solid var(--rule);text-align:left;font:inherit;width:100%}
-.pcard .bg{position:absolute;inset:0;background:var(--paper-2)}
-.pcard .m{position:absolute;left:12px;top:8px;font:400 72px/1 var(--hd);color:var(--ghost)}
-.pcard .tg{position:absolute;right:12px;top:12px;font:400 12px var(--bd);color:var(--muted)}
-.pcard>*:not(.bg):not(.m):not(.tg){position:relative}
-.pcard h3{font:400 26px/1.05 var(--hd);text-transform:none}
-.pcard .p{font:400 13px var(--bd);color:var(--accent)}
-.pcard .n{display:flex;gap:16px;margin-top:12px;font:400 24px var(--mono)}
-.pcard .n small{display:block;font:400 11px var(--bd);color:var(--muted)}
-.pcard .x{font-size:14px;color:var(--ink-2);margin-top:8px;max-height:0;overflow:hidden}
-.pcard.on .x{max-height:28rem}
-.two{display:grid;gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.rk{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px;align-items:center}
-.rk b{font:400 18px var(--mono)}
-.rk .bar{height:4px;background:var(--paper-3);border-radius:2px;overflow:hidden}
-.rk span:nth-child(2){display:flex;flex-direction:column;gap:4px;min-width:0}
-.rk .bar i{display:block;height:100%;background:var(--ink-2);width:100%;transform:scaleX(0);transform-origin:left center;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.rk.nz{background:transparent;margin:0;padding:8px 0;color:var(--ink)}
-.rk.nz .bar i{background:var(--accent)}
-.inj div{padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
-.inj b{font:400 18px var(--hd);margin-right:8px}
-.note-box{border:1px solid var(--rule);padding:16px;border-radius:12px;font-size:15px;margin-top:12px;background:var(--paper-2)}
-.replay-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
-.replay-bar input[type=range]{width:min(420px,100%);accent-color:var(--accent);min-height:44px}
-.clock{font:400 40px var(--mono);font-variant-numeric:tabular-nums}
-.kpis{display:grid;grid-template-columns:1fr;gap:12px}
-.kpi{background:var(--paper-2);border:1px solid var(--rule);border-radius:12px;padding:16px}
-.kpi .label{color:var(--muted);font:400 13px var(--bd)}
-.kpi .value,.mono{font-variant-numeric:tabular-nums;font-weight:400}
-.kpi .value{font:400 32px/1.1 var(--hd);margin:4px 0}
-.form{display:flex;flex-wrap:wrap;gap:8px}
-.form .res{min-width:84px;border:1px solid var(--rule);border-radius:8px;padding:8px;background:var(--paper-2);text-align:center;color:inherit;text-decoration:none;font:inherit;cursor:pointer}
-.form .res .mark{font-weight:500;font-family:var(--mono)}
-.form .res.W .mark{color:var(--win)}
-.form .res.L .mark{color:var(--loss)}
-.form .res .opp{font:400 12px var(--bd);color:var(--muted)}
-.banner{border:1px solid var(--rule);background:var(--paper-3);color:var(--ink);border-radius:12px;padding:12px 16px;margin:12px 0}
-.banner.bad{border-color:var(--loss)}
-.banner.ok{border-color:var(--win)}
-.split,.charts{display:grid;grid-template-columns:1fr;gap:12px}
-.filters,.compare-picks{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:8px 0 12px}
-label.field{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:14px}
-input[type=search],select{background:var(--paper-3);color:var(--ink);border:1px solid var(--rule);border-radius:8px;min-height:44px;padding:8px 12px;font:inherit;font-size:16px;max-width:100%}
-.table-scroll{display:block;width:100%;max-width:100%;overflow-x:auto;border:1px solid var(--rule);border-radius:12px}
-table{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top}
-th{color:var(--muted);font:400 13px var(--bd)}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono)}
-.sticky{position:sticky;left:0;background:var(--paper-2)}
-button.linkish{background:none;border:0;color:var(--accent);font:inherit;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:2px}
-button[disabled],button[aria-disabled=true]{opacity:.55;cursor:not-allowed}
-.tag{display:inline-block;border-radius:6px;padding:2px 8px;font-size:12px;border:1px solid var(--rule);color:var(--ink-2)}
-.tag.out{border-color:var(--loss);color:var(--loss)}
-.tag.back{border-color:var(--win);color:var(--win)}
-.chart-box{min-height:0;max-width:100%;overflow:hidden}
-.cards{display:grid;gap:12px}
-.game .score{font-size:clamp(36px,8vw,56px)}
-.win{color:var(--win)}.loss{color:var(--loss)}
-ul.plain,ol.plain{margin:8px 0 0;padding-left:1.2em}
-ul.plain li,ol.plain li{margin:8px 0;overflow-wrap:anywhere}
-details{margin:12px 0}
-summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
-.drawer-back{position:fixed;inset:0;background:var(--scrim);z-index:30}
-.drawer{position:fixed;z-index:31;top:0;right:0;height:100%;width:min(520px,100%);background:var(--paper);border-left:1px solid var(--rule);overflow:auto;padding:16px 16px 32px}
-.drawer h2{margin-top:8px;font-size:40px}
-.mini{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.cell{width:56px;text-align:center;border:1px solid var(--rule);border-radius:8px;padding:4px 0;background:var(--paper-2)}
-.cell .k{font-family:var(--mono)}
-.cell .o,.cell .p{font-size:12px;color:var(--muted)}
-.test-scroll{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding-bottom:8px}
-.test-scroll .fbtn{flex:0 0 auto}
-tr.picked td{background:var(--paper-3)}
-.gap-box{border:1px solid var(--rule);border-radius:12px;padding:16px;background:var(--paper-3)}
-.foot{color:var(--muted);font-size:13px;margin-top:32px;max-width:72ch}
-.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-[hidden]{display:none !important}
-code{overflow-wrap:anywhere;font-family:var(--mono);font-size:.92em}
-@media(max-width:700px){
-  .node .when{display:none}
-  .node{font-size:10px}
-  .hero h1{margin-top:32px}
-  .score{font-size:56px}
-}
-@media(max-width:900px){
-  .stage,.two,.split,.charts{grid-template-columns:1fr}
-}
-@media(min-width:720px){
-  .kpis{grid-template-columns:1fr 1fr}
-}
-@media(min-width:1100px){
-  .kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none !important;transition:none !important}
-  .draw-line{stroke-dashoffset:0}
-  .grow-bar{transform:none}
-}
-</style>
+<link rel="stylesheet" href="assets/blackout.css">
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="src/season-window.js"></script>
+<script src="src/pitch-draw.js"></script>
 </head>
 <body>
 <a class="skip" href="#record">Skip to the record</a>
-<header class="hero">
-  <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
-  <div class="hero-shade" aria-hidden="true"></div>
-  <div class="top">
-    <a class="wordmark" href="#record">MATAKITE</a>
-    <nav aria-label="Page sections">
-      <a href="player-dossier.html">Player dossier</a>
-      <a href="data/SOURCES.md">Sources</a>
-      <a href="#record">Record</a>
-      <a href="#cycle">This Test</a>
-      <a href="#replay">Replay</a>
-      <a href="#players">Players</a>
-      <a href="#trends">Trends</a>
-    </nav>
-  </div>
-  <div class="hero-copy">
-    <h1>The season,<br><em>match by match.</em></h1>
-    <p>Drag the scrubber. The scoreboard, the running record and the form line move to that Test. Every figure is from the files. <span id="hero-asof"></span></p>
-    <div class="hero-slot">
-      <video id="hero-video" poster="assets/hero-poster.png" muted loop playsinline preload="none" aria-label="Placeholder video slot. No match film is loaded. A future MP4 can be added here."></video>
-      <p class="ph">Placeholder video slot</p>
+<nav class="top" aria-label="Page sections">
+  <a class="brand" href="#record">MATAKITE</a>
+  <ul>
+    <li><a href="#season">Season</a></li>
+    <li><a href="#replay">Replay</a></li>
+    <li><a href="#thirteen">The Thirteen</a></li>
+    <li><a href="#players">Players</a></li>
+    <li><a href="player-dossier.html">Dossier</a></li>
+    <li><a href="data/SOURCES.md">Sources</a></li>
+  </ul>
+</nav>
+<header class="hero" id="top">
+  <div class="bg" role="img" aria-label="Night stadium. AI-generated image, no real people. Swap assets/hero-blackout.jpg for licensed photography."></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div>
+      <div class="eyebrow lab"><i></i><span id="hero-asof">Season file</span></div>
+      <h1 class="disp" id="h1"><span class="ln">Thirteen</span><span class="ln">Tests.</span><span class="ln out">One season.</span></h1>
+    </div>
+    <div class="rec">
+      <div class="lab">Season record</div>
+      <div class="big" id="hero-record"><span id="hero-w">0</span><span class="sep">–</span><span id="hero-l">0</span><span class="sep">–</span><span id="hero-d">0</span></div>
+      <div class="row lab"><span>Won</span><span>Lost</span><span>Drawn</span></div>
+      <div class="sub">
+        <div><span class="lab">Points</span><b id="hero-pts">0–0</b></div>
+        <div><span class="lab">Tries</span><b id="hero-tries">0–0</b></div>
+        <div><span class="lab">Ranked</span><b id="hero-rank">–</b></div>
+      </div>
     </div>
   </div>
+  <p class="ai-note">AI-generated image. No real people. Replace assets/hero-blackout.jpg with licensed match photography.</p>
+  <div class="scrollhint lab"><i></i>Scroll</div>
+  <div class="tick" aria-hidden="true"><div class="tr" id="ticker"></div></div>
 </header>
-<div class="scrub" role="region" aria-label="Season scrubber">
-  <div class="lab"><span>Season scrubber · <b id="sl">Loading</b></span><span class="scrub-links"><a href="player-dossier.html">Player dossier</a><a href="data/SOURCES.md">Sources</a><span>Arrow keys or drag</span></span></div>
-  <div class="track" id="track" role="radiogroup" aria-label="Choose a Test"></div>
-</div>
-<div class="wrap">
-  <p class="lede" id="honesty"></p>
+<section id="season">
+  <div class="sec-h"><h2>01 — The season, Test by Test</h2><span class="lab">Arrow keys, drag, or the bars</span></div>
+  <p class="lede" id="honesty" style="padding:0 40px"></p>
   <div id="stats-mismatch" class="banner bad" hidden></div>
   <div id="load-error" class="banner bad" hidden></div>
-  <div class="stage">
-    <section class="panel" id="stage-score" aria-live="polite">
-      <div class="eyebrow" id="ey"></div>
-      <div class="score"><span id="score-a">-</span><span style="font-size:.45em;opacity:.4">-</span><span id="score-b">-</span><small id="resl"></small></div>
-      <div class="opp" id="opp"></div>
+  <div class="sc-stage">
+    <div id="stage-score" aria-live="polite">
+      <div class="lab" id="ey"></div>
+      <div class="disp sc-opp" id="opp"></div>
+      <div class="score"><span id="score-a">-</span><span class="dash">–</span><span class="op" id="score-b">-</span><span class="wl" id="resl"></span></div>
       <div class="meta" id="mt"></div>
       <div id="ht"></div>
-      <div class="clip" id="clip"><div class="mesh" aria-hidden="true"></div><div><span class="ph">Placeholder clip slot</span><small id="clipn"></small><button type="button" id="play-motion">Preview motion</button></div></div>
-    </section>
-    <aside class="panel dark" id="running" aria-live="polite">
-      <div class="eyebrow">Season file · through this Test</div>
-      <div class="stat"><span>Record<small id="r1s"></small></span><b id="r1">0–0–0</b></div>
-      <div class="stat"><span>Points for – against<small id="r2s"></small></span><b id="r2">0–0</b></div>
-      <div class="stat"><span>Points difference</span><b id="r3">0</b></div>
-      <div class="stat"><span>Tries for – against</span><b id="r4">0–0</b></div>
-      <div class="stat"><span>Leading scorer so far<small id="r5s"></small></span><b id="r5">0</b></div>
+    </div>
+    <aside id="running" aria-live="polite">
+      <div class="running-row">
+        <div class="stat"><span>Record through this Test<small id="r1s"></small></span><b id="r1">0–0–0</b></div>
+        <div class="stat"><span>Points for – against<small id="r2s"></small></span><b id="r2">0–0</b></div>
+        <div class="stat"><span>Points difference</span><b id="r3">0</b></div>
+        <div class="stat"><span>Tries for – against</span><b id="r4">0–0</b></div>
+        <div class="stat"><span>Leading scorer so far<small id="r5s"></small></span><b id="r5">0</b></div>
+      </div>
     </aside>
   </div>
-  <h2>Who <em>scored</em></h2>
-  <p class="meta">Tap a name to open that player's card. Tries and kicks are the score sheet for the selected Test.</p>
-  <div class="chips" id="scorers"></div>
-  <h2>Form <em>line</em></h2>
-  <div class="panel" id="form-chart"></div>
-  <div id="form-table"></div>
-  <p class="meta">Running points difference after each played Test in the window. The line stops where the season file stops.</p>
-  <section id="replay">
-    <h2>Match <em>replay</em></h2>
-    <p class="meta">A clock for the four end-of-year Tests. Play, pause and the range move through one published scoring timeline. A match stays unavailable only when no single source has a complete timeline that adds up to the final score. This is not a live feed, and it does not show possession or territory.</p>
-    <div class="replay-bar">
-      <button type="button" id="replay-play" aria-disabled="true">Play</button>
-      <button type="button" id="replay-pause" aria-disabled="true">Pause</button>
-      <label>Match clock <input id="replay-range" type="range" min="0" max="80" value="0" disabled aria-label="Match clock"></label>
-      <span class="clock" id="replay-clock">-</span>
-    </div>
-    <div class="panel" id="replay-board" aria-live="polite"></div>
-    <div id="replay-line"></div>
-    <div id="replay-events"></div>
-  </section>
-  <h2 id="intro">Intro <em>cards</em></h2>
+  <div class="track" id="track" role="radiogroup" aria-label="Choose a Test"></div>
+  <div class="ctl">
+    <button class="btn solid" type="button" id="play-season">Play the season</button>
+    <span class="lab" id="sl">Loading</span>
+  </div>
+</section>
+<section id="replay">
+  <div class="sec-h"><h2>02 — Match replay</h2><span class="lab">Scoring plays from one published timeline</span></div>
+  <p class="meta" style="padding:0 40px">Play, pause and the range move through one sourced clock. Ball marks are an illustrative redraw. The file has minutes, not field coordinates. Possession and territory are not shown.</p>
+  <div class="rp-stage">
+    <svg class="pitch" id="replay-pitch"></svg>
+    <div class="clock" id="replay-clock">-</div>
+  </div>
+  <div class="replay-bar">
+    <button class="btn solid" type="button" id="replay-play" aria-disabled="true">Play replay</button>
+    <button class="btn" type="button" id="replay-pause" aria-disabled="true">Pause</button>
+    <button class="btn" type="button" id="replay-speed">2×</button>
+    <label class="lab">Clock <input id="replay-range" type="range" min="0" max="80" value="0" disabled aria-label="Match clock"></label>
+  </div>
+  <div class="panel" id="replay-board" aria-live="polite" style="margin:16px 40px"></div>
+  <div id="replay-line" style="margin:0 40px"></div>
+  <div id="replay-events" style="margin:0 40px 24px"></div>
+</section>
+<section id="thirteen">
+  <div class="hz" id="thirteen-row">
+    <div class="intro"><div><div class="lab">03 — All thirteen</div><h2 class="disp">The<br>Thirteen</h2></div><p class="lab">Scroll sideways through every Test. Scores are New Zealand first.</p></div>
+  </div>
+</section>
+<div class="sheet">
+<h2>Who scored</h2>
+<p class="meta">Tap a name to open that player's card. Tries and kicks are the score sheet for the selected Test.</p>
+<div class="chips" id="scorers"></div>
+<h2>Form line</h2>
+<div class="panel" id="form-chart"></div>
+<div id="form-table"></div>
+<h2 id="intro">Intro cards</h2>
   <p class="meta">Initials only. No photographs. Tap a card to read the dossier summary. The full table is further down.</p>
   <div class="chips" id="f-unit"></div>
   <div class="pcs" id="pcs"></div>
@@ -706,8 +526,12 @@ code{overflow-wrap:anywhere;font-family:var(--mono);font-size:.92em}
     return byId[selectedTestId] || null;
   }
   function inRunningWindow(item, test) {
+    if (window.MatakiteWindow) return MatakiteWindow.inRunningWindow(season.tests, item, test);
     if (!item || item.status !== "played") return false;
     if (!test) return true;
+    var end = season.tests.indexOf(test);
+    var at = season.tests.indexOf(item);
+    if (test.status === "played" && end >= 0 && at >= 0) return at <= end;
     if (test.status === "played") return item.date <= test.date;
     return item.date < test.date;
   }
@@ -1629,6 +1453,7 @@ code{overflow-wrap:anywhere;font-family:var(--mono);font-size:.92em}
     if (fromTest && byId[fromTest] && (byId[fromTest].kind || "test") === "test") selectedTestId = fromTest;
     else selectedTestId = defaultTestId();
     renderCycle();
+    paintBlackout();
     if ((!hash || hash.indexOf("test-") === 0) && history.replaceState) history.replaceState(null, "", "#test-" + selectedTestId);
     if (hash.indexOf("player-") === 0 || rows.some(function (player) { return slug(player.name) === hash; })) {
       var found = rows.filter(function (player) { return slug(player.name) === hash || "player-" + slug(player.name) === hash; })[0];
@@ -1640,6 +1465,7 @@ code{overflow-wrap:anywhere;font-family:var(--mono);font-size:.92em}
   var scoringMinutes = null;
   var cardUnit = "All";
   var replayMinute = 0;
+  var replayRate = 8;
   var replayPlaying = false;
   var replayFrame = 0;
   var CODE = { France: "FRA", Italy: "ITA", Ireland: "IRE", "South Africa": "RSA", Australia: "AUS", Scotland: "SCO", Wales: "WAL", England: "ENG" };
@@ -1700,11 +1526,15 @@ code{overflow-wrap:anywhere;font-family:var(--mono);font-size:.92em}
     var tests = scrubList();
     var currentIndex = 0;
     tests.forEach(function (test, index) { if (test.id === selectedTestId) currentIndex = index; });
+    var maxMargin = 1;
+    tests.forEach(function (test) { maxMargin = Math.max(maxMargin, Math.abs(Number(test.nzScore) - Number(test.oppScore)) || 0); });
     $("track").innerHTML = tests.map(function (test, index) {
       var letter = letterOf(test) || "U";
       var word = letter === "W" ? "won" : letter === "L" ? "lost" : letter === "D" ? "drew" : "not played in this file";
+      var margin = letterOf(test) ? Number(test.nzScore) - Number(test.oppScore) : 0;
+      var height = Math.max(8, Math.round(Math.abs(margin) / maxMargin * 90));
       var score = letterOf(test) ? test.nzScore + " to " + test.oppScore : "";
-      return '<button type="button" class="node ' + letter + '" role="radio" tabindex="' + (index === currentIndex ? "0" : "-1") + '" aria-checked="' + (index === currentIndex ? "true" : "false") + '" data-id="' + esc(test.id) + '" aria-label="' + esc(test.dateLabel + " " + test.opponent + ", " + word + (score ? " " + score : "")) + '"><i></i><span>' + esc(CODE[test.opponent] || "—") + '</span><span class="when">' + esc(test.dateLabel) + "</span></button>";
+      return '<button type="button" class="node ' + letter + '" role="radio" tabindex="' + (index === currentIndex ? "0" : "-1") + '" aria-checked="' + (index === currentIndex ? "true" : "false") + '" data-id="' + esc(test.id) + '" aria-label="' + esc(test.dateLabel + " " + test.opponent + ", " + word + (score ? " " + score : "")) + '"><span class="col" style="height:' + height + 'px"></span><span class="when">' + esc(CODE[test.opponent] || "") + "<br>" + esc(test.dateLabel) + "</span></button>";
     }).join("");
     var current = tests[currentIndex];
     $("sl").textContent = "Test " + (currentIndex + 1) + " of " + tests.length + " · " + current.dateLabel + " v " + current.opponent;
@@ -1717,11 +1547,13 @@ code{overflow-wrap:anywhere;font-family:var(--mono);font-size:.92em}
     if (played) {
       countText($("score-a"), current.nzScore);
       countText($("score-b"), current.oppScore);
-      $("resl").innerHTML = '<span class="res ' + letterOf(current) + '">' + (letterOf(current) === "W" ? "WIN" : letterOf(current) === "L" ? "LOSS" : "DRAW") + "</span>";
+      $("resl").textContent = letterOf(current);
+      $("resl").className = "wl " + letterOf(current);
     } else {
       $("score-a").textContent = "-";
       $("score-b").textContent = "-";
-      $("resl").innerHTML = '<span class="res U">NOT PLAYED</span>';
+      $("resl").textContent = "–";
+      $("resl").className = "wl";
     }
     $("opp").textContent = "New Zealand v " + current.opponent;
     $("mt").textContent = (current.venue || "Venue not in this file") + (current.kickOffLabel ? " · " + current.kickOffLabel : "");
@@ -1735,7 +1567,6 @@ code{overflow-wrap:anywhere;font-family:var(--mono);font-size:.92em}
     } else {
       $("ht").innerHTML = '<div class="eyebrow">No score is stored. This Test is not played in the season file.</div>';
     }
-    $("clipn").textContent = "Slot for a generated loop. No footage and no player likeness. The motion behind the page is drawn in the browser.";
     var totals = runningTotals(current);
     var diff = totals.pointsFor - totals.pointsAgainst;
     countText($("r1"), totals.won + "–" + totals.lost + "–" + totals.drawn);
@@ -1868,7 +1699,70 @@ code{overflow-wrap:anywhere;font-family:var(--mono);font-size:.92em}
     var nzLine = coords.map(function (step, minute) { return xOf(minute).toFixed(1) + "," + yOf(step.nz).toFixed(1); }).join(" ");
     var oppLine = coords.map(function (step, minute) { return xOf(minute).toFixed(1) + "," + yOf(step.opp).toFixed(1); }).join(" ");
     var cursor = xOf(Math.min(replayMinute, max));
-    $("replay-line").innerHTML = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Score progression. New Zealand ' + state.nz + ", opponent " + state.opp + ' at ' + Math.floor(replayMinute) + ' minutes. The list under the chart names each score."><polyline fill="none" stroke="var(--series)" stroke-width="2" points="' + nzLine + '"/><polyline fill="none" stroke="var(--loss)" stroke-width="2" points="' + oppLine + '"/><line x1="' + cursor.toFixed(1) + '" x2="' + cursor.toFixed(1) + '" y1="' + pad + '" y2="' + (H - pad) + '" stroke="var(--accent)" stroke-width="3"/></svg>';
+    $("replay-line").innerHTML = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Score progression. New Zealand ' + state.nz + ", opponent " + state.opp + ' at ' + Math.floor(replayMinute) + ' minutes. The list under the chart names each score."><polyline fill="none" stroke="var(--series)" stroke-width="2" points="' + nzLine + '"/><polyline fill="none" stroke="var(--loss)" stroke-width="2" points="' + oppLine + '"/><line x1="' + cursor.toFixed(1) + '" x2="' + cursor.toFixed(1) + '" y1="' + pad + '" y2="' + (H - pad) + '" stroke="var(--bone)" stroke-width="3"/></svg>';
+    var pitch = $("replay-pitch");
+    if (pitch && window.MatakitePitchDraw) {
+      if (!pitch.querySelector("g")) MatakitePitchDraw.drawPitch(pitch);
+      var layer = pitch.querySelectorAll("g")[1] || pitch.querySelector("g");
+      if (layer) MatakitePitchDraw.drawEvents(layer, state.shown);
+    }
+  }
+
+  function paintBlackout() {
+    var tests = scrubList();
+    var ticker = $("ticker");
+    if (ticker) {
+      var bits = tests.map(function (test) {
+        var letter = letterOf(test) || "";
+        return '<span class="' + letter + '"><em>' + esc(CODE[test.opponent] || "") + " · " + esc(test.dateLabel) + "</em> " + letter + " <b>" + test.nzScore + "–" + test.oppScore + "</b></span>";
+      }).join("");
+      ticker.innerHTML = bits + bits;
+    }
+    var row = $("thirteen-row");
+    if (row && !row.getAttribute("data-ready")) {
+      tests.forEach(function (test, index) {
+        var letter = letterOf(test) || "U";
+        var panel = document.createElement("article");
+        panel.className = "pan " + letter;
+        panel.innerHTML = '<div class="lab">' + String(index + 1).padStart(2, "0") + " / " + tests.length + " · " + esc(test.dateLabel) + '</div><div class="disp opp">' + esc(test.opponent) + '</div><div class="lab">' + esc(test.venue || "") + '</div><div class="sc"><span class="n">' + test.nzScore + '</span><span class="o">' + test.oppScore + "</span></div>";
+        row.appendChild(panel);
+      });
+      row.setAttribute("data-ready", "1");
+      if (!RM && window.gsap && window.ScrollTrigger && window.matchMedia("(min-width: 901px)").matches) {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.to(row, { x: function () { return -(row.scrollWidth - window.innerWidth); }, ease: "none", scrollTrigger: { trigger: "#thirteen", pin: true, scrub: 0.6, start: "top top", end: function () { return "+=" + Math.max(0, row.scrollWidth - window.innerWidth); }, invalidateOnRefresh: true } });
+      }
+    }
+    var h1 = $("h1");
+    if (h1 && !h1.getAttribute("data-ready")) {
+      h1.querySelectorAll(".ln").forEach(function (line) {
+        var chars = line.textContent.split("");
+        line.innerHTML = chars.map(function (ch) { return '<span class="ch">' + (ch === " " ? "&nbsp;" : esc(ch)) + "</span>"; }).join("");
+      });
+      h1.setAttribute("data-ready", "1");
+      if (!RM && window.gsap) {
+        gsap.set("#h1 .ch", { yPercent: 110 });
+        gsap.to("#h1 .ch", { yPercent: 0, duration: 1.05, ease: "expo.out", stagger: 0.03 });
+        gsap.to("#h1 .out", { color: "#efebe2", webkitTextStroke: "0px transparent", duration: 1.2, delay: 1.1 });
+      } else {
+        var outlined = h1.querySelector(".out");
+        if (outlined) outlined.style.color = "#efebe2";
+      }
+    }
+    if (season && season.derived) {
+      countText($("hero-w"), season.derived.won);
+      countText($("hero-l"), season.derived.lost);
+      countText($("hero-d"), season.derived.drawn);
+      var pts = $("hero-pts");
+      var tries = $("hero-tries");
+      if (pts) pts.textContent = season.derived.pointsFor + "–" + season.derived.pointsAgainst;
+      if (tries) tries.textContent = season.derived.triesFor + "–" + season.derived.triesAgainst;
+    }
+    var rank = $("hero-rank");
+    if (rank && rankings && rankings.entries) {
+      var nz = rankings.entries.filter(function (row) { return row.team === "New Zealand"; })[0];
+      if (nz) rank.textContent = nz.position + " · " + Number(nz.points).toFixed(2);
+    }
   }
 
   function renderRanks() {
@@ -2020,15 +1914,26 @@ code{overflow-wrap:anywhere;font-family:var(--mono);font-size:.92em}
       var card = event.target.closest(".pcard");
       if (card) openCard(card.getAttribute("data-player"));
     });
-    $("play-motion").addEventListener("click", function () {
-      if (RM) return;
-      var clip = $("clip");
-      clip.animate([{ filter: "brightness(1)" }, { filter: "brightness(1.6)" }, { filter: "brightness(1)" }], { duration: 900 });
-    });
-    if (RM) {
-      $("play-motion").textContent = "Motion off";
-      $("play-motion").disabled = true;
+    var seasonPlay = $("play-season");
+    var seasonTimer = 0;
+    if (seasonPlay) {
+      seasonPlay.addEventListener("click", function () {
+        if (seasonTimer) { clearInterval(seasonTimer); seasonTimer = 0; seasonPlay.textContent = "Play the season"; return; }
+        seasonPlay.textContent = "Pause";
+        seasonTimer = setInterval(function () {
+          var tests = scrubList();
+          var index = 0;
+          tests.forEach(function (test, item) { if (test.id === selectedTestId) index = item; });
+          if (index >= tests.length - 1) { clearInterval(seasonTimer); seasonTimer = 0; seasonPlay.textContent = "Play the season"; return; }
+          selectTest(tests[index + 1].id);
+        }, 1400);
+      });
     }
+    var speedBtn = $("replay-speed");
+    if (speedBtn) speedBtn.addEventListener("click", function () {
+      replayRate = replayRate === 8 ? 16 : replayRate === 16 ? 4 : 8;
+      speedBtn.textContent = (replayRate / 8) + "×";
+    });
     $("replay-play").addEventListener("click", function () {
       if (this.getAttribute("aria-disabled") === "true" || RM) return;
       var match = scoringMatch(selectedTestId);
@@ -2039,7 +1944,7 @@ code{overflow-wrap:anywhere;font-family:var(--mono);font-size:.92em}
       var last = performance.now();
       function tick(now) {
         if (!replayPlaying) return;
-        replayMinute += (now - last) / 1000 * 8;
+        replayMinute += (now - last) / 1000 * replayRate;
         last = now;
         if (replayMinute >= max) { replayMinute = max; replayPlaying = false; }
         paintReplay(match);
