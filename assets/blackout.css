@@ -116,6 +116,14 @@ button[disabled],button[aria-disabled=true]{opacity:.45;cursor:not-allowed}
 .replay-status .scoreline{font-family:var(--disp);font-weight:800;font-size:28px;line-height:1;margin:0}
 .replay-status .lab,.replay-status .meta{margin:0}
 .replay-status .lab{color:var(--bone)}
+.hl-slot{margin:12px 40px 0}
+.hl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hl-watch,.hl-none{margin:0}
+.hl-none{font-family:var(--lab);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--silver)}
+.hl-rights{margin:6px 0 0;color:var(--silver);font-size:13px}
+.hl-embed{margin:12px 40px 0}
+.hl-embed iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.pan .hl-row{margin-top:12px}
 .replay-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 40px}
 .replay-bar .btn{min-height:52px;min-width:52px;padding:14px 22px}
 .replay-bar input[type=range]{flex:1 1 180px;width:min(480px,100%);accent-color:var(--bone);min-height:48px}

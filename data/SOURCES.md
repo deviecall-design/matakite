@@ -2,6 +2,8 @@
 
 Checked on 28 September 2026, again on 7 October 2026 for the player dossier, again on 12 October 2026 after Eden Park, again on 19 October 2026 (Sydney) after the Sydney Test, again on 8 November 2026, and again on 3 December 2026. Wales on 14 November, England on 21 November and England on 28 November are played. On 3 December 2026 www.rugbydatabase.com.au did not resolve, and www.rugbydatabase.co.nz returned a Cloudflare check, so those three Tests are not taken from Rugby Database. The ESPN Australia results page returned a bot check the same day and was not read. Each new Test is cited on its own row below.
 
+Highlight videos, checked 4 December 2026, are listed in `data/highlights-2026.json`. Only a public upload from a rights-holder channel is included: All Blacks, Sky Sport NZ, World Rugby, the Nations Championship channel, SANZAAR, or the Springboks' official channel. Video rights belong to those channel owners. This page does not host the pictures. A click loads a YouTube page, or, on the replay, a youtube-nocookie.com player after a second click. A Test with no official upload is marked as not found.
+
 ## Checked 3 December 2026
 
 | Date | Opponent | Venue | Result | Crowd | Sources |
